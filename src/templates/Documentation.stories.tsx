@@ -1,0 +1,94 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { SkipLink } from '../components/SkipLink';
+import { SiteHeader } from '../components/SiteHeader/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter/SiteFooter';
+import { DocsLayout } from '../components/DocsLayout/DocsLayout';
+import { DocsNav } from '../components/DocsNav/DocsNav';
+import { DocsSearch } from '../components/DocsSearch/DocsSearch';
+import { SectionHeader } from '../components/SectionHeader/SectionHeader';
+import { HeroHeader } from '../components/HeroHeader/HeroHeader';
+import { CodeBlock } from '../components/CodeBlock/CodeBlock';
+import { MultiParagraph } from '../data/SampleContent';
+import { CodeDataThemeJson } from '../data/CodeData';
+import { DocsNavData } from '../data/DocsNavData';
+
+const meta: Meta = {
+    title: 'Overview/Templates',
+    parameters: {
+        layout: 'fullscreen',
+    },
+    tags: ['!autodocs'],
+};
+
+export default meta;
+type Story = StoryObj;
+
+export const Documentation: Story = {
+    render: () => (
+        <>
+            <SkipLink />
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                navItems={[
+                    { href: '#guide', label: 'Guide' },
+                    { href: '#reference', label: 'Reference' },
+                    { href: '#changelog', label: 'Changelog' },
+                ]}
+            />
+            <DocsLayout>
+                <DocsLayout.Nav isSticky>
+                    <DocsSearch
+                        action="/docs/search"
+                        placeholder="Find in the docs"
+                        shortcutHint="⌘K"
+                    />
+                    <DocsNav>
+                        {DocsNavData.map((chapter) => (
+                            <DocsNav.Chapter
+                                key={chapter.prefix}
+                                prefix={chapter.prefix}
+                                title={chapter.title}
+                                progress={chapter.progress}
+                                progressLabel={chapter.progressLabel}
+                                isOpen={chapter.isOpen}
+                                isCurrent={chapter.isCurrent}
+                            >
+                                {chapter.items.map((item) => (
+                                    <DocsNav.Item
+                                        key={item.href}
+                                        href={item.href}
+                                        status={item.status}
+                                    >
+                                        {item.title}
+                                    </DocsNav.Item>
+                                ))}
+                            </DocsNav.Chapter>
+                        ))}
+                    </DocsNav>
+                </DocsLayout.Nav>
+                <DocsLayout.Main>
+                    <DocsLayout.Bar>
+                        <nav aria-label="Breadcrumb">
+                            <a href="#guide">Guide</a> / <a href="#blocks">Blocks</a> / Pull-quote
+                        </nav>
+                    </DocsLayout.Bar>
+                    <DocsLayout.Content>
+                        <HeroHeader
+                            prefix="01 · Blocks"
+                            title="Pull-quotes that stay"
+                            titleAccent="where you put them."
+                        ></HeroHeader>
+                        <MultiParagraph count={3} />
+                        <SectionHeader level={2} title="Style it from theme.json" divider={0} />
+                        <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
+                        <h2>Style it from theme.json</h2>
+                        <MultiParagraph count={2} />
+                    </DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+            <SiteFooter name="Troy Chaplin" nameHref="/" />
+        </>
+    ),
+};
