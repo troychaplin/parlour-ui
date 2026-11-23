@@ -68,23 +68,27 @@ export const Documentation: Story = {
                         ))}
                     </DocsNav>
                 </DocsLayout.Nav>
+
                 <DocsLayout.Main>
                     <DocsLayout.Bar>
                         <nav aria-label="Breadcrumb">
                             <a href="#guide">Guide</a> / <a href="#blocks">Blocks</a> / Pull-quote
                         </nav>
                     </DocsLayout.Bar>
+
                     <DocsLayout.Content>
                         <HeroHeader
                             prefix="01 · Blocks"
                             title="Pull-quotes that stay"
                             titleAccent="where you put them."
-                        ></HeroHeader>
-                        <MultiParagraph count={3} />
-                        <SectionHeader level={2} title="Style it from theme.json" divider={0} />
+                        />
+                        <MultiParagraph count={2} />
+                        <SectionHeader level={2} title="Style it from theme.json" divider={1} />
+                        <MultiParagraph count={2} />
                         <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
                         <h2>Style it from theme.json</h2>
                         <MultiParagraph count={2} />
+                        <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
                     </DocsLayout.Content>
                 </DocsLayout.Main>
             </DocsLayout>
