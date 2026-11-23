@@ -1,0 +1,120 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { ControlTabs } from '../../../.storybook/blocks/ControlTabs';
+import * as DocsLayoutStories from './DocsLayout.stories';
+
+<Meta of={DocsLayoutStories} />
+
+# DocsLayout
+
+A full-width page layout for documentation: a nav column beside a content column, with the spacing and divider lines between them. Renders a `<div>` grid holding an `<aside>` for the nav and the page's `<main>` landmark for the content. The nav stacks above the content on screens up to tablet width.
+
+## When to use
+
+- Lay out a documentation or guide page where a chapter nav sits beside the article. The nav, breadcrumb and article are your own markup or components dropped into the slots.
+- Use it **in place of** [`Main`](?path=/docs/components-template-parts-main--docs), since `DocsLayout.Main` is the page's `<main>`. Put `SiteHeader` above it and `SiteFooter` below it.
+- Don't use it for a sidebar inside a normal page. For an article-plus-sidebar split within `Main`, use [`Column`](?path=/docs/components-layout-column--docs) with an [`Aside`](?path=/docs/components-layout-aside--docs).
+
+## Import
+
+```tsx
+import { DocsLayout } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Nav, breadcrumb bar and article
+<DocsLayout>
+    <DocsLayout.Nav>…chapter nav…</DocsLayout.Nav>
+    <DocsLayout.Main>
+        <DocsLayout.Bar>…breadcrumb…</DocsLayout.Bar>
+        <DocsLayout.Content>…article…</DocsLayout.Content>
+    </DocsLayout.Main>
+</DocsLayout>
+
+// Narrow sticky nav under a 64px header, with wide content
+<DocsLayout navWidth="small">
+    <DocsLayout.Nav isSticky topSpace={64}>…</DocsLayout.Nav>
+    <DocsLayout.Main>
+        <DocsLayout.Content contentWidth="alignwide">…</DocsLayout.Content>
+    </DocsLayout.Main>
+</DocsLayout>
+```
+
+`DocsLayout.Bar` is optional. Leave it out and the content starts right under the top of the column.
+
+## Examples
+
+### Playground
+
+<Canvas of={DocsLayoutStories.Playground} />
+<ControlTabs
+    of={DocsLayoutStories.Playground}
+    tabs={[
+        { label: 'DocsLayout', include: ['navWidth'] },
+        { label: 'DocsLayout.Nav', include: ['isSticky', 'topSpace'] },
+        { label: 'DocsLayout.Bar', include: ['showBar'] },
+        { label: 'DocsLayout.Content', include: ['contentWidth'] },
+    ]}
+/>
+
+### Sticky nav
+
+With `isSticky`, the nav stays in view while the content scrolls. Set `topSpace` to the height of any fixed header above it. Stacked above the content on small screens, the nav scrolls normally.
+
+<Canvas of={DocsLayoutStories.StickyNav} />
+
+### Wide content
+
+`contentWidth="alignwide"` widens the content column for code-heavy or reference pages. Here it is paired with `navWidth="small"`.
+
+<Canvas of={DocsLayoutStories.WideContent} />
+
+### Full page
+
+The layout between `SiteHeader` and `SiteFooter`, with `SkipLink` jumping to the content.
+
+<Canvas of={DocsLayoutStories.FullPage} />
+
+## CSS classes
+
+| Class                                 | When applied                                                               |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| `parlour-docs-layout`                 | Always — base class on the grid                                            |
+| `parlour-docs-layout--nav-{navWidth}` | The active `navWidth`, e.g. `parlour-docs-layout--nav-medium` (default)    |
+| `parlour-docs-layout__nav`            | Always, on `DocsLayout.Nav`'s `<aside>`                                    |
+| `parlour-docs-layout__sticky`         | `DocsLayout.Nav` with `isSticky`, on the wrapper inside the `<aside>`      |
+| `parlour-docs-layout__main`           | Always, on `DocsLayout.Main`'s `<main>`                                    |
+| `parlour-docs-layout__bar`            | Always, on `DocsLayout.Bar`                                                |
+| `parlour-docs-layout__content`        | Always, on `DocsLayout.Content`'s outer element                            |
+| `parlour-docs-layout__flow`           | Always, on `DocsLayout.Content`'s inner column                             |
+| `aligncontent` / `alignwide` / …      | The active `contentWidth` on the inner column; `aligncontent` by default   |
+| `entry-content`                       | Always, on the inner column, for the usual spacing between text and blocks |
+
+The inner column is left-aligned rather than centred, so it starts on the same line as the bar. Links inside `DocsLayout.Main` get the same bold, underline-on-hover treatment as links inside `Main`.
+
+## Design tokens
+
+| Token                              | Controls                                                |
+| ---------------------------------- | ------------------------------------------------------- |
+| `--parlour--layout-sidebar-small`  | Nav width for `navWidth="small"` (260px)                |
+| `--parlour--layout-sidebar-medium` | Nav width for `navWidth="medium"` (320px)               |
+| `--parlour--layout-sidebar-large`  | Nav width for `navWidth="large"` (380px)                |
+| `--parlour--color-neutral-300`     | Divider lines beside or under the nav and under the bar |
+| `--parlour--spacing-x-large`       | Padding inside the nav                                  |
+| `--parlour--spacing-3-x-large`     | Side padding of the bar and content on small screens    |
+| `--parlour--spacing-4-x-large`     | Side padding of the bar and content above tablet width  |
+| `--parlour--spacing-small`         | Top and bottom padding of the bar                       |
+| `--parlour--spacing-5-x-large`     | Top and bottom padding of the content                   |
+| `--parlour--font-size-x-small`     | Text size in the bar                                    |
+| `--parlour--font-weight-bold`      | Link weight inside `DocsLayout.Main`                    |
+| `--parlour--transition-base`       | Link colour transition inside `DocsLayout.Main`         |
+
+The divider is a `1px` line. The width is a raw value, matching the rules drawn by `Container`.
+
+## Accessibility
+
+- `DocsLayout.Main` renders the page's `<main>` with `id="main"` and `tabIndex={-1}`, so [`SkipLink`](?path=/docs/components-utilities-skip-link--docs) moves focus straight to the content. Don't also use `Main` on the page: a page should have one `<main>`.
+- `DocsLayout.Nav` is an `<aside>` labelled "Documentation" by default. Pass `aria-label` to name it for your content, and put a `<nav>` with its own label inside it for the chapter links.
+- On small screens the nav comes before the content in reading order, the same as its visual order. The layout uses no hidden or reordered content, so keyboard and screen reader order always match what's on screen.
+- The layout sets no text colours, so contrast comes from the markup you place in it and the page's base styles.

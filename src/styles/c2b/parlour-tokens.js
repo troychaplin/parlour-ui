@@ -119,7 +119,10 @@ export const parlourTokens = {
         contentSize: '768px',
         wideSize: '1152px',
         smallSize: '600px',
-        fullSize: '100vw'
+        fullSize: '100vw',
+        sidebarSmall: '260px',
+        sidebarMedium: '320px',
+        sidebarLarge: '380px'
     },
     viewport: {
         mobile: '600px',
@@ -148,7 +151,7 @@ export const parlourTokenKeys = {
     radius: { sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', full: 'full' },
     transition: { fast: 'fast', base: 'base' },
     z: { '100': '100', '200': '200', '500': '500' },
-    layout: { 'content-size': 'content-size', 'wide-size': 'wide-size', 'small-size': 'small-size', 'full-size': 'full-size' },
+    layout: { 'content-size': 'content-size', 'wide-size': 'wide-size', 'small-size': 'small-size', 'full-size': 'full-size', 'sidebar-small': 'sidebar-small', 'sidebar-medium': 'sidebar-medium', 'sidebar-large': 'sidebar-large' },
     viewport: { mobile: 'mobile', tablet: 'tablet' }
 };
 

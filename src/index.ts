@@ -16,6 +16,14 @@ export { SkipLink, type SkipLinkProps } from './components/SkipLink/SkipLink';
 
 // Layout
 export { Column } from './components/Column/Column';
+export {
+    DocsLayout,
+    type DocsLayoutProps,
+    type DocsLayoutNavProps,
+    type DocsLayoutMainProps,
+    type DocsLayoutBarProps,
+    type DocsLayoutContentProps,
+} from './components/DocsLayout';
 export { FlexGroup, type FlexGroupProps } from './components/FlexGroup/FlexGroup';
 export { GridGroup, type GridGroupProps } from './components/GridGroup/GridGroup';
 export { Container, type ContainerProps } from './components/Container/Container';

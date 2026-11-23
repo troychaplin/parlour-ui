@@ -1,0 +1,96 @@
+@use '../../styles/c2b/parlour-variables' as *;
+
+// One column on small screens: the nav stacks above the content. From tablet up the nav takes a
+// fixed track on the left and the content fills the rest.
+.parlour-docs-layout {
+    --parlour-docs-nav-width: var(--parlour--layout-sidebar-medium);
+    --parlour-docs-divider: 1px solid var(--parlour--color-neutral-300);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include above-tablet {
+        grid-template-columns: var(--parlour-docs-nav-width) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    &--nav-small {
+        --parlour-docs-nav-width: var(--parlour--layout-sidebar-small);
+    }
+
+    &--nav-large {
+        --parlour-docs-nav-width: var(--parlour--layout-sidebar-large);
+    }
+}
+
+// The nav's divider sits under it when stacked and to its right beside the content. Stretching
+// the nav to the row height lets the right divider run the full length of the page.
+.parlour-docs-layout__nav {
+    padding: var(--parlour--spacing-x-large);
+    border-bottom: var(--parlour-docs-divider);
+
+    @include above-tablet {
+        align-self: stretch;
+        border-bottom: none;
+        border-right: var(--parlour-docs-divider);
+    }
+}
+
+// Sticky only applies beside the content; stacked above it, the nav scrolls away with the page
+.parlour-docs-layout__sticky {
+    @include above-tablet {
+        position: sticky;
+    }
+}
+
+.parlour-docs-layout__main {
+    min-width: 0;
+
+    &:focus {
+        outline: none;
+    }
+
+    a {
+        font-weight: var(--parlour--font-weight-bold);
+        text-decoration: none;
+        transition: color var(--parlour--transition-base);
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+// Bar and content share their side padding (the values Container uses) so the bar's text and the
+// content's left edge line up.
+.parlour-docs-layout__bar,
+.parlour-docs-layout__content {
+    padding-inline: var(--parlour--spacing-3-x-large);
+
+    @include above-tablet {
+        padding-inline: var(--parlour--spacing-4-x-large);
+    }
+}
+
+.parlour-docs-layout__bar {
+    padding-block: var(--parlour--spacing-small);
+    border-bottom: var(--parlour-docs-divider);
+    font-size: var(--parlour--font-size-x-small);
+}
+
+.parlour-docs-layout__content {
+    padding-block: var(--parlour--spacing-5-x-large);
+}
+
+// Left-aligned, not centred, so the column starts on the same line as the bar
+.parlour-docs-layout__flow {
+    margin-inline: 0;
+
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}

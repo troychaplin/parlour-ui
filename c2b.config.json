@@ -17,7 +17,10 @@
             "contentSize": "768px",
             "wideSize": "1152px",
             "smallSize": { "value": "600px", "cssOnly": true },
-            "fullSize": { "value": "100vw", "cssOnly": true }
+            "fullSize": { "value": "100vw", "cssOnly": true },
+            "sidebarSmall": { "value": "260px", "cssOnly": true },
+            "sidebarMedium": { "value": "320px", "cssOnly": true },
+            "sidebarLarge": { "value": "380px", "cssOnly": true }
         },
 
         "viewport": {

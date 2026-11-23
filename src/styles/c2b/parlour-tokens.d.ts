@@ -13,7 +13,7 @@ export declare const parlourTokenKeys: {
     readonly radius: { readonly sm: 'sm'; readonly md: 'md'; readonly lg: 'lg'; readonly xl: 'xl'; readonly full: 'full' };
     readonly transition: { readonly fast: 'fast'; readonly base: 'base' };
     readonly z: { readonly '100': '100'; readonly '200': '200'; readonly '500': '500' };
-    readonly layout: { readonly 'content-size': 'content-size'; readonly 'wide-size': 'wide-size'; readonly 'small-size': 'small-size'; readonly 'full-size': 'full-size' };
+    readonly layout: { readonly 'content-size': 'content-size'; readonly 'wide-size': 'wide-size'; readonly 'small-size': 'small-size'; readonly 'full-size': 'full-size'; readonly 'sidebar-small': 'sidebar-small'; readonly 'sidebar-medium': 'sidebar-medium'; readonly 'sidebar-large': 'sidebar-large' };
     readonly viewport: { readonly mobile: 'mobile'; readonly tablet: 'tablet' };
 };
 export default parlourTokens;
