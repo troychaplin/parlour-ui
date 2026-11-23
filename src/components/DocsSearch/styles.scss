@@ -1,0 +1,61 @@
+.parlour-docs-search {
+    margin: 0;
+}
+
+// The label wraps the whole field so a click anywhere in it focuses the input, and the input needs
+// no id to be named
+.parlour-docs-search__field {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-x-small);
+    padding-inline: var(--parlour--spacing-small);
+    background-color: var(--parlour--color-white);
+    border: 1px solid var(--parlour--color-neutral-400);
+    border-radius: var(--parlour--radius-md);
+    cursor: text;
+
+    &:focus-within {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-docs-search__icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--parlour--color-neutral-600);
+}
+
+.parlour-docs-search__input {
+    flex: 1;
+    min-width: 0;
+    padding-block: var(--parlour--spacing-small);
+    padding-inline: 0;
+    background: transparent;
+    border: 0;
+    color: var(--parlour--color-black);
+    font-family: var(--parlour--font-family-inter-tight);
+    font-size: var(--parlour--font-size-small);
+    line-height: var(--parlour--line-height-normal);
+
+    &::placeholder {
+        color: var(--parlour--color-neutral-700);
+    }
+
+    // The outline is drawn around the whole field instead, above
+    &:focus {
+        outline: none;
+    }
+}
+
+.parlour-docs-search__hint {
+    flex: none;
+    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-2-x-small);
+    border: 1px solid var(--parlour--color-neutral-300);
+    border-radius: var(--parlour--radius-sm);
+    color: var(--parlour--color-neutral-700);
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: var(--parlour--font-size-2-x-small);
+    line-height: 1;
+}

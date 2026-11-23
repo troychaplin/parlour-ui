@@ -7,7 +7,10 @@ import { SiteHeader } from '../SiteHeader/SiteHeader';
 import { SiteFooter } from '../SiteFooter/SiteFooter';
 import { SectionHeader } from '../SectionHeader/SectionHeader';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
+import { DocsNav } from '../DocsNav/DocsNav';
+import { DocsSearch } from '../DocsSearch/DocsSearch';
 import { MultiParagraph, OrderedList } from '../../data/SampleContent';
+import { DocsNavData } from '../../data/DocsNavData';
 import { CodeDataThemeJson } from '../../data/CodeData';
 import { maxWidthClasses } from '../../utils/propClasses';
 
@@ -47,25 +50,28 @@ export default meta;
 type Story = StoryObj<PlaygroundArgs>;
 
 const sampleNav = (
-    <nav aria-label="Chapters">
-        <ul>
-            <li>
-                <a href="#start">Start here</a>
-            </li>
-            <li>
-                <a href="#blocks">Blocks</a>
-            </li>
-            <li>
-                <a href="#styling">Styling with theme.json</a>
-            </li>
-            <li>
-                <a href="#hooks">Developer hooks</a>
-            </li>
-            <li>
-                <a href="#upgrading">Upgrading</a>
-            </li>
-        </ul>
-    </nav>
+    <>
+        <DocsSearch action="/docs/search" placeholder="Find in the docs" shortcutHint="⌘K" />
+        <DocsNav>
+            {DocsNavData.map((chapter) => (
+                <DocsNav.Chapter
+                    key={chapter.prefix}
+                    prefix={chapter.prefix}
+                    title={chapter.title}
+                    progress={chapter.progress}
+                    progressLabel={chapter.progressLabel}
+                    isOpen={chapter.isOpen}
+                    isCurrent={chapter.isCurrent}
+                >
+                    {chapter.items.map((item) => (
+                        <DocsNav.Item key={item.href} href={item.href} status={item.status}>
+                            {item.title}
+                        </DocsNav.Item>
+                    ))}
+                </DocsNav.Chapter>
+            ))}
+        </DocsNav>
+    </>
 );
 
 const sampleBreadcrumb = (

@@ -1,0 +1,145 @@
+.parlour-docs-nav {
+    font-family: var(--parlour--font-family-inter-tight);
+}
+
+.parlour-docs-nav__chapters,
+.parlour-docs-nav__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.parlour-docs-nav__chapters > li {
+    border-bottom: 1px solid var(--parlour--color-neutral-200);
+}
+
+// The summary row: prefix, title, progress and chevron. Each optional part is left out of the DOM
+// when unset, so the gap closes up around whatever is there.
+.parlour-docs-nav__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-small);
+    padding-block: var(--parlour--spacing-small);
+    padding-inline: var(--parlour--spacing-2-x-small);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-docs-nav__prefix,
+.parlour-docs-nav__progress {
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: var(--parlour--font-size-x-small);
+}
+
+.parlour-docs-nav__prefix {
+    color: var(--parlour--color-neutral-600);
+}
+
+.parlour-docs-nav__chapter--current .parlour-docs-nav__prefix {
+    color: var(--parlour--color-accent-primary);
+}
+
+.parlour-docs-nav__title {
+    flex: 1;
+    font-size: var(--parlour--font-size-small);
+    font-weight: var(--parlour--font-weight-medium);
+    line-height: var(--parlour--line-height-normal);
+}
+
+.parlour-docs-nav__progress {
+    color: var(--parlour--color-neutral-700);
+}
+
+.parlour-docs-nav__chevron {
+    flex: none;
+    color: var(--parlour--color-neutral-600);
+    transition: transform var(--parlour--transition-fast);
+}
+
+.parlour-docs-nav__chapter[open] .parlour-docs-nav__chevron {
+    transform: rotate(180deg);
+}
+
+.parlour-docs-nav__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--parlour--spacing-3-x-small);
+    margin-inline-start: var(--parlour--spacing-x-small);
+    margin-block-end: var(--parlour--spacing-small);
+    padding-inline-start: var(--parlour--spacing-small);
+    border-left: 1px solid var(--parlour--color-neutral-300);
+}
+
+// Scoped under the nav so it outranks Main's and DocsLayout's `a` rules whatever order the
+// stylesheets load in. They would otherwise make every item bold and underline it on hover.
+.parlour-docs-nav .parlour-docs-nav__item {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-x-small);
+    padding: var(--parlour--spacing-x-small) var(--parlour--spacing-x-small);
+    border-radius: var(--parlour--radius-sm);
+    color: var(--parlour--color-black);
+    font-size: var(--parlour--font-size-small);
+    font-weight: var(--parlour--font-weight-normal);
+    line-height: var(--parlour--line-height-normal);
+    text-decoration: none;
+    transition: background-color var(--parlour--transition-fast);
+
+    &:hover {
+        background-color: var(--parlour--color-neutral-200);
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: 0;
+    }
+}
+
+.parlour-docs-nav .parlour-docs-nav__item--current {
+    background-color: var(--parlour--color-neutral-200);
+    font-weight: var(--parlour--font-weight-medium);
+}
+
+// Status icons, sized to the item's text
+.parlour-docs-nav__icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+}
+
+.parlour-docs-nav__icon-fill {
+    fill: var(--parlour--color-accent-primary);
+}
+
+.parlour-docs-nav__icon-check {
+    fill: none;
+    stroke: var(--parlour--color-white);
+    stroke-width: 1.6;
+}
+
+.parlour-docs-nav__icon-ring {
+    fill: none;
+    stroke: var(--parlour--color-black);
+    stroke-width: 1.5;
+}
+
+.parlour-docs-nav__icon-dot {
+    fill: var(--parlour--color-black);
+}
+
+.parlour-docs-nav__icon-dashed {
+    fill: none;
+    stroke: var(--parlour--color-neutral-500);
+    stroke-width: 1.2;
+    stroke-dasharray: 2 2;
+}

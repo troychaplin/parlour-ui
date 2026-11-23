@@ -68,6 +68,13 @@ export { PostMeta, type PostMetaProps } from './components/PostMeta/PostMeta';
 export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader/SectionHeader';
 
 // Navigation
+export {
+    DocsNav,
+    type DocsNavProps,
+    type DocsNavChapterProps,
+    type DocsNavItemProps,
+} from './components/DocsNav';
+export { DocsSearch, type DocsSearchProps } from './components/DocsSearch';
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination';
 
 // Utilities

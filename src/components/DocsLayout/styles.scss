@@ -36,6 +36,14 @@
     }
 }
 
+// Whatever goes in the nav (a search field, the chapter nav) stacks with a gap between pieces
+.parlour-docs-layout__nav,
+.parlour-docs-layout__sticky {
+    display: flex;
+    flex-direction: column;
+    gap: var(--parlour--spacing-large);
+}
+
 // Sticky only applies beside the content; stacked above it, the nav scrolls away with the page
 .parlour-docs-layout__sticky {
     @include above-tablet {

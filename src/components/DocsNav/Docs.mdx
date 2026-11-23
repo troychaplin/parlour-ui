@@ -1,0 +1,136 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { ControlTabs } from '../../../.storybook/blocks/ControlTabs';
+import * as DocsNavStories from './DocsNav.stories';
+
+<Meta of={DocsNavStories} />
+
+# DocsNav
+
+A chapter-by-chapter navigation for documentation, with each page marked read, current or unread. Renders a `<nav>` holding a list of chapters, where each chapter is a `<details>` element that opens and closes without JavaScript.
+
+## When to use
+
+- Put it in [`DocsLayout.Nav`](?path=/docs/components-layout-docs-layout--docs) to list a project's chapters and pages, under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs) if you have one.
+- Use the read states when your site knows which pages a reader has seen. The components only draw what you pass them: they don't track anything.
+- Don't use it for a site's main menu, which is [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs), or for paging through a list, which is [`Pagination`](?path=/docs/components-navigation-pagination--docs).
+
+## Import
+
+```tsx
+import { DocsNav } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// A chapter with a prefix, progress and read states
+<DocsNav>
+    <DocsNav.Chapter prefix="01" title="Blocks" progress="2/11" progressLabel="2 of 11 read" isOpen isCurrent>
+        <DocsNav.Item href="/docs/blocks/drop-cap" status="read">Drop-cap</DocsNav.Item>
+        <DocsNav.Item href="/docs/blocks/pull-quote" status="current">Pull-quote</DocsNav.Item>
+        <DocsNav.Item href="/docs/blocks/aside">Aside</DocsNav.Item>
+    </DocsNav.Chapter>
+</DocsNav>
+
+// Just titles: no prefix or progress is drawn
+<DocsNav>
+    <DocsNav.Chapter title="Getting started" isOpen>
+        <DocsNav.Item href="/docs/install" status="current">Install</DocsNav.Item>
+    </DocsNav.Chapter>
+</DocsNav>
+```
+
+`prefix` takes any short text — numbers, letters, a symbol. `prefix`, `progress` and `progressLabel` are all optional, and nothing is drawn in their place when they're left out.
+
+## Examples
+
+### Playground
+
+<Canvas of={DocsNavStories.Playground} />
+<ControlTabs
+    of={DocsNavStories.Playground}
+    tabs={[
+        { label: 'DocsNav', include: ['label'] },
+        {
+            label: 'DocsNav.Chapter',
+            include: ['isOpen', 'isCurrent', 'showPrefix', 'showProgress'],
+        },
+        { label: 'DocsNav.Item', include: ['status'] },
+    ]}
+/>
+
+### Minimal
+
+Chapters with only a title. With no `prefix` or `progress`, the title starts at the left edge and nothing is reserved for them.
+
+<Canvas of={DocsNavStories.Minimal} />
+
+### Reading progress
+
+A whole project's chapters, mapped from data, with the current chapter open.
+
+<Canvas of={DocsNavStories.ReadingProgress} />
+
+### In DocsLayout
+
+The nav under a `DocsSearch` in `DocsLayout.Nav`.
+
+<Canvas of={DocsNavStories.InDocsLayout} />
+
+## CSS classes
+
+| Class                                | When applied                                                 |
+| ------------------------------------ | ------------------------------------------------------------ |
+| `parlour-docs-nav`                   | Always — on the `<nav>`                                      |
+| `parlour-docs-nav__chapters`         | Always — the list of chapters                                |
+| `parlour-docs-nav__chapter`          | Always — each chapter's `<details>`                          |
+| `parlour-docs-nav__chapter--current` | `isCurrent` on `DocsNav.Chapter`                             |
+| `parlour-docs-nav__summary`          | Always — the chapter's `<summary>` row                       |
+| `parlour-docs-nav__prefix`           | `prefix` is set                                              |
+| `parlour-docs-nav__title`            | Always — the chapter title                                   |
+| `parlour-docs-nav__progress`         | `progress` is set                                            |
+| `parlour-docs-nav__chevron`          | Always — rotates when the chapter is open                    |
+| `parlour-docs-nav__items`            | Always — the chapter's list of pages                         |
+| `parlour-docs-nav__item`             | Always — each page link                                      |
+| `parlour-docs-nav__item--{status}`   | The item's `status`: `read`, `current` or `unread` (default) |
+| `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                  |
+| `sr-only`                            | `status="read"`, and `progressLabel` alongside `progress`    |
+
+The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Main`.
+
+## Design tokens
+
+| Token                                   | Controls                                                    |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `--parlour--color-neutral-200`          | Lines between chapters; current and hovered item background |
+| `--parlour--color-neutral-300`          | Rule beside a chapter's pages                               |
+| `--parlour--color-neutral-500`          | Dashed ring for unread pages                                |
+| `--parlour--color-neutral-600`          | Prefix and chevron                                          |
+| `--parlour--color-neutral-700`          | Progress text                                               |
+| `--parlour--color-accent-primary`       | Prefix of the current chapter; read icon                    |
+| `--parlour--color-black`                | Item text, current icon, focus outlines                     |
+| `--parlour--color-white`                | Check mark in the read icon                                 |
+| `--parlour--font-family-inter-tight`    | Chapter titles and item text                                |
+| `--parlour--font-family-jetbrains-mono` | Prefix and progress                                         |
+| `--parlour--font-size-small`            | Chapter titles and item text                                |
+| `--parlour--font-size-x-small`          | Prefix and progress                                         |
+| `--parlour--font-weight-medium`         | Chapter titles and the current item                         |
+| `--parlour--font-weight-normal`         | Other items                                                 |
+| `--parlour--line-height-normal`         | Titles and items                                            |
+| `--parlour--spacing-small`              | Summary padding and gaps; item list indent and bottom space |
+| `--parlour--spacing-x-small`            | Item padding, item gap, item list offset                    |
+| `--parlour--spacing-2-x-small`          | Summary side padding                                        |
+| `--parlour--spacing-3-x-small`          | Gap between items; focus outline offset                     |
+| `--parlour--radius-sm`                  | Item corners                                                |
+| `--parlour--transition-fast`            | Chevron turn and item hover                                 |
+
+Line and outline widths (`1px`, `2px`) and the icons' SVG stroke widths are raw values.
+
+## Accessibility
+
+- `DocsNav` is a `<nav>` labelled "Chapters" by default. Pass `label` to name it for your project.
+- Each chapter is a native `<details>`/`<summary>`. Tab reaches the summary, and Enter or Space opens or closes the chapter. Screen readers announce whether it's expanded.
+- The current page's link has `aria-current="page"`.
+- Read pages add visually hidden "(read)" text, so the state isn't carried by the icon's colour or shape alone. Current pages are announced through `aria-current`. Every status icon is `aria-hidden`.
+- Visible progress like "2/11" is read as written unless you pass `progressLabel` (for example "2 of 11 read"), which screen readers hear instead.
+- Item links come from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so they use your router's link component. That makes `DocsNav.Item` a client component.

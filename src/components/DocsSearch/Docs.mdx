@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DocsSearchStories from './DocsSearch.stories';
+
+<Meta of={DocsSearchStories} />
+
+# DocsSearch
+
+A search field for a documentation sidebar. Renders a `<form role="search">` that sends a GET request to the `action` URL with the query in `s` (WordPress's search parameter) when the reader presses Enter.
+
+## When to use
+
+- Put a search field at the top of [`DocsLayout.Nav`](?path=/docs/components-layout-docs-layout--docs), above the [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) chapters.
+- Use it when search is a results page on your site. It submits a plain form, so it works with no JavaScript.
+- Don't use it for live search-as-you-type or a command palette. It has no suggestions, and `shortcutHint` only draws the hint: wiring up the keyboard shortcut is up to your site.
+
+## Import
+
+```tsx
+import { DocsSearch } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Submits to /docs/search?s=…
+<DocsSearch action="/docs/search" placeholder="Find in the docs" />
+
+// With a keyboard hint, and a custom query parameter
+<DocsSearch action="/search" name="q" shortcutHint="⌘K" />
+
+// On the results page, showing the current query
+<DocsSearch action="/docs/search" defaultValue={query} />
+```
+
+## Examples
+
+### Default
+
+<Canvas of={DocsSearchStories.Default} />
+<Controls of={DocsSearchStories.Default} />
+
+### With shortcut hint
+
+`shortcutHint` adds a small key hint at the end of the field. It's hidden from screen readers, because the shortcut only works if your site listens for it.
+
+<Canvas of={DocsSearchStories.WithShortcutHint} />
+
+### Prefilled
+
+`defaultValue` fills in the field, for example with the current query on a results page. `label` names the field for screen readers.
+
+<Canvas of={DocsSearchStories.Prefilled} />
+
+## CSS classes
+
+| Class                        | When applied                                    |
+| ---------------------------- | ----------------------------------------------- |
+| `parlour-docs-search`        | Always — on the `<form>`                        |
+| `parlour-docs-search__field` | Always — the `<label>` drawn as the field's box |
+| `parlour-docs-search__icon`  | Always — the magnifier icon                     |
+| `parlour-docs-search__input` | Always — the `<input type="search">`            |
+| `parlour-docs-search__hint`  | `shortcutHint` is set — the `<kbd>` at the end  |
+| `sr-only`                    | Always — the visually hidden label text         |
+
+The focus outline is drawn around the whole field (`:focus-within` on the label) rather than on the input.
+
+## Design tokens
+
+| Token                                   | Controls                                    |
+| --------------------------------------- | ------------------------------------------- |
+| `--parlour--color-white`                | Field background                            |
+| `--parlour--color-neutral-400`          | Field border                                |
+| `--parlour--color-neutral-300`          | Hint border                                 |
+| `--parlour--color-neutral-600`          | Magnifier icon                              |
+| `--parlour--color-neutral-700`          | Placeholder and hint text                   |
+| `--parlour--color-black`                | Typed text and the focus outline            |
+| `--parlour--radius-md`                  | Field corners                               |
+| `--parlour--radius-sm`                  | Hint corners                                |
+| `--parlour--spacing-small`              | Field side padding and input height padding |
+| `--parlour--spacing-x-small`            | Gap between icon, input and hint            |
+| `--parlour--spacing-3-x-small`          | Hint padding and focus outline offset       |
+| `--parlour--spacing-2-x-small`          | Hint side padding                           |
+| `--parlour--font-size-small`            | Input text                                  |
+| `--parlour--font-size-2-x-small`        | Hint text                                   |
+| `--parlour--font-family-inter-tight`    | Input and placeholder text                  |
+| `--parlour--font-family-jetbrains-mono` | Hint text                                   |
+| `--parlour--line-height-normal`         | Input line height                           |
+
+The border and outline widths (`1px`, `2px`) and the hint's `line-height: 1` are raw values.
+
+## Accessibility
+
+- The `<form>` has `role="search"`, so screen readers list it as a search landmark.
+- The field is named by a visually hidden `<label>` ("Search the docs" by default, or `label`). The placeholder is a hint only and is never the field's name.
+- The label wraps the whole field, so clicking anywhere in the box focuses the input.
+- There's no submit button: pressing Enter in the field submits the form, which is standard for a single search field.
+- The magnifier icon and the shortcut hint are `aria-hidden`.
