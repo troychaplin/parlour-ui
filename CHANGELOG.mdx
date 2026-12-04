@@ -17,6 +17,8 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Fixed_ Per-component entry points (`@troychaplin/parlour-ui/DocsNav` and the rest) put each `'use client'` module in a chunk of its own instead of marking the whole entry as client code. A Server Component can now use a compound's parts, such as `<DocsNav.Chapter>` and `<DocsNav.Item>`, imported from its entry point. Before this, Next.js failed with "Element type is invalid" because it read the part off a client reference.
+
 _Changed_ A breadcrumb `<nav>` in `DocsLayout.Bar` lays out as a flex row with a gap around each separator. Its links take the bar's text colour and weight, with a thin underline on hover.
 
 _Added_ `SiteHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `Container`. Defaults to `alignwide`.
