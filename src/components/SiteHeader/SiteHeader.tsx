@@ -4,8 +4,11 @@ import React from 'react';
 
 import { FlexGroup } from '../FlexGroup/FlexGroup';
 import { useLinkContext } from '../LinkProvider';
+import { maxWidthClasses } from '../../utils/propClasses';
 
 import './styles.scss';
+
+type maxWidthKeys = keyof typeof maxWidthClasses;
 
 export interface SiteHeaderNavItem {
     href: string;
@@ -17,6 +20,7 @@ export interface SiteHeaderProps {
     siteTitle?: string;
     siteTitleAccent?: string;
     navItems?: SiteHeaderNavItem[];
+    maxWidth?: maxWidthKeys;
     className?: string;
 }
 
@@ -38,6 +42,7 @@ export const SiteHeader = ({
     siteTitle = 'Parlour',
     siteTitleAccent,
     navItems,
+    maxWidth = 'alignwide',
 }: SiteHeaderProps) => {
     const rootClasses = ['parlour-site-header', className].filter(Boolean).join(' ');
     const LinkComponent = useLinkContext();
@@ -45,7 +50,7 @@ export const SiteHeader = ({
 
     return (
         <header className={rootClasses}>
-            <FlexGroup gap="normal" maxWidth="alignwide" justify="space-between" align="center">
+            <FlexGroup gap="normal" maxWidth={maxWidth} justify="space-between" align="center">
                 <div className="parlour-site-header__branding">
                     <p>
                         {/* eslint-disable-next-line react-hooks/static-components -- LinkComponent is injected via context, stable across renders */}

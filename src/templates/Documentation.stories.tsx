@@ -29,8 +29,9 @@ export const Documentation: Story = {
         <>
             <SkipLink />
             <SiteHeader
-                siteTitle="Glyph Blocks"
-                siteTitleAccent="Glyph"
+                siteTitle="troychaplin projects"
+                siteTitleAccent="projects"
+                maxWidth="alignfull"
                 navItems={[
                     { href: '#guide', label: 'Guide' },
                     { href: '#reference', label: 'Reference' },

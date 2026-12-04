@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SiteHeader } from './SiteHeader';
 import { Button } from '../Button/Button';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
+import { maxWidthClasses } from '../../utils/propClasses';
+
+const widthOptions = Object.keys(maxWidthClasses);
 
 const navItems = [
     { href: '/about', label: 'About' },
@@ -14,6 +17,10 @@ const meta: Meta<typeof SiteHeader> = {
     component: SiteHeader,
     tags: ['!autodocs'],
     argTypes: {
+        maxWidth: {
+            control: 'select',
+            options: widthOptions,
+        },
         // Children are JSX, which the object control can only show as a raw React element
         children: {
             control: false,
