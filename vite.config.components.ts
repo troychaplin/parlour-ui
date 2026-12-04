@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 import { readdirSync, existsSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import react from '@vitejs/plugin-react';
-import { useClientDirective } from './scripts/vite-use-client';
+import { clientCodeSplitting, useClientDirective } from './scripts/vite-use-client';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -65,6 +65,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
+      // Required by includeDependenciesRecursively: false in clientCodeSplitting. Each entry keeps
+      // every export it declares, and Rolldown may add internal ones.
+      preserveEntrySignatures: 'allow-extension',
       // Output array gives one config per format. Shared chunks land in
       // dist/components/_shared/ instead of cluttering the root.
       output: [
@@ -73,12 +76,14 @@ export default defineConfig({
           entryFileNames: '[name].mjs',
           chunkFileNames: '_shared/[name]-[hash].mjs',
           assetFileNames,
+          codeSplitting: clientCodeSplitting,
         },
         {
           format: 'cjs',
           entryFileNames: '[name].cjs',
           chunkFileNames: '_shared/[name]-[hash].cjs',
           assetFileNames,
+          codeSplitting: clientCodeSplitting,
         },
       ],
     },
