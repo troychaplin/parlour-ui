@@ -123,3 +123,14 @@ export const WithStartControl: Story = {
         </>
     ),
 };
+
+export const MobileMenu: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    args: {
+        siteTitleAccent: 'Parlour',
+        navItems,
+        menuLabel: 'Site menu',
+    },
+};

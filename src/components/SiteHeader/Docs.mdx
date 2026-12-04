@@ -97,18 +97,25 @@ With no `navItems` and no `children`, the header holds just the title.
 
 ## Layout
 
-The header spans the full width of the page, with the site's root padding either side. Inside it, a `FlexGroup` spreads the title and whichever of the navigation and actions you pass across the wide content width (`--parlour--layout-wide-size`). On narrow screens the row wraps rather than collapsing into a menu: on a phone, the actions drop to a second line below the title and links.
+The header spans the full width of the page, with the site's root padding either side. Inside it, a `FlexGroup` spreads the title and whichever of the navigation and actions you pass across the wide content width (`--parlour--layout-wide-size`).
+
+Below tablet width (768px), `navItems` fold away behind a menu button at the end of the header. The button opens the same `<nav>` as a panel that drops down under the header, its links stacked, and turns into a close button while it's open. The panel closes on Esc, a tap outside it, the button, a click on one of its links, or when the screen widens past tablet. The page behind it doesn't scroll. Without `navItems` there's no button.
+
+<Canvas of={SiteHeaderStories.MobileMenu} />
+
+The button finds the nav by `id`, `site-nav` by default. Pass `navId` if that clashes with another id on the page, and `menuLabel` to change the button's hidden label from "Menu". On a docs page with `DocsLayout.MenuButton` in `start`, both menus are popovers, so opening one closes the other.
 
 ## CSS classes
 
-| Class                               | When applied                                                        |
-| ----------------------------------- | ------------------------------------------------------------------- |
-| `parlour-site-header`               | Always — base class, on the `<header>`                              |
-| `parlour-site-header__start`        | Always — on the `<div>` holding `start` and the title               |
-| `parlour-site-header__branding`     | Always — on the `<div>` around the title                            |
-| `parlour-site-header__title-accent` | `siteTitleAccent` is set and found in `siteTitle` — on the `<span>` |
-| `parlour-site-header__nav`          | `navItems` has at least one link — on the `<nav>`                   |
-| `parlour-site-header__actions`      | `children` are passed — on the `<div>` holding them                 |
+| Class                               | When applied                                                                                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parlour-site-header`               | Always — base class, on the `<header>`                                                                                                         |
+| `parlour-site-header__start`        | Always — on the `<div>` holding `start` and the title                                                                                          |
+| `parlour-site-header__branding`     | Always — on the `<div>` around the title                                                                                                       |
+| `parlour-site-header__title-accent` | `siteTitleAccent` is set and found in `siteTitle` — on the `<span>`                                                                            |
+| `parlour-site-header__nav`          | `navItems` has at least one link — on the `<nav>`, a popover below tablet width                                                                |
+| `parlour-site-header__menu-button`  | `navItems` has at least one link — the [`IconButton`](?path=/docs/components-elements-icon-button--docs) that opens the nav below tablet width |
+| `parlour-site-header__actions`      | `children` are passed — on the `<div>` holding them                                                                                            |
 
 A `className` you pass is appended after `parlour-site-header`. The row is a `FlexGroup`, so its classes appear inside the header as well, along with those of whatever you pass as `children`.
 
@@ -117,7 +124,7 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | Token                                   | Used for                                                        |
 | --------------------------------------- | --------------------------------------------------------------- |
 | `--parlour--spacing-medium`             | Padding above and below the header; gap between nav links       |
-| `--parlour--spacing-small`              | Gap between `start` and the title                               |
+| `--parlour--spacing-small`              | Gap between `start` and the title; menu panel and link padding  |
 | `--parlour--root-padding-x`             | Padding either side of the header                               |
 | `--parlour--color-white`                | Background                                                      |
 | `--parlour--color-neutral-400`          | Bottom border color                                             |
@@ -129,6 +136,8 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | `--parlour--font-family-inter-tight`    | Nav link font family                                            |
 | `--parlour--font-size-small`            | Nav link font size                                              |
 | `--parlour--color-neutral-950`          | Nav link color                                                  |
+| `--parlour--font-size-medium`           | Nav link font size in the menu panel                            |
+| `--parlour--color-neutral-200`          | Lines between links in the menu panel                           |
 
 The bottom border's `1px` width is a raw value rather than a design token.
 
@@ -139,5 +148,6 @@ The bottom border's `1px` width is a raw value rather than a design token.
 - `siteTitleAccent` wraps part of the link text in a `<span>` without changing the text, so screen readers announce the title as written.
 - With `navItems`, the navigation is a `<nav aria-label="Primary">`, announced as the "Primary" navigation landmark. Give any other `<nav>` on the page, such as a footer menu, a different label.
 - The links don't mark the current page with `aria-current`, because the component doesn't know which page is showing.
+- Below tablet width, the menu button is announced with its hidden label ("Menu", or your `menuLabel`) and as expanded or collapsed. Tab moves from it into the open panel, and Esc closes the panel and returns focus to the button. It works without JavaScript; the script only places the panel under the header and closes it on a link click or resize.
 - Hovering or focusing the title swaps its two colors. Keyboard focus also gets the global `:focus-visible` outline, so focus doesn't rely on color alone.
 - Use a `Button` with `href` for anything that goes to another page, so screen readers announce it as a link, and give it text that says where it goes.

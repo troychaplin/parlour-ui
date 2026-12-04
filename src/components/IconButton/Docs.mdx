@@ -1,0 +1,75 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconButtonStories from './IconButton.stories';
+
+<Meta of={IconButtonStories} />
+
+# Icon Button
+
+A square, outlined `<button>` holding one [`Icon`](?path=/docs/components-elements-icon--docs), with its name in visually hidden text. With `openIcon`, it swaps to a second icon while the panel it opens is open.
+
+## When to use
+
+- A control that's clear from its icon alone and short on space: a menu toggle, a close button, a sidebar toggle.
+- Opening a popover panel: pass `popoverTarget` and the browser handles opening and closing, no JavaScript needed.
+- Not for actions that need words to be understood. Use [`Button`](?path=/docs/components-elements-button--docs) with text instead.
+
+## Import
+
+```tsx
+import { IconButton } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// A labelled icon button
+<IconButton icon="menu" label="Menu" onClick={toggleMenu} />
+
+// Opens the popover with id "site-nav", and shows × while it's open
+<IconButton icon="menu" openIcon="close" label="Menu" popoverTarget="site-nav" />
+```
+
+## Examples
+
+### Default
+
+<Canvas of={IconButtonStories.Default} />
+<Controls of={IconButtonStories.Default} />
+
+### With an open icon
+
+The same button closed, and with `data-open` set. Parlour's own panels (`DocsLayout.Sidebar` and `SiteHeader`'s mobile menu) set `data-open` on the buttons that target them as they open and close. For your own popover, set or remove it in a `toggle` event listener.
+
+<Canvas of={IconButtonStories.WithOpenIcon} />
+
+## CSS classes
+
+| Class                             | When applied                                        |
+| --------------------------------- | --------------------------------------------------- |
+| `parlour-icon-button`             | Always — on the `<button>`                          |
+| `parlour-icon-button__icon`       | Always — on each icon                               |
+| `parlour-icon-button__icon--open` | `openIcon` is set — the icon shown with `data-open` |
+| `sr-only`                         | Always — the visually hidden `label`                |
+
+`[data-open]` on the button hides the first icon and shows the open one.
+
+## Design tokens
+
+| Token                             | Controls               |
+| --------------------------------- | ---------------------- |
+| `--parlour--color-neutral-950`    | Icon colour            |
+| `--parlour--color-accent-primary` | Icon colour on hover   |
+| `--parlour--color-neutral-400`    | Border                 |
+| `--parlour--color-black`          | Focus ring             |
+| `--parlour--radius-md`            | Corners                |
+| `--parlour--spacing-3-x-small`    | Focus ring offset      |
+| `--parlour--transition-fast`      | Colour change on hover |
+
+The button's `2.25em` square, the icon's `1.25em` size, and the `1px` border and `2px` focus ring are raw values, so the button scales with the font size around it.
+
+## Accessibility
+
+- A native `<button>` with `type="button"` by default, so it never submits a surrounding form by accident.
+- `label` is required and rendered as visually hidden text, so the button always has a name. The icons are `aria-hidden`.
+- With `popoverTarget`, the browser tells screen readers whether the panel is expanded. Only the icon changes when it opens, not the label.
+- Hover changes colour; the visible focus ring doesn't rely on colour alone.

@@ -92,6 +92,7 @@
 
 .parlour-docs-nav__chevron {
     flex: none;
+    font-size: var(--parlour--font-size-x-small);
     color: var(--parlour--color-neutral-600);
     transition: transform var(--parlour--transition-fast);
 }

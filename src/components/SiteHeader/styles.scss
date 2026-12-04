@@ -1,3 +1,6 @@
+@use '../../styles/c2b/parlour-variables' as *;
+@use '../../styles/mixins/popover-panel' as *;
+
 .parlour-site-header {
     padding-block: var(--parlour--spacing-medium);
     padding-inline: var(--parlour--root-padding-x);
@@ -56,5 +59,57 @@
             color: var(--parlour--color-neutral-950);
             text-decoration: none;
         }
+    }
+}
+
+// The menu button only shows below tablet, where the nav folds behind it
+.parlour-site-header__menu-button {
+    @include above-tablet {
+        display: none;
+    }
+}
+
+// Below tablet, the nav is a popover panel dropping down from under the header, its links stacked:
+// see the popover-panel mixins
+@include below-tablet {
+    .parlour-site-header__nav[popover] {
+        @include popover-panel(--parlour-site-nav-collapsed, var(--parlour--color-white));
+        @include popover-panel-dropdown;
+
+        padding: var(--parlour--spacing-small) var(--parlour--root-padding-x);
+
+        ul {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        li {
+            font-size: var(--parlour--font-size-medium);
+            border-bottom: 1px solid var(--parlour--color-neutral-200);
+        }
+
+        a {
+            display: block;
+            padding-block: var(--parlour--spacing-small);
+        }
+    }
+}
+
+// Above tablet, the popover is the ordinary inline nav, whether or not it was opened
+@include above-tablet {
+    .parlour-site-header__nav[popover] {
+        --parlour-site-nav-collapsed: 0;
+
+        display: block;
+        position: static;
+        inset: auto;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
     }
 }

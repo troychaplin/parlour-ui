@@ -1,0 +1,110 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DocsTocStories from './DocsToc.stories';
+
+<Meta of={DocsTocStories} />
+
+# Docs Toc
+
+An "On this page" list of links to the headings of the current article. Renders a `<nav>` with a title and a list, or the list inside a `<details>` box when `isCollapsible` is set, and marks the section being read as the reader scrolls.
+
+## When to use
+
+- In `DocsLayout.Toc`, the on-this-page column beside a documentation article.
+- At the top of the article with `isCollapsible`, so readers on smaller screens still get the links when the column is hidden.
+- Not for navigating between pages. Use [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) for the chapters of a project, and [`PrevNext`](?path=/docs/components-navigation-prev-next--docs) for the pages either side.
+
+## Import
+
+```tsx
+import { DocsToc, type DocsTocItem } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+const items: DocsTocItem[] = [
+    { href: '#install', label: 'Install' },
+    { href: '#options', label: 'Options' },
+    { href: '#colours', label: 'Colours', level: 3 },
+];
+
+// In the on-this-page column
+<DocsLayout.Toc isSticky>
+    <DocsToc items={items} />
+</DocsLayout.Toc>
+
+// The same links at the top of the article, for screens without the column
+<DocsLayout.Content>
+    <DocsToc items={items} isCollapsible />
+    …
+</DocsLayout.Content>
+```
+
+Each `href` points at a heading's `id`. Build the list from the same data that renders the headings, so the two can't drift.
+
+## Examples
+
+### Default
+
+<Canvas of={DocsTocStories.Default} />
+<Controls of={DocsTocStories.Default} />
+
+### Collapsible
+
+The list in a bordered box that opens from its title. In a `DocsLayout` that has a Toc column, it hides itself once the column appears (above 1348px), so placing both shows the links once at any width.
+
+<Canvas of={DocsTocStories.Collapsible} />
+
+### Scroll spy
+
+Scroll the article: the link for the section that has passed the top quarter of the window is marked as current. Before any heading reaches that line, the first link is.
+
+<Canvas of={DocsTocStories.ScrollSpy} />
+
+## CSS classes
+
+| Class                             | When applied                                                   |
+| --------------------------------- | -------------------------------------------------------------- |
+| `parlour-docs-toc`                | Always — on the `<nav>`                                        |
+| `parlour-docs-toc--collapsible`   | `isCollapsible`                                                |
+| `parlour-docs-toc__title`         | Always — the `<p>` title, or the `<summary>` when collapsible  |
+| `parlour-docs-toc__details`       | `isCollapsible` — the `<details>` box                          |
+| `parlour-docs-toc__chevron`       | `isCollapsible` — turns when the box is open                   |
+| `parlour-docs-toc__list`          | Always — the list of links                                     |
+| `parlour-docs-toc__item`          | Always — each `<li>`                                           |
+| `parlour-docs-toc__item--level-3` | `level: 3` on the item — indented under the level-2 item above |
+| `parlour-docs-toc__link`          | Always — each link                                             |
+
+The current link is marked with `aria-current="location"`, which the stylesheet styles directly rather than through a class. The rules are scoped under `.parlour-docs-toc`, so article styles for `<p>`, `<ul>` and `<a>` don't reach into the list.
+
+## Design tokens
+
+| Token                                | Controls                                           |
+| ------------------------------------ | -------------------------------------------------- |
+| `--parlour--font-family-inter-tight` | Title and links                                    |
+| `--parlour--font-size-small`         | Title and links                                    |
+| `--parlour--font-weight-medium`      | Title and the current link                         |
+| `--parlour--font-weight-normal`      | Other links                                        |
+| `--parlour--line-height-normal`      | Links                                              |
+| `--parlour--color-neutral-950`       | Title                                              |
+| `--parlour--color-neutral-700`       | Links                                              |
+| `--parlour--color-black`             | Hovered and current links; focus outlines          |
+| `--parlour--color-accent-primary`    | The current link's left rule                       |
+| `--parlour--color-neutral-300`       | The list's left rule; the collapsible box's border |
+| `--parlour--color-neutral-600`       | Chevron                                            |
+| `--parlour--spacing-3-x-small`       | Link padding above and below; focus outline offset |
+| `--parlour--spacing-small`           | Link indent; gap under the title; box padding      |
+| `--parlour--spacing-large`           | Level-3 link indent                                |
+| `--parlour--spacing-normal`          | Collapsible box side padding                       |
+| `--parlour--spacing-x-small`         | Gap between title and chevron                      |
+| `--parlour--radius-md`               | Collapsible box corners                            |
+| `--parlour--transition-fast`         | Link colour and rule; chevron turn                 |
+
+The rule widths (`1px` list, `2px` current link, `2px` focus outline) and the `-1px` offset that lays the current link's rule over the list's are raw values. So is the reading line, a quarter of the window's height down.
+
+## Accessibility
+
+- A `<nav>` named by its title ("On this page" by default), so screen reader users can jump to it from the landmarks list. Pass `aria-label` to name it differently.
+- The current section's link has `aria-current="location"`, so it's announced as the current location, not only shown by its colour and accent rule. Its weight changes too.
+- The collapsible version is a native `<details>`/`<summary>`: Tab reaches the title, Enter or Space opens it, and its expanded state is announced.
+- Without JavaScript, the list still works as links; only the current-section marking needs it.

@@ -137,10 +137,7 @@ export const ReadingProgress: Story = {
                     key={chapter.prefix}
                     prefix={chapter.prefix}
                     title={chapter.title}
-                    progress={chapter.progress}
-                    progressLabel={chapter.progressLabel}
-                    isOpen={chapter.isOpen}
-                    isCurrent={chapter.isCurrent}
+                    progress="auto"
                 >
                     {chapter.items.map((item) => (
                         <DocsNav.Item key={item.href} href={item.href} status={item.status}>
@@ -171,10 +168,7 @@ export const InDocsLayout: Story = {
                             key={chapter.prefix}
                             prefix={chapter.prefix}
                             title={chapter.title}
-                            progress={chapter.progress}
-                            progressLabel={chapter.progressLabel}
-                            isOpen={chapter.isOpen}
-                            isCurrent={chapter.isCurrent}
+                            progress="auto"
                         >
                             {chapter.items.map((item) => (
                                 <DocsNav.Item key={item.href} href={item.href} status={item.status}>

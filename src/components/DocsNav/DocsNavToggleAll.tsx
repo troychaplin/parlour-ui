@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../Icon/Icon';
 
 export interface DocsNavToggleAllProps {
     expandLabel: string;
@@ -52,17 +53,7 @@ export const DocsNavToggleAll = ({ expandLabel, collapseLabel }: DocsNavToggleAl
             className="parlour-docs-nav__toggle-all"
             onClick={toggleAll}
         >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-            >
-                <path d={allOpen ? 'M7 20l5-5 5 5M7 4l5 5 5-5' : 'M7 15l5 5 5-5M7 9l5-5 5 5'} />
-            </svg>
+            <Icon name={allOpen ? 'collapse' : 'expand'} />
             {allOpen ? collapseLabel : expandLabel}
         </button>
     );

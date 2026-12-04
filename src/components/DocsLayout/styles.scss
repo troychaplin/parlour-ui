@@ -1,4 +1,5 @@
 @use '../../styles/c2b/parlour-variables' as *;
+@use '../../styles/mixins/popover-panel' as *;
 
 // The on-this-page column only appears once there's room for the sidebar, the content column and
 // the Toc side by side. Built from the layout tokens, since custom properties can't go in @media.
@@ -109,6 +110,14 @@ $docs-collapse-breakpoint: 1024px;
     }
 }
 
+// A collapsible DocsToc at the top of the article repeats the Toc column's links, so it steps aside
+// once the column shows
+@media (width > #{$docs-toc-breakpoint}) {
+    .parlour-docs-layout:has(> .parlour-docs-layout__toc) .parlour-docs-toc--collapsible {
+        display: none;
+    }
+}
+
 // Whatever goes in a side column (a search field, a chapter nav) stacks with a gap between pieces
 .parlour-docs-layout__stack {
     display: flex;
@@ -131,95 +140,22 @@ $docs-collapse-breakpoint: 1024px;
     }
 }
 
-// The menu button only shows while the sidebar is collapsed. It resets the base button styles,
-// which give every button a dark fill.
+// The menu button (an IconButton) only shows while the sidebar is collapsed
 .parlour-docs-layout__menu-button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 2.25em;
-    height: 2.25em;
-    padding: 0;
-    color: var(--parlour--color-neutral-950);
-    background-color: transparent;
-    border: 1px solid var(--parlour--color-neutral-400);
-    border-radius: var(--parlour--radius-md);
-    cursor: pointer;
-    transition: color var(--parlour--transition-fast);
-
-    &:hover {
-        color: var(--parlour--color-accent-primary);
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--parlour--color-black);
-        outline-offset: var(--parlour--spacing-3-x-small);
-    }
-
-    svg {
-        width: 1.25em;
-        height: 1.25em;
-    }
-
     @include docs-expanded {
         display: none;
     }
 }
 
-// While its panel is open, the menu button shows a close icon: the same button toggles it shut
-.parlour-docs-layout__menu-icon--close,
-:root:has(.parlour-docs-layout__sidebar[popover]:popover-open)
-    .parlour-docs-layout__menu-icon:not(.parlour-docs-layout__menu-icon--close) {
-    display: none;
-}
-
-:root:has(.parlour-docs-layout__sidebar[popover]:popover-open)
-    .parlour-docs-layout__menu-icon--close {
-    display: block;
-}
-
-// Collapsed, the sidebar is a popover the menu button opens: a panel above the page that scrolls on
-// its own while the page behind it stays put. It opens under the header holding the menu button,
-// which stays usable as the close button, so the page below the panel is dimmed by a shadow
-// clipped at the panel's top edge rather than by the backdrop, which would cover the header too.
-// Closing animates as well, since display and overlay transition as discrete properties. The
-// transition only applies while the menu button opens or closes the panel (`data-animating`, set
-// by the component), so narrowing the window past the breakpoint doesn't fade the column out.
+// Collapsed, the sidebar is a popover panel the menu button opens: see the popover-panel mixins.
+// Without a menu button to measure from, it starts at `topSpace`.
 @include docs-collapsed {
     .parlour-docs-layout__sidebar[popover] {
-        --parlour-docs-collapsed: 1;
-        --parlour-docs-panel-top-edge: var(--parlour-docs-panel-top, var(--parlour-docs-top-space));
-
-        position: fixed;
-        margin: 0;
-        border: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        color: inherit;
-        background-color: var(--parlour--color-neutral-50);
-        box-shadow: 0 0 0 100vmax
-            color-mix(in srgb, var(--parlour--color-neutral-950) 40%, transparent);
-        clip-path: inset(0 -100vmax -100vmax);
-        opacity: 0;
-
-        &[data-animating] {
-            transition:
-                transform var(--parlour--transition-base),
-                opacity var(--parlour--transition-base),
-                display var(--parlour--transition-base) allow-discrete,
-                overlay var(--parlour--transition-base) allow-discrete;
-        }
-
-        &:popover-open {
-            transform: none;
-            opacity: 1;
-        }
-
-        &::backdrop {
-            background-color: transparent;
-            pointer-events: none;
-        }
+        @include popover-panel(
+            --parlour-docs-collapsed,
+            var(--parlour--color-neutral-50),
+            var(--parlour-docs-top-space)
+        );
 
         // The panel scrolls as a whole, so the sticky wrapper inside it stands down
         .parlour-docs-layout__sticky {
@@ -229,59 +165,15 @@ $docs-collapse-breakpoint: 1024px;
         }
     }
 
-    // Full width and the rest of the screen's height, sliding down. It covers the page entirely, so
-    // there's nothing to dim.
     .parlour-docs-layout__sidebar--dropdown[popover] {
-        inset: var(--parlour-docs-panel-top-edge) 0 0;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        box-shadow: none;
-        transform: translateY(-0.5rem);
-
-        &:popover-open {
-            @starting-style {
-                transform: translateY(-0.5rem);
-                opacity: 0;
-            }
-        }
+        @include popover-panel-dropdown;
     }
 
-    // The rest of the screen's height, sliding in from the left edge
     .parlour-docs-layout__sidebar--drawer[popover] {
-        inset: var(--parlour-docs-panel-top-edge) auto 0 0;
-        width: min(var(--parlour-docs-sidebar-width), 88vw);
-        height: auto;
-        max-height: none;
-        border-right: var(--parlour-docs-divider);
-        transform: translateX(-100%);
-
-        &:popover-open {
-            @starting-style {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-        }
-    }
-
-    // The page behind an open panel doesn't scroll
-    html:has(.parlour-docs-layout__sidebar[popover]:popover-open) {
-        overflow: hidden;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .parlour-docs-layout__sidebar[popover] {
-        &.parlour-docs-layout__sidebar--dropdown,
-        &.parlour-docs-layout__sidebar--drawer {
-            transform: none;
-
-            &:popover-open {
-                @starting-style {
-                    transform: none;
-                }
-            }
-        }
+        @include popover-panel-drawer(
+            min(var(--parlour-docs-sidebar-width), 88vw),
+            var(--parlour-docs-divider)
+        );
     }
 }
 

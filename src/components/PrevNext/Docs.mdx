@@ -1,0 +1,110 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PrevNextStories from './PrevNext.stories';
+
+<Meta of={PrevNextStories} />
+
+# Prev Next
+
+Links to the pages before and after the current one in a sequence, such as the chapters of a guide or the posts of a blog. Renders a `<nav>` with up to two links, each a small caption with an arrow over the page's title, or nothing when neither is set.
+
+## When to use
+
+- At the end of a documentation page, in [`DocsLayout.Footer`](?path=/docs/components-layout-docs-layout--docs), to carry the reader through a guide in order.
+- Between blog posts or any other ordered run of pages: change the captions to "Older post" and "Newer post".
+- Not for numbered pages of a list. Use [`Pagination`](?path=/docs/components-navigation-pagination--docs) for page 1, 2, 3 of search results or an archive.
+
+## Import
+
+```tsx
+import { PrevNext } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Both directions
+<PrevNext
+    prev={{ href: '/docs/drop-cap', label: 'Drop-cap' }}
+    next={{ href: '/docs/aside', label: 'Aside' }}
+/>
+
+// First page of a guide: next only, kept on the right
+<PrevNext next={{ href: '/docs/install', label: 'Install' }} />
+
+// Blog wording
+<PrevNext
+    prev={{ href: '/blog/older', label: 'An older post' }}
+    next={{ href: '/blog/newer', label: 'A newer post' }}
+    prevCaption="Older post"
+    nextCaption="Newer post"
+    label="More posts"
+/>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={PrevNextStories.Default} />
+<Controls of={PrevNextStories.Default} />
+
+### Next only
+
+On the first page of a sequence. The next link keeps its place on the right, so it lines up with the next link on every other page.
+
+<Canvas of={PrevNextStories.NextOnly} />
+
+### Previous only
+
+On the last page of a sequence.
+
+<Canvas of={PrevNextStories.PrevOnly} />
+
+### Blog posts
+
+The same component between posts, with captions and a landmark name to match.
+
+<Canvas of={PrevNextStories.BlogPosts} />
+
+## CSS classes
+
+| Class                           | When applied                                       |
+| ------------------------------- | -------------------------------------------------- |
+| `parlour-prev-next`             | Always — on the `<nav>`                            |
+| `parlour-prev-next__link`       | Always — each link                                 |
+| `parlour-prev-next__link--prev` | `prev` is set — the left link                      |
+| `parlour-prev-next__link--next` | `next` is set — the right link, text aligned right |
+| `parlour-prev-next__caption`    | Always — the caption and arrow line                |
+| `parlour-prev-next__title`      | Always — the page title                            |
+
+The link rules are scoped under `.parlour-prev-next`, so article link styles such as `DocsLayout.Content`'s bold and underline don't reach in.
+
+## Design tokens
+
+| Token                                   | Controls                                                                |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| `--parlour--font-family-inter-tight`    | Titles                                                                  |
+| `--parlour--font-family-jetbrains-mono` | Captions                                                                |
+| `--parlour--font-size-small`            | Titles                                                                  |
+| `--parlour--font-size-x-small`          | Captions                                                                |
+| `--parlour--font-weight-medium`         | Titles                                                                  |
+| `--parlour--font-weight-normal`         | Link text weight reset                                                  |
+| `--parlour--line-height-normal`         | Titles                                                                  |
+| `--parlour--color-black`                | Titles; focus outline                                                   |
+| `--parlour--color-neutral-700`          | Captions                                                                |
+| `--parlour--color-neutral-300`          | Link borders                                                            |
+| `--parlour--color-accent-primary`       | Border and title on hover                                               |
+| `--parlour--radius-md`                  | Link corners                                                            |
+| `--parlour--spacing-normal`             | Gap between the links; side padding                                     |
+| `--parlour--spacing-small`              | Padding above and below                                                 |
+| `--parlour--spacing-3-x-small`          | Gap between caption and title, and in the caption; focus outline offset |
+| `--parlour--transition-fast`            | Border and title colour on hover                                        |
+
+The `1px` border and `2px` focus outline are raw values.
+
+## Accessibility
+
+- A `<nav>` named "More pages" by default, so it's listed as its own landmark. Pass `label` to name it for your content, such as "More posts".
+- Each link's text reads as its caption then its title ("Previous Drop-cap"), so the direction is in the words, not only the arrow. The arrows are `aria-hidden` icons.
+- The links carry `rel="prev"` and `rel="next"`.
+- Links come from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so they use your router's link component. That makes `PrevNext` a client component.

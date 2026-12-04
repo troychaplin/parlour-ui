@@ -17,6 +17,24 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `Icon`, a set of interface icons (`sidebar`, `menu`, `close`, `chevron-down`, `expand`, `collapse`, `search`, `arrow-left`, `arrow-right`) drawn in the text colour at the text size. DocsLayout, DocsNav and DocsSearch use it in place of their own inline SVGs.
+
+_Added_ `IconButton`, a square icon-only button with a visually hidden label. With `openIcon`, it swaps icons while the panel it opens is open.
+
+_Added_ `DocsToc`, an "On this page" list of links to the article's headings that marks the section being read. `isCollapsible` puts it in a `<details>` box for the top of the article, which hides itself in a `DocsLayout` once the Toc column shows.
+
+_Added_ `PrevNext`, links to the pages before and after the current one, for the end of a docs page or between blog posts.
+
+_Added_ `SiteHeader` folds `navItems` into a dropdown menu below tablet width, opened by a menu button at the end of the header. New `menuLabel` and `navId` props.
+
+_Added_ `DocsSearch` `shortcutKey` prop: ⌘ or Ctrl and the key focus the field, opening a collapsed sidebar first.
+
+_Added_ `DocsNav.Chapter` `progress="auto"` counts the read pages among its items ("2/11", read as "2 of 11 read"). `DocsNav` scrolls the current page's link into view in a sidebar or panel that scrolls on its own; `scrollToCurrent={false}` turns it off.
+
+_Changed_ `DocsNav.Chapter` opens and marks itself current when one of its items has `status="current"`, unless `isOpen` or `isCurrent` is passed.
+
+_Changed_ `DocsLayout.MenuButton` is now an `IconButton`: its icons are `parlour-icon` elements rather than `parlour-docs-layout__menu-icon`.
+
 _Fixed_ Per-component entry points (`@troychaplin/parlour-ui/DocsNav` and the rest) put each `'use client'` module in a chunk of its own instead of marking the whole entry as client code. A Server Component can now use a compound's parts, such as `<DocsNav.Chapter>` and `<DocsNav.Item>`, imported from its entry point. Before this, Next.js failed with "Element type is invalid" because it read the part off a client reference.
 
 _Added_ `SiteHeader` `start` prop, for a control before the title such as `DocsLayout.MenuButton`.

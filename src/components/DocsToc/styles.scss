@@ -1,0 +1,102 @@
+.parlour-docs-toc {
+    font-family: var(--parlour--font-family-inter-tight);
+    font-size: var(--parlour--font-size-small);
+}
+
+// Scoped under the block so article and base styles for <p>, <ul> and <a> don't reach in
+.parlour-docs-toc .parlour-docs-toc__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--parlour--spacing-x-small);
+    margin: 0 0 var(--parlour--spacing-small);
+    padding: 0;
+    color: var(--parlour--color-neutral-950);
+    font-weight: var(--parlour--font-weight-medium);
+}
+
+.parlour-docs-toc .parlour-docs-toc__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--parlour--color-neutral-300);
+}
+
+.parlour-docs-toc .parlour-docs-toc__item {
+    margin: 0;
+    padding: 0;
+}
+
+// Each link's left edge sits over the list's rule, so the current one can draw over it in accent
+.parlour-docs-toc .parlour-docs-toc__link {
+    display: block;
+    margin-left: -1px;
+    padding: var(--parlour--spacing-3-x-small) 0 var(--parlour--spacing-3-x-small)
+        var(--parlour--spacing-small);
+    border-left: 2px solid transparent;
+    color: var(--parlour--color-neutral-700);
+    font-weight: var(--parlour--font-weight-normal);
+    line-height: var(--parlour--line-height-normal);
+    text-decoration: none;
+    transition:
+        color var(--parlour--transition-fast),
+        border-color var(--parlour--transition-fast);
+
+    &:hover {
+        color: var(--parlour--color-black);
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: 0;
+    }
+
+    &[aria-current='location'] {
+        border-left-color: var(--parlour--color-accent-primary);
+        color: var(--parlour--color-black);
+        font-weight: var(--parlour--font-weight-medium);
+    }
+}
+
+.parlour-docs-toc .parlour-docs-toc__item--level-3 .parlour-docs-toc__link {
+    padding-left: var(--parlour--spacing-large);
+}
+
+// Collapsible: a bordered box whose summary is the title, for the top of an article
+.parlour-docs-toc__details {
+    padding: var(--parlour--spacing-small) var(--parlour--spacing-normal);
+    border: 1px solid var(--parlour--color-neutral-300);
+    border-radius: var(--parlour--radius-md);
+
+    &[open] .parlour-docs-toc__title {
+        margin-bottom: var(--parlour--spacing-small);
+    }
+}
+
+.parlour-docs-toc .parlour-docs-toc__details .parlour-docs-toc__title {
+    margin: 0;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-docs-toc__chevron {
+    flex: none;
+    color: var(--parlour--color-neutral-600);
+    transition: transform var(--parlour--transition-fast);
+
+    .parlour-docs-toc__details[open] & {
+        transform: rotate(180deg);
+    }
+}

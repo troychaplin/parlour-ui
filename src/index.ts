@@ -43,6 +43,8 @@ export { BrandIcon, type BrandIconProps } from './components/BrandIcon/BrandIcon
 export { brandIcons, type BrandIconName } from './components/BrandIcon/brandIcons';
 export { Button, type ButtonProps } from './components/Button/Button';
 export { ButtonGroup } from './components/ButtonGroup/ButtonGroup';
+export { Icon, type IconProps, icons, type IconName } from './components/Icon';
+export { IconButton, type IconButtonProps } from './components/IconButton';
 
 // Cards
 export { Card, type CardProps } from './components/Card/Card';
@@ -86,7 +88,9 @@ export {
     type DocsNavItemProps,
 } from './components/DocsNav';
 export { DocsSearch, type DocsSearchProps } from './components/DocsSearch';
+export { DocsToc, type DocsTocProps, type DocsTocItem } from './components/DocsToc';
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination';
+export { PrevNext, type PrevNextProps, type PrevNextLink } from './components/PrevNext';
 
 // Utilities
 export { LinkProvider } from './components/LinkProvider/index';

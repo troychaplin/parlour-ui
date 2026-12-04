@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 
 import { FlexGroup } from '../FlexGroup/FlexGroup';
+import { IconButton } from '../IconButton/IconButton';
 import { useLinkContext } from '../LinkProvider';
 import { maxWidthClasses } from '../../utils/propClasses';
+import { usePopoverPanel } from '../../utils/usePopoverPanel';
 
 import './styles.scss';
 
@@ -22,6 +24,8 @@ export interface SiteHeaderProps {
     siteTitleAccent?: string;
     navItems?: SiteHeaderNavItem[];
     maxWidth?: maxWidthKeys;
+    menuLabel?: string;
+    navId?: string;
     className?: string;
 }
 
@@ -45,10 +49,17 @@ export const SiteHeader = ({
     siteTitleAccent,
     navItems,
     maxWidth = 'alignwide',
+    menuLabel = 'Menu',
+    navId = 'site-nav',
 }: SiteHeaderProps) => {
     const rootClasses = ['parlour-site-header', className].filter(Boolean).join(' ');
     const LinkComponent = useLinkContext();
     const [titleStart, titleAccent, titleEnd] = splitTitle(siteTitle, siteTitleAccent);
+    const navRef = useRef<HTMLElement>(null);
+    const hasNav = Boolean(navItems && navItems.length > 0);
+
+    // Below tablet the nav folds into a dropdown panel opened by the menu button
+    usePopoverPanel(navRef, { collapsedProperty: '--parlour-site-nav-collapsed', enabled: hasNav });
 
     return (
         <header className={rootClasses}>
@@ -70,8 +81,14 @@ export const SiteHeader = ({
                         </p>
                     </div>
                 </div>
-                {navItems && navItems.length > 0 && (
-                    <nav className="parlour-site-header__nav" aria-label="Primary">
+                {hasNav && navItems && (
+                    <nav
+                        ref={navRef}
+                        id={navId}
+                        className="parlour-site-header__nav"
+                        aria-label="Primary"
+                        popover="auto"
+                    >
                         <ul>
                             {navItems.map(({ href, label }) => (
                                 <li key={href}>
@@ -82,6 +99,16 @@ export const SiteHeader = ({
                     </nav>
                 )}
                 {children && <div className="parlour-site-header__actions">{children}</div>}
+                {hasNav && (
+                    <IconButton
+                        icon="menu"
+                        openIcon="close"
+                        label={menuLabel}
+                        className="parlour-site-header__menu-button"
+                        popoverTarget={navId}
+                        aria-controls={navId}
+                    />
+                )}
             </FlexGroup>
         </header>
     );

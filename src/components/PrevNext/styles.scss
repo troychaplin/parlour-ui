@@ -1,0 +1,58 @@
+// Two cells side by side; next always takes the second, so it stays on the right without a prev
+.parlour-prev-next {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--parlour--spacing-normal);
+    width: 100%;
+    font-family: var(--parlour--font-family-inter-tight);
+}
+
+// Scoped under the block so article link styles (bold, underline on hover) don't reach in
+.parlour-prev-next .parlour-prev-next__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--parlour--spacing-3-x-small);
+    padding: var(--parlour--spacing-small) var(--parlour--spacing-normal);
+    border: 1px solid var(--parlour--color-neutral-300);
+    border-radius: var(--parlour--radius-md);
+    color: var(--parlour--color-black);
+    font-weight: var(--parlour--font-weight-normal);
+    text-decoration: none;
+    transition: border-color var(--parlour--transition-fast);
+
+    &:hover {
+        border-color: var(--parlour--color-accent-primary);
+        text-decoration: none;
+
+        .parlour-prev-next__title {
+            color: var(--parlour--color-accent-primary);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-prev-next__link--next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.parlour-prev-next__caption {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--parlour--spacing-3-x-small);
+    color: var(--parlour--color-neutral-700);
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: var(--parlour--font-size-x-small);
+}
+
+.parlour-prev-next__title {
+    font-size: var(--parlour--font-size-small);
+    font-weight: var(--parlour--font-weight-medium);
+    line-height: var(--parlour--line-height-normal);
+    transition: color var(--parlour--transition-fast);
+}

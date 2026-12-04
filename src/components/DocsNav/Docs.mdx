@@ -25,7 +25,7 @@ import { DocsNav } from '@troychaplin/parlour-ui';
 ```tsx
 // A chapter with a prefix, progress and read states
 <DocsNav>
-    <DocsNav.Chapter prefix="01" title="Blocks" progress="2/11" progressLabel="2 of 11 read" isOpen isCurrent>
+    <DocsNav.Chapter prefix="01" title="Blocks" progress="auto">
         <DocsNav.Item href="/docs/blocks/drop-cap" status="read">Drop-cap</DocsNav.Item>
         <DocsNav.Item href="/docs/blocks/pull-quote" status="current">Pull-quote</DocsNav.Item>
         <DocsNav.Item href="/docs/blocks/aside">Aside</DocsNav.Item>
@@ -34,13 +34,22 @@ import { DocsNav } from '@troychaplin/parlour-ui';
 
 // Just titles: no prefix or progress is drawn
 <DocsNav>
-    <DocsNav.Chapter title="Getting started" isOpen>
+    <DocsNav.Chapter title="Getting started">
         <DocsNav.Item href="/docs/install" status="current">Install</DocsNav.Item>
     </DocsNav.Chapter>
 </DocsNav>
 ```
 
 `prefix` takes any short text — numbers, letters, a symbol. `prefix`, `progress` and `progressLabel` are all optional, and nothing is drawn in their place when they're left out.
+
+A chapter works out its state from its items:
+
+- It opens and marks itself current when one of its items has `status="current"`. Pass `isOpen` or `isCurrent` to decide for yourself.
+- `progress="auto"` counts its read items, drawing "2/11" and announcing "2 of 11 read". Any other `progress` text is drawn as written, with `progressLabel` for screen readers.
+
+This reads the `DocsNav.Item` children directly. Items wrapped in your own component can't be read, so pass the props instead.
+
+`DocsNav` also brings the current page's link into view in a long nav: when the sidebar or a collapsed panel scrolls on its own and the link is outside it, that box scrolls to centre it. The page itself never moves. Pass `scrollToCurrent={false}` to turn this off.
 
 ## Examples
 
@@ -97,7 +106,7 @@ The nav under a `DocsSearch` in `DocsLayout.Sidebar`.
 | `parlour-docs-nav__item`             | Always — each page link                                           |
 | `parlour-docs-nav__item--{status}`   | The item's `status`: `read`, `current` or `unread` (default)      |
 | `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                       |
-| `sr-only`                            | `status="read"`, and `progressLabel` alongside `progress`         |
+| `sr-only`                            | `status="read"`; the progress label alongside `progress`          |
 
 The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Content`.
 
@@ -137,5 +146,5 @@ Line and outline widths (`1px`, `2px`) and the icons' SVG stroke widths are raw 
 - The expand / collapse all button is a plain `<button>` whose text says what it will do. It needs JavaScript, which is why `DocsNav` renders it as its own client component; the chapters themselves work without it.
 - The current page's link has `aria-current="page"`.
 - Read pages add visually hidden "(read)" text, so the state isn't carried by the icon's colour or shape alone. Current pages are announced through `aria-current`. Every status icon is `aria-hidden`.
-- Visible progress like "2/11" is read as written unless you pass `progressLabel` (for example "2 of 11 read"), which screen readers hear instead.
+- With `progress="auto"`, screen readers hear "2 of 11 read" rather than "2/11". Other visible progress is read as written unless you pass `progressLabel`, which screen readers hear instead.
 - Item links come from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so they use your router's link component. That makes `DocsNav.Item` a client component.

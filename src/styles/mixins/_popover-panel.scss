@@ -1,0 +1,109 @@
+// A popover panel: an element with `popover="auto"` that's an ordinary part of the page on wide
+// screens and, inside the component's own collapsed media query, a panel opened by a button.
+// `usePopoverPanel` (src/utils/usePopoverPanel.ts) supplies the behaviour these styles expect:
+// `--parlour-panel-top` (the bottom of the header holding the button) and `data-animating`.
+//
+// Include `popover-panel` and one shape, `popover-panel-dropdown` or `popover-panel-drawer`, on the
+// `[popover]` selector inside the collapsed media query.
+
+// The panel sits above the page and scrolls on its own while the page behind it stays put. It
+// opens under the header holding its button, which stays usable as the close button, so the page
+// below the panel is dimmed by a shadow clipped at the panel's top edge rather than by the
+// backdrop, which would cover the header too. Closing animates as well, since display and overlay
+// transition as discrete properties. The transition only applies while the button opens or closes
+// the panel (`data-animating`), so a resize that folds the panel away doesn't fade it out.
+//
+// $collapsed-property: set to 1 here, read by the hook to tell collapsed from expanded
+// $background: the panel's fill
+// $fallback-top: where the panel starts when there's no button to measure from
+@mixin popover-panel($collapsed-property, $background, $fallback-top: 0px) {
+    #{$collapsed-property}: 1;
+    --parlour-panel-top-edge: var(--parlour-panel-top, #{$fallback-top});
+
+    position: fixed;
+    margin: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: inherit;
+    background-color: $background;
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--parlour--color-neutral-950) 40%, transparent);
+    clip-path: inset(0 -100vmax -100vmax);
+    opacity: 0;
+
+    &[data-animating] {
+        transition:
+            transform var(--parlour--transition-base),
+            opacity var(--parlour--transition-base),
+            display var(--parlour--transition-base) allow-discrete,
+            overlay var(--parlour--transition-base) allow-discrete;
+    }
+
+    &:popover-open {
+        transform: none;
+        opacity: 1;
+    }
+
+    &::backdrop {
+        background-color: transparent;
+        pointer-events: none;
+    }
+
+    // The page behind an open panel doesn't scroll
+    @at-root html:has(#{&}:popover-open) {
+        overflow: hidden;
+    }
+}
+
+// With reduced motion the panel only fades
+@mixin popover-panel-still {
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+
+        &:popover-open {
+            @starting-style {
+                transform: none;
+            }
+        }
+    }
+}
+
+// Full width and the rest of the screen's height, sliding down. It covers the page entirely, so
+// there's nothing to dim.
+@mixin popover-panel-dropdown {
+    inset: var(--parlour-panel-top-edge) 0 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    box-shadow: none;
+    transform: translateY(-0.5rem);
+
+    &:popover-open {
+        @starting-style {
+            transform: translateY(-0.5rem);
+            opacity: 0;
+        }
+    }
+
+    @include popover-panel-still;
+}
+
+// The rest of the screen's height at $width, sliding in from the left edge, with the page beside
+// it dimmed
+@mixin popover-panel-drawer($width, $divider) {
+    inset: var(--parlour-panel-top-edge) auto 0 0;
+    width: $width;
+    height: auto;
+    max-height: none;
+    border-right: $divider;
+    transform: translateX(-100%);
+
+    &:popover-open {
+        @starting-style {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+    }
+
+    @include popover-panel-still;
+}

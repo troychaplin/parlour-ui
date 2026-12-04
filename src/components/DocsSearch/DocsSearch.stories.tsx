@@ -35,6 +35,7 @@ export const WithShortcutHint: Story = {
         action: '/docs/search',
         placeholder: 'Find in Glyph Blocks',
         shortcutHint: '⌘K',
+        shortcutKey: 'k',
     },
 };
 

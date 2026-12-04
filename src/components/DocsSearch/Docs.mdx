@@ -11,7 +11,7 @@ A search field for a documentation sidebar. Renders a `<form role="search">` tha
 
 - Put a search field at the top of [`DocsLayout.Sidebar`](?path=/docs/components-layout-docs-layout--docs), above the [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) chapters.
 - Use it when search is a results page on your site. It submits a plain form, so it works with no JavaScript.
-- Don't use it for live search-as-you-type or a command palette. It has no suggestions, and `shortcutHint` only draws the hint: wiring up the keyboard shortcut is up to your site.
+- Don't use it for live search-as-you-type or a command palette. It has no suggestions; `shortcutKey` only focuses the field.
 
 ## Import
 
@@ -25,8 +25,8 @@ import { DocsSearch } from '@troychaplin/parlour-ui';
 // Submits to /docs/search?s=…
 <DocsSearch action="/docs/search" placeholder="Find in the docs" />
 
-// With a keyboard hint, and a custom query parameter
-<DocsSearch action="/search" name="q" shortcutHint="⌘K" />
+// ⌘K or Ctrl+K focuses the field, with the hint drawn at its end, and a custom query parameter
+<DocsSearch action="/search" name="q" shortcutKey="k" shortcutHint="⌘K" />
 
 // On the results page, showing the current query
 <DocsSearch action="/docs/search" defaultValue={query} />
@@ -41,7 +41,7 @@ import { DocsSearch } from '@troychaplin/parlour-ui';
 
 ### With shortcut hint
 
-`shortcutHint` adds a small key hint at the end of the field. It's hidden from screen readers, because the shortcut only works if your site listens for it.
+`shortcutKey` makes ⌘ or Ctrl plus that key focus the field from anywhere on the page, and `shortcutHint` draws the key hint at its end. They're separate so the hint can match your readers' platform, such as "Ctrl K" on Windows. In a collapsed `DocsLayout.Sidebar`, the shortcut opens the sidebar panel first. Press ⌘K or Ctrl+K in this example.
 
 <Canvas of={DocsSearchStories.WithShortcutHint} />
 
@@ -94,4 +94,5 @@ The border and outline widths (`1px`, `2px`) and the hint's `line-height: 1` are
 - The field is named by a visually hidden `<label>` ("Search the docs" by default, or `label`). The placeholder is a hint only and is never the field's name.
 - The label wraps the whole field, so clicking anywhere in the box focuses the input.
 - There's no submit button: pressing Enter in the field submits the form, which is standard for a single search field.
-- The magnifier icon and the shortcut hint are `aria-hidden`.
+- The magnifier icon and the shortcut hint are `aria-hidden`. With `shortcutKey`, the shortcut is an extra way in, not the only one: the field stays in the Tab order. Pick a key the browser and screen readers don't already use with ⌘ or Ctrl; `k` is the common choice.
+- `shortcutKey` needs JavaScript, so `DocsSearch` is a client component.

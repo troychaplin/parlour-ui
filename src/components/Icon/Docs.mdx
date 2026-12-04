@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconStories from './Icon.stories';
+
+<Meta of={IconStories} />
+
+# Icon
+
+A small set of interface icons — menu, close, chevrons, search and arrows — drawn as strokes on one grid. Renders an inline `<svg>` that takes the size and colour of the text around it.
+
+## When to use
+
+- Inside controls and links: a menu or close button, an expand toggle, a search field, a prev/next link.
+- Give it a `label` only when the icon stands alone and carries meaning; next to visible text, leave it decorative.
+- It isn't for logos. Use [`BrandIcon`](?path=/docs/components-elements-brand-icon--docs) for React, WordPress, GitHub and the like.
+- For an icon-only button, use [`IconButton`](?path=/docs/components-elements-icon-button--docs), which adds the button's label for you.
+
+## Import
+
+```tsx
+import { Icon, type IconName } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Decorative — hidden from screen readers, next to visible text
+<a href="/next">Next page <Icon name="arrow-right" /></a>
+
+// Standalone — announced as an image named "Search"
+<Icon name="search" label="Search" />
+
+// Sized from the surrounding text, or directly
+<Icon name="close" style={{ fontSize: '2rem' }} />
+```
+
+## Examples
+
+### Default
+
+<Canvas of={IconStories.Default} />
+<Controls of={IconStories.Default} />
+
+### All icons
+
+Every name the `name` prop accepts.
+
+<Canvas of={IconStories.AllIcons} />
+
+### In text
+
+An icon sized to the link it sits in. A small `vertical-align` nudge lines it up with the text's centre.
+
+<Canvas of={IconStories.InText} />
+
+## CSS classes
+
+| Class                  | When applied                                  |
+| ---------------------- | --------------------------------------------- |
+| `parlour-icon`         | Always — on the `<svg>`                       |
+| `parlour-icon--{name}` | The active `name`, e.g. `parlour-icon--close` |
+
+The icon has no stylesheet of its own: it's `1em` square, set as attributes, and strokes in `currentColor`. Size it with `font-size` and colour it with `color`, on the icon or on its parent.
+
+## Design tokens
+
+The icon uses no tokens itself. It inherits `color` and `font-size`, so the tokens of whatever contains it apply.
+
+The stroke width (`2` on the 24-unit grid) and the `1em` size are raw values, so every icon matches in weight at any size.
+
+## Accessibility
+
+- Without `label`, the icon is `aria-hidden` and can't take focus, so a screen reader skips it. Use this next to text that already says what the icon shows.
+- With `label`, it's `role="img"` with that `aria-label`.
+- Inside a button or link with no text, give the button or link its own label rather than labelling the icon. `IconButton` does this.

@@ -10,8 +10,11 @@ import { CodeBlock } from '../CodeBlock/CodeBlock';
 import { Breadcrumb } from '../Breadcrumb/Breadcrumb';
 import { DocsNav } from '../DocsNav/DocsNav';
 import { DocsSearch } from '../DocsSearch/DocsSearch';
+import { DocsToc } from '../DocsToc/DocsToc';
+import { PrevNext } from '../PrevNext/PrevNext';
 import { MultiParagraph, OrderedList } from '../../data/SampleContent';
 import { DocsNavData } from '../../data/DocsNavData';
+import { DocsTocData } from '../../data/DocsTocData';
 import { CodeDataThemeJson } from '../../data/CodeData';
 import { maxWidthClasses } from '../../utils/propClasses';
 
@@ -68,10 +71,7 @@ const sampleSidebar = (
                     key={chapter.prefix}
                     prefix={chapter.prefix}
                     title={chapter.title}
-                    progress={chapter.progress}
-                    progressLabel={chapter.progressLabel}
-                    isOpen={chapter.isOpen}
-                    isCurrent={chapter.isCurrent}
+                    progress="auto"
                 >
                     {chapter.items.map((item) => (
                         <DocsNav.Item key={item.href} href={item.href} status={item.status}>
@@ -94,30 +94,13 @@ const sampleBreadcrumb = (
     />
 );
 
-const sampleToc = (
-    <>
-        <p>
-            <strong>On this page</strong>
-        </p>
-        <ul>
-            <li>
-                <a href="#add">Add a pull-quote</a>
-            </li>
-            <li>
-                <a href="#style">Style it from theme.json</a>
-            </li>
-            <li>
-                <a href="#align">Alignment</a>
-            </li>
-        </ul>
-    </>
-);
+const sampleToc = <DocsToc items={DocsTocData} />;
 
 const sampleFooter = (
-    <>
-        <a href="#drop-cap">← Drop-cap</a>
-        <a href="#aside">Aside →</a>
-    </>
+    <PrevNext
+        prev={{ href: '#drop-cap', label: 'Drop-cap' }}
+        next={{ href: '#aside', label: 'Aside' }}
+    />
 );
 
 const sampleArticle = (
@@ -129,11 +112,17 @@ const sampleArticle = (
             size="x-large"
             divider={0}
         />
+        <DocsToc items={DocsTocData} isCollapsible />
         <MultiParagraph count={2} />
         <h2 id="add">Add a pull-quote</h2>
         <OrderedList />
         <h2 id="style">Style it from theme.json</h2>
         <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
+        <h3 id="colours">Colours</h3>
+        <MultiParagraph count={2} />
+        <h3 id="spacing">Spacing</h3>
+        <MultiParagraph count={2} />
+        <h2 id="align">Alignment</h2>
         <MultiParagraph count={2} />
     </>
 );

@@ -41,9 +41,13 @@ import { DocsLayoutSidebar, DocsLayoutMain } from '@troychaplin/parlour-ui';
             <a href="…">Edit this page</a>
         </DocsLayout.Bar>
         <DocsLayout.Content>…article…</DocsLayout.Content>
-        <DocsLayout.Footer>…prev/next links…</DocsLayout.Footer>
+        <DocsLayout.Footer>
+            <PrevNext prev={…} next={…} />
+        </DocsLayout.Footer>
     </DocsLayout.Main>
-    <DocsLayout.Toc isSticky>…on-this-page links…</DocsLayout.Toc>
+    <DocsLayout.Toc isSticky>
+        <DocsToc items={…} />
+    </DocsLayout.Toc>
 </DocsLayout>
 
 // Narrow sticky sidebar under a 64px header, with wide content
@@ -110,13 +114,13 @@ The bar is a row with its children spread to either end, so a second child, like
 
 ### On this page
 
-`DocsLayout.Toc` adds a third column once the screen is wide enough for the sidebar, the article and the Toc side by side. Below that it's hidden, since its links repeat the page's own headings. Widen the canvas to see it.
+`DocsLayout.Toc` adds a third column once the screen is wide enough for the sidebar, the article and the Toc side by side. Below that it's hidden. Fill it with [`DocsToc`](?path=/docs/components-navigation-docs-toc--docs), and put a second `DocsToc` with `isCollapsible` at the top of `DocsLayout.Content`: it shows the same links in a box on narrower screens and hides itself once the column appears. Widen the canvas to see the switch.
 
 <Canvas of={DocsLayoutStories.WithToc} />
 
 ### Footer
 
-`DocsLayout.Footer` closes the article with a divider and a row spread to either end, for prev/next links or [`Pagination`](?path=/docs/components-navigation-pagination--docs).
+`DocsLayout.Footer` closes the article with a divider and a row spread to either end, for [`PrevNext`](?path=/docs/components-navigation-prev-next--docs) links or [`Pagination`](?path=/docs/components-navigation-pagination--docs).
 
 <Canvas of={DocsLayoutStories.WithFooter} />
 
@@ -164,25 +168,24 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 
 ## CSS classes
 
-| Class                                      | When applied                                                                                              |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `parlour-docs-layout`                      | Always — base class on the grid                                                                           |
-| `parlour-docs-layout--sidebar-{width}`     | The active `sidebarWidth`, e.g. `parlour-docs-layout--sidebar-medium` (default)                           |
-| `parlour-docs-layout--toc-{width}`         | The active `tocWidth`, e.g. `parlour-docs-layout--toc-small` (default)                                    |
-| `parlour-docs-layout__sidebar`             | Always, on `DocsLayout.Sidebar`'s `<aside>`                                                               |
-| `parlour-docs-layout__toc`                 | Always, on `DocsLayout.Toc`'s `<aside>`                                                                   |
-| `parlour-docs-layout__stack`               | Always, around the children of the sidebar and Toc                                                        |
-| `parlour-docs-layout__sticky`              | With `isSticky`, on the wrapper inside the sidebar or Toc                                                 |
-| `parlour-docs-layout__sidebar--{collapse}` | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`         |
-| `parlour-docs-layout__menu-icon`           | Both icons in `DocsLayout.MenuButton`; the close one also has `--close` and shows while the panel is open |
-| `parlour-docs-layout__menu-button`         | Always, on `DocsLayout.MenuButton`                                                                        |
-| `parlour-docs-layout__main`                | Always, on `DocsLayout.Main`'s `<main>`                                                                   |
-| `parlour-docs-layout__bar`                 | Always, on `DocsLayout.Bar`                                                                               |
-| `parlour-docs-layout__content`             | Always, on `DocsLayout.Content`'s outer element                                                           |
-| `parlour-docs-layout__flow`                | Always, on `DocsLayout.Content`'s inner column                                                            |
-| `aligncontent` / `alignwide` / …           | The active `contentWidth` on the inner column; `aligncontent` by default                                  |
-| `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                                |
-| `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                            |
+| Class                                      | When applied                                                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `parlour-docs-layout`                      | Always — base class on the grid                                                                          |
+| `parlour-docs-layout--sidebar-{width}`     | The active `sidebarWidth`, e.g. `parlour-docs-layout--sidebar-medium` (default)                          |
+| `parlour-docs-layout--toc-{width}`         | The active `tocWidth`, e.g. `parlour-docs-layout--toc-small` (default)                                   |
+| `parlour-docs-layout__sidebar`             | Always, on `DocsLayout.Sidebar`'s `<aside>`                                                              |
+| `parlour-docs-layout__toc`                 | Always, on `DocsLayout.Toc`'s `<aside>`                                                                  |
+| `parlour-docs-layout__stack`               | Always, around the children of the sidebar and Toc                                                       |
+| `parlour-docs-layout__sticky`              | With `isSticky`, on the wrapper inside the sidebar or Toc                                                |
+| `parlour-docs-layout__sidebar--{collapse}` | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`        |
+| `parlour-docs-layout__menu-button`         | Always, on `DocsLayout.MenuButton`, an [`IconButton`](?path=/docs/components-elements-icon-button--docs) |
+| `parlour-docs-layout__main`                | Always, on `DocsLayout.Main`'s `<main>`                                                                  |
+| `parlour-docs-layout__bar`                 | Always, on `DocsLayout.Bar`                                                                              |
+| `parlour-docs-layout__content`             | Always, on `DocsLayout.Content`'s outer element                                                          |
+| `parlour-docs-layout__flow`                | Always, on `DocsLayout.Content`'s inner column                                                           |
+| `aligncontent` / `alignwide` / …           | The active `contentWidth` on the inner column; `aligncontent` by default                                 |
+| `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                               |
+| `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                           |
 
 The grid picks its columns with `:has()`, from which of the sidebar and Toc are present. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
 
@@ -205,14 +208,10 @@ The grid picks its columns with `:has()`, from which of the sidebar and Toc are 
 | `--parlour--font-size-small`       | Text size in the bar and Toc                                           |
 | `--parlour--font-weight-bold`      | Article link weight                                                    |
 | `--parlour--transition-base`       | Article link colour transition; the collapsed sidebar's slide and fade |
-| `--parlour--transition-fast`       | Menu button colour transition                                          |
 | `--parlour--color-neutral-50`      | Background of the open collapsed sidebar                               |
-| `--parlour--color-neutral-950`     | Menu button icons; the dimmed page beside an open drawer, at 40%       |
-| `--parlour--color-neutral-400`     | Menu button borders                                                    |
-| `--parlour--color-accent-primary`  | Menu button icons on hover                                             |
-| `--parlour--color-black`           | Menu button focus ring                                                 |
-| `--parlour--radius-md`             | Menu button corners                                                    |
-| `--parlour--spacing-3-x-small`     | Menu button focus ring offset                                          |
+| `--parlour--color-neutral-950`     | The dimmed page beside an open drawer, at 40%                          |
+
+The menu button's tokens are listed under [`IconButton`](?path=/docs/components-elements-icon-button--docs).
 
 The collapsed sidebar has no drop shadow: the token shadows are offset to one side, which suits cards but not a panel. The drawer's dimmed page and divider set it apart instead. The dimming is a `100vmax` shadow spread clipped at the panel's top edge, so it covers the page below the header but not the header. The Toc appears above a breakpoint built from the layout tokens: `$parlour-layout-sidebar-medium + $parlour-layout-content-size + $parlour-layout-sidebar-small` (1348px). The divider is a `1px` line, a raw value matching the rules drawn by `Container`.
 

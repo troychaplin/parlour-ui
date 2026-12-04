@@ -1,4 +1,5 @@
 import { DocsNavChapter } from './DocsNavChapter';
+import { DocsNavChapters } from './DocsNavChapters';
 import { DocsNavItem } from './DocsNavItem';
 import { DocsNavToggleAll } from './DocsNavToggleAll';
 import './styles.scss';
@@ -9,6 +10,7 @@ export interface DocsNavProps extends React.HTMLAttributes<HTMLElement> {
     showToggleAll?: boolean;
     expandAllLabel?: string;
     collapseAllLabel?: string;
+    scrollToCurrent?: boolean;
 }
 
 export const DocsNavWrapper = ({
@@ -17,6 +19,7 @@ export const DocsNavWrapper = ({
     showToggleAll = true,
     expandAllLabel = 'Expand all',
     collapseAllLabel = 'Collapse all',
+    scrollToCurrent = true,
     className,
     ...rest
 }: DocsNavProps) => {
@@ -27,7 +30,7 @@ export const DocsNavWrapper = ({
             {showToggleAll ? (
                 <DocsNavToggleAll expandLabel={expandAllLabel} collapseLabel={collapseAllLabel} />
             ) : null}
-            <ul className="parlour-docs-nav__chapters">{children}</ul>
+            <DocsNavChapters scrollToCurrent={scrollToCurrent}>{children}</DocsNavChapters>
         </nav>
     );
 };

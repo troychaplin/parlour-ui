@@ -1,3 +1,6 @@
+import { Children, isValidElement } from 'react';
+import { Icon } from '../Icon/Icon';
+
 export interface DocsNavChapterProps extends Omit<
     React.DetailsHTMLAttributes<HTMLElement>,
     'title'
@@ -10,6 +13,31 @@ export interface DocsNavChapterProps extends Omit<
     isOpen?: boolean;
     isCurrent?: boolean;
 }
+
+interface ItemSummary {
+    total: number;
+    read: number;
+    hasCurrent: boolean;
+}
+
+// Reads the status of each DocsNav.Item passed directly as a child (anything with an `href`).
+// Items wrapped in other components can't be seen here; pass isOpen, isCurrent and progress
+// yourself for those.
+const summarizeItems = (children: React.ReactNode): ItemSummary =>
+    Children.toArray(children).reduce<ItemSummary>(
+        (summary, child) => {
+            if (!isValidElement<{ href?: string; status?: string }>(child) || !child.props.href) {
+                return summary;
+            }
+
+            return {
+                total: summary.total + 1,
+                read: summary.read + (child.props.status === 'read' ? 1 : 0),
+                hasCurrent: summary.hasCurrent || child.props.status === 'current',
+            };
+        },
+        { total: 0, read: 0, hasCurrent: false },
+    );
 
 const ChapterProgress = ({ progress, label }: { progress: string; label?: string }) => {
     if (label) {
@@ -30,14 +58,23 @@ export const DocsNavChapter = ({
     prefix,
     progress,
     progressLabel,
-    isOpen = false,
-    isCurrent = false,
+    isOpen,
+    isCurrent,
     className,
     ...rest
 }: DocsNavChapterProps) => {
+    // A chapter holding the current page opens and marks itself current unless told otherwise, and
+    // `progress="auto"` counts its read pages
+    const items = summarizeItems(children);
+    const chapterIsOpen = isOpen ?? items.hasCurrent;
+    const chapterIsCurrent = isCurrent ?? items.hasCurrent;
+    const isAutoProgress = progress === 'auto';
+    const progressText = isAutoProgress ? `${items.read}/${items.total}` : progress;
+    const chapterProgressLabel =
+        progressLabel ?? (isAutoProgress ? `${items.read} of ${items.total} read` : undefined);
     const chapterClasses = [
         'parlour-docs-nav__chapter',
-        isCurrent && 'parlour-docs-nav__chapter--current',
+        chapterIsCurrent && 'parlour-docs-nav__chapter--current',
         className,
     ]
         .filter(Boolean)
@@ -45,25 +82,14 @@ export const DocsNavChapter = ({
 
     return (
         <li>
-            <details className={chapterClasses} open={isOpen} {...rest}>
+            <details className={chapterClasses} open={chapterIsOpen} {...rest}>
                 <summary className="parlour-docs-nav__summary">
                     {prefix ? <span className="parlour-docs-nav__prefix">{prefix}</span> : null}
                     <span className="parlour-docs-nav__title">{title}</span>
-                    {progress ? (
-                        <ChapterProgress progress={progress} label={progressLabel} />
+                    {progressText ? (
+                        <ChapterProgress progress={progressText} label={chapterProgressLabel} />
                     ) : null}
-                    <svg
-                        className="parlour-docs-nav__chevron"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        aria-hidden="true"
-                    >
-                        <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <Icon name="chevron-down" className="parlour-docs-nav__chevron" />
                 </summary>
                 <ul className="parlour-docs-nav__items">{children}</ul>
             </details>

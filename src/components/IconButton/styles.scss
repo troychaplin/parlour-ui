@@ -1,0 +1,42 @@
+// A square button holding one icon. It resets the base button styles, which give every button a
+// dark fill.
+.parlour-icon-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25em;
+    height: 2.25em;
+    padding: 0;
+    color: var(--parlour--color-neutral-950);
+    background-color: transparent;
+    border: 1px solid var(--parlour--color-neutral-400);
+    border-radius: var(--parlour--radius-md);
+    cursor: pointer;
+    transition: color var(--parlour--transition-fast);
+
+    &:hover {
+        color: var(--parlour--color-accent-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-icon-button__icon {
+    width: 1.25em;
+    height: 1.25em;
+}
+
+// With `openIcon`, the second icon replaces the first while `data-open` is on the button, which a
+// popover panel sets on the buttons that open it
+.parlour-icon-button__icon--open,
+.parlour-icon-button[data-open] .parlour-icon-button__icon:not(.parlour-icon-button__icon--open) {
+    display: none;
+}
+
+.parlour-icon-button[data-open] .parlour-icon-button__icon--open {
+    display: block;
+}
