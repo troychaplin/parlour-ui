@@ -117,12 +117,16 @@ $docs-collapse-breakpoint: 1024px;
 }
 
 // Sticky only applies beside the content; stacked above it, the sidebar scrolls away with the
-// page. Capped at the viewport height so a column taller than the screen scrolls on its own.
+// page. It sticks the column's own padding below `topSpace`, so the first item keeps the same gap
+// above it as at either side, and is capped to leave that gap below too. A column taller than the
+// space left scrolls on its own.
 .parlour-docs-layout__sticky {
     @include above-tablet {
         position: sticky;
-        top: var(--parlour-docs-top-space);
-        max-height: calc(100dvh - var(--parlour-docs-top-space));
+        top: calc(var(--parlour-docs-top-space) + var(--parlour-docs-sidebar-padding));
+        max-height: calc(
+            100dvh - var(--parlour-docs-top-space) - 2 * var(--parlour-docs-sidebar-padding)
+        );
         overflow-y: auto;
     }
 }
