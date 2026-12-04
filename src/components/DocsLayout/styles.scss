@@ -5,9 +5,10 @@
 $docs-toc-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-content-size +
     $parlour-layout-sidebar-small;
 
-// A collapsible sidebar folds behind its menu button until there's room for the sidebar beside a
-// full content column.
-$docs-collapse-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-content-size;
+// A collapsible sidebar folds behind its menu button at 1024px and below. A fixed width rather than
+// one built from the layout tokens: the viewport tokens stop at tablet, and no sum of layout tokens
+// lands on it.
+$docs-collapse-breakpoint: 1024px;
 
 @mixin docs-collapsed {
     @media (width <= #{$docs-collapse-breakpoint}) {
@@ -178,7 +179,9 @@ $docs-collapse-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-cont
 // its own while the page behind it stays put. It opens under the header holding the menu button,
 // which stays usable as the close button, so the page below the panel is dimmed by a shadow
 // clipped at the panel's top edge rather than by the backdrop, which would cover the header too.
-// Closing animates as well, since display and overlay transition as discrete properties.
+// Closing animates as well, since display and overlay transition as discrete properties. The
+// transition only applies while the menu button opens or closes the panel (`data-animating`, set
+// by the component), so narrowing the window past the breakpoint doesn't fade the column out.
 @include docs-collapsed {
     .parlour-docs-layout__sidebar[popover] {
         --parlour-docs-collapsed: 1;
@@ -195,11 +198,14 @@ $docs-collapse-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-cont
             color-mix(in srgb, var(--parlour--color-neutral-950) 40%, transparent);
         clip-path: inset(0 -100vmax -100vmax);
         opacity: 0;
-        transition:
-            transform var(--parlour--transition-base),
-            opacity var(--parlour--transition-base),
-            display var(--parlour--transition-base) allow-discrete,
-            overlay var(--parlour--transition-base) allow-discrete;
+
+        &[data-animating] {
+            transition:
+                transform var(--parlour--transition-base),
+                opacity var(--parlour--transition-base),
+                display var(--parlour--transition-base) allow-discrete,
+                overlay var(--parlour--transition-base) allow-discrete;
+        }
 
         &:popover-open {
             transform: none;
@@ -219,13 +225,14 @@ $docs-collapse-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-cont
         }
     }
 
-    // Full width, sliding down
+    // Full width and the rest of the screen's height, sliding down. It covers the page entirely, so
+    // there's nothing to dim.
     .parlour-docs-layout__sidebar--dropdown[popover] {
-        inset: var(--parlour-docs-panel-top-edge) 0 auto;
+        inset: var(--parlour-docs-panel-top-edge) 0 0;
         width: 100%;
         height: auto;
-        max-height: calc(100dvh - var(--parlour-docs-panel-top-edge));
-        border-bottom: var(--parlour-docs-divider);
+        max-height: none;
+        box-shadow: none;
         transform: translateY(-0.5rem);
 
         &:popover-open {

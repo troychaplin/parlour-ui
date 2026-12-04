@@ -122,16 +122,16 @@ The bar is a row with its children spread to either end, so a second child, like
 
 ### Collapsing the sidebar
 
-A real chapter nav is long, and stacked above the article it pushes the content a screen or more down. With `collapse`, the sidebar folds away below 1088px and opens from a `DocsLayout.MenuButton`, usually placed before the title through `SiteHeader`'s `start` prop. Above 1088px the button hides and the sidebar is the normal column.
+A real chapter nav is long, and stacked above the article it pushes the content a screen or more down. With `collapse`, the sidebar folds away at 1024px and below and opens from a `DocsLayout.MenuButton`, usually placed before the title through `SiteHeader`'s `start` prop. Above 1024px the button hides and the sidebar is the normal column.
 
-- `collapse="dropdown"` slides the panel down full width.
-- `collapse="drawer"` slides the panel in from the left, filling the height below the header, the sidebar's width or 88% of the screen, whichever is narrower.
+- `collapse="dropdown"` slides the panel down over the whole page below the header, in the sidebar's background colour.
+- `collapse="drawer"` slides the panel in from the left, filling the height below the header, the sidebar's width or 88% of the screen, whichever is narrower. The page beside it is dimmed.
 
-Either way the panel opens under the header that holds the menu button, measured each time it opens, so the header stays in view and the menu button turns into a close button. With no menu button on the page, `topSpace` sets where it starts. The panel scrolls on its own, the page below it is dimmed and doesn't scroll, and it closes on Esc, a tap outside it, the menu button, or a click on a link inside it. Widen the screen past the breakpoint while it's open and it closes and takes its place as the column.
+Either way the panel opens under the header that holds the menu button, measured each time it opens, so the header stays in view and the menu button turns into a close button. With no menu button on the page, `topSpace` sets where it starts. The panel scrolls on its own, the page behind it doesn't scroll, and it closes on Esc, a tap outside it, the menu button, or a click on a link inside it. Widen the screen past the breakpoint while it's open and it closes and takes its place as the column.
 
 The button finds the sidebar by `id`. Both default to `docs-sidebar`; if you change the sidebar's `id`, pass the same value as the button's `target`. Leave `collapse` at `none` (the default) when there's no menu button, or the sidebar can't be reached on small screens. With `none` it stacks above the article below tablet width, as before.
 
-The 1088px breakpoint is built from the layout tokens: `$parlour-layout-sidebar-medium + $parlour-layout-content-size`, the width a sidebar beside a full content column needs.
+The 1024px breakpoint is a fixed value in the stylesheet, not a token: the viewport tokens stop at tablet (768px).
 
 <Canvas of={DocsLayoutStories.CollapseDropdown} />
 
@@ -207,14 +207,14 @@ The grid picks its columns with `:has()`, from which of the sidebar and Toc are 
 | `--parlour--transition-base`       | Article link colour transition; the collapsed sidebar's slide and fade |
 | `--parlour--transition-fast`       | Menu button colour transition                                          |
 | `--parlour--color-neutral-50`      | Background of the open collapsed sidebar                               |
-| `--parlour--color-neutral-950`     | Menu button icons; the dimmed page below an open panel, at 40%         |
+| `--parlour--color-neutral-950`     | Menu button icons; the dimmed page beside an open drawer, at 40%       |
 | `--parlour--color-neutral-400`     | Menu button borders                                                    |
 | `--parlour--color-accent-primary`  | Menu button icons on hover                                             |
 | `--parlour--color-black`           | Menu button focus ring                                                 |
 | `--parlour--radius-md`             | Menu button corners                                                    |
 | `--parlour--spacing-3-x-small`     | Menu button focus ring offset                                          |
 
-The collapsed sidebar has no drop shadow: the token shadows are offset to one side, which suits cards but not a panel. The dimmed page and a divider set it apart instead. The dimming is a `100vmax` shadow spread clipped at the panel's top edge, so it covers the page below the header but not the header. The Toc appears above a breakpoint built from the layout tokens: `$parlour-layout-sidebar-medium + $parlour-layout-content-size + $parlour-layout-sidebar-small` (1348px). The divider is a `1px` line, a raw value matching the rules drawn by `Container`.
+The collapsed sidebar has no drop shadow: the token shadows are offset to one side, which suits cards but not a panel. The drawer's dimmed page and divider set it apart instead. The dimming is a `100vmax` shadow spread clipped at the panel's top edge, so it covers the page below the header but not the header. The Toc appears above a breakpoint built from the layout tokens: `$parlour-layout-sidebar-medium + $parlour-layout-content-size + $parlour-layout-sidebar-small` (1348px). The divider is a `1px` line, a raw value matching the rules drawn by `Container`.
 
 ## Accessibility
 

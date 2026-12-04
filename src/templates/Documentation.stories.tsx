@@ -41,7 +41,7 @@ export const Documentation: Story = {
                 ]}
             />
             <DocsLayout>
-                <DocsLayout.Sidebar isSticky collapse="drawer">
+                <DocsLayout.Sidebar isSticky collapse="dropdown">
                     <DocsSearch
                         action="/docs/search"
                         placeholder="Find in the docs"

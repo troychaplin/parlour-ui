@@ -58,7 +58,8 @@ export const DocsLayoutSidebar = ({
 
     // Two closes the popover doesn't handle itself. Client-side routing keeps the page, so a link
     // inside the open panel has to close it. And an open panel widened past the breakpoint would
-    // stay in the top layer. The panel also finds its place under the header as it opens.
+    // stay in the top layer. The panel also finds its place under the header as it opens, and only
+    // animates while opening or closing, not when a resize folds the column away.
     useEffect(() => {
         const sidebar = sidebarRef.current;
 
@@ -72,25 +73,42 @@ export const DocsLayoutSidebar = ({
             }
         };
 
+        const stopAnimating = () => {
+            delete sidebar.dataset.animating;
+        };
+
         const closeWhenExpanded = () => {
             if (!isCollapsed(sidebar)) {
                 hideIfOpen(sidebar);
+                stopAnimating();
             }
         };
 
-        const placeOnOpen = (event: Event) => {
+        const beforeToggle = (event: Event) => {
+            sidebar.dataset.animating = '';
+
             if ((event as ToggleEvent).newState === 'open') {
                 placeBelowHeader(sidebar);
             }
         };
 
+        const afterTransition = (event: TransitionEvent) => {
+            if (event.target === sidebar && event.propertyName === 'opacity') {
+                stopAnimating();
+            }
+        };
+
         sidebar.addEventListener('click', closeOnLink);
-        sidebar.addEventListener('beforetoggle', placeOnOpen);
+        sidebar.addEventListener('beforetoggle', beforeToggle);
+        sidebar.addEventListener('transitionend', afterTransition);
+        sidebar.addEventListener('transitioncancel', afterTransition);
         window.addEventListener('resize', closeWhenExpanded, { passive: true });
 
         return () => {
             sidebar.removeEventListener('click', closeOnLink);
-            sidebar.removeEventListener('beforetoggle', placeOnOpen);
+            sidebar.removeEventListener('beforetoggle', beforeToggle);
+            sidebar.removeEventListener('transitionend', afterTransition);
+            sidebar.removeEventListener('transitioncancel', afterTransition);
             window.removeEventListener('resize', closeWhenExpanded);
         };
     }, [isCollapsible]);

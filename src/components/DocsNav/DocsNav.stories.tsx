@@ -51,6 +51,7 @@ type Story = StoryObj<PlaygroundArgs>;
 export const Playground: Story = {
     args: {
         label: 'Chapters',
+        showToggleAll: true,
         chapterIsOpen: true,
         chapterIsCurrent: true,
         showPrefix: true,
@@ -89,7 +90,7 @@ export const Playground: Story = {
         },
     },
     render: (args) => (
-        <DocsNav label={args.label}>
+        <DocsNav label={args.label} showToggleAll={args.showToggleAll}>
             <DocsNav.Chapter
                 title="Blocks"
                 prefix={args.showPrefix ? '01' : undefined}

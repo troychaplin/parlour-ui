@@ -166,7 +166,7 @@ export const Playground: Story = {
         sidebarCollapse: {
             name: 'collapse',
             description:
-                '`collapse` on DocsLayout.Sidebar. Narrow the canvas below 1088px to collapse it behind the menu button in the header',
+                '`collapse` on DocsLayout.Sidebar. Narrow the canvas to 1024px or less to collapse it behind the menu button in the header',
             control: 'inline-radio',
             options: ['none', 'dropdown', 'drawer'],
             table: { category: 'DocsLayout.Sidebar' },
