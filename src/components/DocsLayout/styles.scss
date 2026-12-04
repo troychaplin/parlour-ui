@@ -1,32 +1,68 @@
 @use '../../styles/c2b/parlour-variables' as *;
 
-// One column on small screens: the nav stacks above the content. From tablet up the nav takes a
-// fixed track on the left and the content fills the rest.
+// The on-this-page column only appears once there's room for the sidebar, the content column and
+// the Toc side by side. Built from the layout tokens, since custom properties can't go in @media.
+$docs-toc-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-content-size +
+    $parlour-layout-sidebar-small;
+
+// Every value a consumer may want to tune is a custom property on the root, so it can be
+// overridden from `style` or a stylesheet without matching these selectors.
 .parlour-docs-layout {
-    --parlour-docs-nav-width: var(--parlour--layout-sidebar-medium);
+    --parlour-docs-sidebar-width: var(--parlour--layout-sidebar-medium);
+    --parlour-docs-toc-width: var(--parlour--layout-sidebar-small);
     --parlour-docs-divider: 1px solid var(--parlour--color-neutral-300);
+    --parlour-docs-sidebar-padding: var(--parlour--spacing-x-large);
+    --parlour-docs-sidebar-gap: var(--parlour--spacing-large);
+    --parlour-docs-gutter: var(--parlour--spacing-3-x-large);
+    --parlour-docs-content-padding-block: var(--parlour--spacing-5-x-large);
+    --parlour-docs-sticky-top: 0px;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
 
     @include above-tablet {
-        grid-template-columns: var(--parlour-docs-nav-width) minmax(0, 1fr);
-        align-items: start;
+        --parlour-docs-gutter: var(--parlour--spacing-4-x-large);
+
+        &:has(> .parlour-docs-layout__sidebar) {
+            grid-template-columns: var(--parlour-docs-sidebar-width) minmax(0, 1fr);
+        }
     }
 
-    &--nav-small {
-        --parlour-docs-nav-width: var(--parlour--layout-sidebar-small);
+    @media (width > #{$docs-toc-breakpoint}) {
+        &:has(> .parlour-docs-layout__toc) {
+            grid-template-columns: minmax(0, 1fr) var(--parlour-docs-toc-width);
+        }
+
+        &:has(> .parlour-docs-layout__sidebar):has(> .parlour-docs-layout__toc) {
+            grid-template-columns:
+                var(--parlour-docs-sidebar-width)
+                minmax(0, 1fr)
+                var(--parlour-docs-toc-width);
+        }
     }
 
-    &--nav-large {
-        --parlour-docs-nav-width: var(--parlour--layout-sidebar-large);
+    &--sidebar-small {
+        --parlour-docs-sidebar-width: var(--parlour--layout-sidebar-small);
+    }
+
+    &--sidebar-large {
+        --parlour-docs-sidebar-width: var(--parlour--layout-sidebar-large);
+    }
+
+    &--toc-medium {
+        --parlour-docs-toc-width: var(--parlour--layout-sidebar-medium);
+    }
+
+    &--toc-large {
+        --parlour-docs-toc-width: var(--parlour--layout-sidebar-large);
     }
 }
 
-// The nav's divider sits under it when stacked and to its right beside the content. Stretching
-// the nav to the row height lets the right divider run the full length of the page.
-.parlour-docs-layout__nav {
-    padding: var(--parlour--spacing-x-large);
+// The sidebar's divider sits under it when stacked and to its right beside the content.
+// Stretching it to the row height lets the divider run the full length of the page.
+.parlour-docs-layout__sidebar {
+    padding: var(--parlour-docs-sidebar-padding);
     border-bottom: var(--parlour-docs-divider);
 
     @include above-tablet {
@@ -36,18 +72,59 @@
     }
 }
 
-// Whatever goes in the nav (a search field, the chapter nav) stacks with a gap between pieces
-.parlour-docs-layout__nav,
-.parlour-docs-layout__sticky {
-    display: flex;
-    flex-direction: column;
-    gap: var(--parlour--spacing-large);
+// Hidden until there's room for it: its links repeat the page's own headings
+.parlour-docs-layout__toc {
+    display: none;
+    padding: var(--parlour-docs-sidebar-padding);
+    font-size: var(--parlour--font-size-small);
+
+    @media (width > #{$docs-toc-breakpoint}) {
+        display: block;
+        align-self: stretch;
+        border-left: var(--parlour-docs-divider);
+    }
 }
 
-// Sticky only applies beside the content; stacked above it, the nav scrolls away with the page
+// Whatever goes in a side column (a search field, a chapter nav) stacks with a gap between pieces
+.parlour-docs-layout__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--parlour-docs-sidebar-gap);
+}
+
+// Sticky only applies beside the content; stacked above it, the sidebar scrolls away with the
+// page. Capped at the viewport height so a column taller than the screen scrolls on its own.
 .parlour-docs-layout__sticky {
     @include above-tablet {
         position: sticky;
+        top: var(--parlour-docs-sticky-top);
+        max-height: calc(100dvh - var(--parlour-docs-sticky-top));
+        overflow-y: auto;
+    }
+}
+
+// The mobile toggle collapses the sidebar behind a summary on small screens. From tablet up the
+// summary goes and the panel always shows, whether or not the <details> is open.
+.parlour-docs-layout__toggle-summary {
+    cursor: pointer;
+    font-weight: var(--parlour--font-weight-bold);
+}
+
+.parlour-docs-layout__toggle[open] > .parlour-docs-layout__stack {
+    margin-top: var(--parlour-docs-sidebar-gap);
+}
+
+@include above-tablet {
+    .parlour-docs-layout__toggle-summary {
+        display: none;
+    }
+
+    .parlour-docs-layout__toggle::details-content {
+        content-visibility: visible;
+    }
+
+    .parlour-docs-layout__toggle[open] > .parlour-docs-layout__stack {
+        margin-top: 0;
     }
 }
 
@@ -57,60 +134,29 @@
     &:focus {
         outline: none;
     }
-
-    a {
-        font-weight: var(--parlour--font-weight-bold);
-        text-decoration: none;
-        transition: color var(--parlour--transition-base);
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
 }
 
-// Bar and content share their side padding (the values Container uses) so the bar's text and the
-// content's left edge line up.
+// Bar, content and footer share the gutter so their left edges line up
 .parlour-docs-layout__bar,
-.parlour-docs-layout__content {
-    padding-inline: var(--parlour--spacing-3-x-large);
-
-    @include above-tablet {
-        padding-inline: var(--parlour--spacing-4-x-large);
-    }
+.parlour-docs-layout__content,
+.parlour-docs-layout__footer {
+    padding-inline: var(--parlour-docs-gutter);
 }
 
+// A row: a breadcrumb on the left, and anything after it (an "Edit this page" link) on the right
 .parlour-docs-layout__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--parlour--spacing-x-small) var(--parlour--spacing-large);
     padding-block: var(--parlour--spacing-medium);
     border-bottom: var(--parlour-docs-divider);
     font-size: var(--parlour--font-size-small);
-
-    // A breadcrumb lays its links, separators and current page out as flex items, so the gap sets
-    // the space around each separator
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: var(--parlour--spacing-x-small);
-    }
-
-    // Breadcrumb links read like the rest of the trail; a thin underline on hover marks them as links
-    a {
-        color: inherit;
-        font-weight: inherit;
-        text-decoration: none;
-
-        &:hover,
-        &:focus-visible {
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 0.2em;
-        }
-    }
 }
 
 .parlour-docs-layout__content {
-    padding-block: var(--parlour--spacing-5-x-large);
+    padding-block: var(--parlour-docs-content-padding-block);
 }
 
 // Left-aligned, not centred, so the column starts on the same line as the bar
@@ -124,4 +170,27 @@
     > :last-child {
         margin-bottom: 0;
     }
+}
+
+// Article links match Main's. Zero specificity, so a component placed in the article keeps its own
+// link styles.
+:where(.parlour-docs-layout__flow a) {
+    font-weight: var(--parlour--font-weight-bold);
+    text-decoration: none;
+    transition: color var(--parlour--transition-base);
+}
+
+:where(.parlour-docs-layout__flow a:hover) {
+    text-decoration: underline;
+}
+
+// Prev/next links or an "Edit this page" link, spread across the end of the article
+.parlour-docs-layout__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--parlour--spacing-normal);
+    padding-block: var(--parlour--spacing-x-large);
+    border-top: var(--parlour-docs-divider);
 }

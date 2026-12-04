@@ -10,7 +10,7 @@ A chapter-by-chapter navigation for documentation, with each page marked read, c
 
 ## When to use
 
-- Put it in [`DocsLayout.Nav`](?path=/docs/components-layout-docs-layout--docs) to list a project's chapters and pages, under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs) if you have one.
+- Put it in [`DocsLayout.Sidebar`](?path=/docs/components-layout-docs-layout--docs) to list a project's chapters and pages, under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs) if you have one.
 - Use the read states when your site knows which pages a reader has seen. The components only draw what you pass them: they don't track anything.
 - Don't use it for a site's main menu, which is [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs), or for paging through a list, which is [`Pagination`](?path=/docs/components-navigation-pagination--docs).
 
@@ -73,7 +73,7 @@ A whole project's chapters, mapped from data, with the current chapter open.
 
 ### In DocsLayout
 
-The nav under a `DocsSearch` in `DocsLayout.Nav`.
+The nav under a `DocsSearch` in `DocsLayout.Sidebar`.
 
 <Canvas of={DocsNavStories.InDocsLayout} />
 
@@ -96,7 +96,7 @@ The nav under a `DocsSearch` in `DocsLayout.Nav`.
 | `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                  |
 | `sr-only`                            | `status="read"`, and `progressLabel` alongside `progress`    |
 
-The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Main`.
+The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Content`.
 
 ## Design tokens
 

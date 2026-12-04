@@ -17,7 +17,9 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
-_Changed_ A breadcrumb `<nav>` in `DocsLayout.Bar` lays out as a flex row with a gap around each separator. Its links take the bar's text colour and weight, with a thin underline on hover.
+_Added_ `Breadcrumb`, the trail of pages leading to the current one. Earlier pages link through `LinkProvider` in the surrounding text's colour and weight, with a thin underline on hover; the last is marked `aria-current="page"`. Takes a custom `separator`.
+
+_Changed_ The SCSS variables partial now includes the `layout` tokens (`$parlour-layout-content-size`, `$parlour-layout-sidebar-medium` and the rest), for use in `@media` queries.
 
 _Added_ `SiteHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `Container`. Defaults to `alignwide`.
 
@@ -25,7 +27,7 @@ _Added_ `DocsNav`, a chapter navigation for documentation sidebars. `DocsNav.Cha
 
 _Added_ `DocsSearch`, a search field for documentation sidebars. It submits a GET form to `action` with the query in `s`, and can show a `shortcutHint`.
 
-_Added_ `DocsLayout`, a full-width layout for documentation pages: a nav column beside a content column, with the spacing and divider lines between them. Its parts are `DocsLayout.Nav` (optionally sticky, stacking its contents with a gap), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` for a breadcrumb row, and `DocsLayout.Content`. The nav stacks above the content up to tablet width. Adds the `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens for its `navWidth` options.
+_Added_ `DocsLayout`, a full-width layout for documentation pages. Every part is an optional slot, exported both on `DocsLayout` and on its own (`DocsLayoutSidebar` and so on): `DocsLayout.Sidebar` (an `<aside>` that can be sticky and can fold behind a `mobileToggle` summary on small screens), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` (a row for a breadcrumb and an action), `DocsLayout.Content`, `DocsLayout.Footer` (a row for prev/next links) and `DocsLayout.Toc` (an on-this-page column shown on wide screens). The grid adds the sidebar and Toc columns only when they're present. `sidebarWidth` and `tocWidth` pick from the new `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens, and spacing, dividers and the sticky offset can be overridden through `--parlour-docs-*` custom properties.
 
 _Changed_ `Container` only adds side padding when `color` is set, matching RDS's `Section`. A Container without a colour is a plain width wrapper, so an `alignwide` one lines up with other wide blocks.
 

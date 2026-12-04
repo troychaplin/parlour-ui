@@ -158,7 +158,7 @@ export const InDocsLayout: Story = {
     },
     render: () => (
         <DocsLayout>
-            <DocsLayout.Nav>
+            <DocsLayout.Sidebar>
                 <DocsSearch
                     action="/docs/search"
                     placeholder="Find in the docs"
@@ -183,7 +183,7 @@ export const InDocsLayout: Story = {
                         </DocsNav.Chapter>
                     ))}
                 </DocsNav>
-            </DocsLayout.Nav>
+            </DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Content>
                     <h1>Pull-quote</h1>

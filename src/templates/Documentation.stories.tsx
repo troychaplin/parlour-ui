@@ -6,6 +6,7 @@ import { SiteFooter } from '../components/SiteFooter/SiteFooter';
 import { DocsLayout } from '../components/DocsLayout/DocsLayout';
 import { DocsNav } from '../components/DocsNav/DocsNav';
 import { DocsSearch } from '../components/DocsSearch/DocsSearch';
+import { Breadcrumb } from '../components/Breadcrumb/Breadcrumb';
 import { SectionHeader } from '../components/SectionHeader/SectionHeader';
 import { HeroHeader } from '../components/HeroHeader/HeroHeader';
 import { CodeBlock } from '../components/CodeBlock/CodeBlock';
@@ -39,7 +40,7 @@ export const Documentation: Story = {
                 ]}
             />
             <DocsLayout>
-                <DocsLayout.Nav isSticky>
+                <DocsLayout.Sidebar isSticky>
                     <DocsSearch
                         action="/docs/search"
                         placeholder="Find in the docs"
@@ -68,17 +69,17 @@ export const Documentation: Story = {
                             </DocsNav.Chapter>
                         ))}
                     </DocsNav>
-                </DocsLayout.Nav>
+                </DocsLayout.Sidebar>
 
                 <DocsLayout.Main>
                     <DocsLayout.Bar>
-                        <nav aria-label="Breadcrumb">
-                            <a href="#guide">Guide</a>
-                            <span aria-hidden="true">/</span>
-                            <a href="#blocks">Blocks</a>
-                            <span aria-hidden="true">/</span>
-                            <span aria-current="page">Pull-quote</span>
-                        </nav>
+                        <Breadcrumb
+                            items={[
+                                { href: '#guide', label: 'Guide' },
+                                { href: '#blocks', label: 'Blocks' },
+                                { label: 'Pull-quote' },
+                            ]}
+                        />
                     </DocsLayout.Bar>
 
                     <DocsLayout.Content>

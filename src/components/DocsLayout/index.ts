@@ -1,6 +1,14 @@
 export { DocsLayout } from './DocsLayout';
+export { DocsLayoutSidebar } from './DocsLayoutSidebar';
+export { DocsLayoutMain } from './DocsLayoutMain';
+export { DocsLayoutBar } from './DocsLayoutBar';
+export { DocsLayoutContent } from './DocsLayoutContent';
+export { DocsLayoutFooter } from './DocsLayoutFooter';
+export { DocsLayoutToc } from './DocsLayoutToc';
 export type { DocsLayoutProps } from './DocsLayout';
-export type { DocsLayoutNavProps } from './DocsLayoutNav';
+export type { DocsLayoutSidebarProps } from './DocsLayoutSidebar';
 export type { DocsLayoutMainProps } from './DocsLayoutMain';
 export type { DocsLayoutBarProps } from './DocsLayoutBar';
 export type { DocsLayoutContentProps } from './DocsLayoutContent';
+export type { DocsLayoutFooterProps } from './DocsLayoutFooter';
+export type { DocsLayoutTocProps } from './DocsLayoutToc';

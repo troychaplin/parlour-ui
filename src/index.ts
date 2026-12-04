@@ -18,11 +18,19 @@ export { SkipLink, type SkipLinkProps } from './components/SkipLink/SkipLink';
 export { Column } from './components/Column/Column';
 export {
     DocsLayout,
+    DocsLayoutSidebar,
+    DocsLayoutMain,
+    DocsLayoutBar,
+    DocsLayoutContent,
+    DocsLayoutFooter,
+    DocsLayoutToc,
     type DocsLayoutProps,
-    type DocsLayoutNavProps,
+    type DocsLayoutSidebarProps,
     type DocsLayoutMainProps,
     type DocsLayoutBarProps,
     type DocsLayoutContentProps,
+    type DocsLayoutFooterProps,
+    type DocsLayoutTocProps,
 } from './components/DocsLayout';
 export { FlexGroup, type FlexGroupProps } from './components/FlexGroup/FlexGroup';
 export { GridGroup, type GridGroupProps } from './components/GridGroup/GridGroup';
@@ -68,6 +76,7 @@ export { PostMeta, type PostMetaProps } from './components/PostMeta/PostMeta';
 export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader/SectionHeader';
 
 // Navigation
+export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from './components/Breadcrumb';
 export {
     DocsNav,
     type DocsNavProps,
