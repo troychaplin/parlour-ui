@@ -73,7 +73,11 @@ export const Documentation: Story = {
                 <DocsLayout.Main>
                     <DocsLayout.Bar>
                         <nav aria-label="Breadcrumb">
-                            <a href="#guide">Guide</a> / <a href="#blocks">Blocks</a> / Pull-quote
+                            <a href="#guide">Guide</a>
+                            <span aria-hidden="true">/</span>
+                            <a href="#blocks">Blocks</a>
+                            <span aria-hidden="true">/</span>
+                            <span aria-current="page">Pull-quote</span>
                         </nav>
                     </DocsLayout.Bar>
 

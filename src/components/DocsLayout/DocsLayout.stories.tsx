@@ -76,7 +76,11 @@ const sampleNav = (
 
 const sampleBreadcrumb = (
     <nav aria-label="Breadcrumb">
-        <a href="#guide">Guide</a> / <a href="#blocks">Blocks</a> / Pull-quote
+        <a href="#guide">Guide</a>
+        <span aria-hidden="true">/</span>
+        <a href="#blocks">Blocks</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pull-quote</span>
     </nav>
 );
 

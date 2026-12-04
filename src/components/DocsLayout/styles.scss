@@ -81,9 +81,32 @@
 }
 
 .parlour-docs-layout__bar {
-    padding-block: var(--parlour--spacing-small);
+    padding-block: var(--parlour--spacing-medium);
     border-bottom: var(--parlour-docs-divider);
-    font-size: var(--parlour--font-size-x-small);
+    font-size: var(--parlour--font-size-small);
+
+    // A breadcrumb lays its links, separators and current page out as flex items, so the gap sets
+    // the space around each separator
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--parlour--spacing-x-small);
+    }
+
+    // Breadcrumb links read like the rest of the trail; a thin underline on hover marks them as links
+    a {
+        color: inherit;
+        font-weight: inherit;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+    }
 }
 
 .parlour-docs-layout__content {
