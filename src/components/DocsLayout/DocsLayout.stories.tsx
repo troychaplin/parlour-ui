@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DocsLayout, type DocsLayoutProps } from './DocsLayout';
-import type { DocsLayoutNavProps } from './DocsLayoutNav';
+import type { DocsLayoutSidebarProps } from './DocsLayoutSidebar';
 import type { DocsLayoutContentProps } from './DocsLayoutContent';
 import { SkipLink } from '../SkipLink';
 import { SiteHeader } from '../SiteHeader/SiteHeader';
 import { SiteFooter } from '../SiteFooter/SiteFooter';
 import { SectionHeader } from '../SectionHeader/SectionHeader';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
+import { Breadcrumb } from '../Breadcrumb/Breadcrumb';
 import { DocsNav } from '../DocsNav/DocsNav';
 import { DocsSearch } from '../DocsSearch/DocsSearch';
 import { MultiParagraph, OrderedList } from '../../data/SampleContent';
@@ -14,14 +15,19 @@ import { DocsNavData } from '../../data/DocsNavData';
 import { CodeDataThemeJson } from '../../data/CodeData';
 import { maxWidthClasses } from '../../utils/propClasses';
 
+const columnWidthOptions = ['small', 'medium', 'large'] as const;
+
 // The Playground story's part args. Storybook passes a story's args to its one `component`, so
 // each part's props are story-level args here and the Playground render hands them to the parts.
 // Each has the part's prop name as its display `name`, which Docs.mdx's ControlTabs filters on.
 type PlaygroundArgs = DocsLayoutProps & {
-    navIsSticky?: DocsLayoutNavProps['isSticky'];
-    navTopSpace?: DocsLayoutNavProps['topSpace'];
+    sidebarIsSticky?: DocsLayoutSidebarProps['isSticky'];
+    sidebarTopSpace?: DocsLayoutSidebarProps['topSpace'];
+    sidebarCollapse?: DocsLayoutSidebarProps['collapse'];
     showBar?: boolean;
     contentWidth?: DocsLayoutContentProps['contentWidth'];
+    showFooter?: boolean;
+    showToc?: boolean;
 };
 
 const meta: Meta<PlaygroundArgs> = {
@@ -33,9 +39,13 @@ const meta: Meta<PlaygroundArgs> = {
         children: {
             control: false,
         },
-        navWidth: {
+        sidebarWidth: {
             control: 'inline-radio',
-            options: ['small', 'medium', 'large'],
+            options: columnWidthOptions,
+        },
+        tocWidth: {
+            control: 'inline-radio',
+            options: columnWidthOptions,
         },
     },
     parameters: {
@@ -49,7 +59,7 @@ const meta: Meta<PlaygroundArgs> = {
 export default meta;
 type Story = StoryObj<PlaygroundArgs>;
 
-const sampleNav = (
+const sampleSidebar = (
     <>
         <DocsSearch action="/docs/search" placeholder="Find in the docs" shortcutHint="⌘K" />
         <DocsNav>
@@ -75,35 +85,91 @@ const sampleNav = (
 );
 
 const sampleBreadcrumb = (
-    <nav aria-label="Breadcrumb">
-        <a href="#guide">Guide</a>
-        <span aria-hidden="true">/</span>
-        <a href="#blocks">Blocks</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Pull-quote</span>
-    </nav>
+    <Breadcrumb
+        items={[
+            { href: '#guide', label: 'Guide' },
+            { href: '#blocks', label: 'Blocks' },
+            { label: 'Pull-quote' },
+        ]}
+    />
+);
+
+const sampleToc = (
+    <>
+        <p>
+            <strong>On this page</strong>
+        </p>
+        <ul>
+            <li>
+                <a href="#add">Add a pull-quote</a>
+            </li>
+            <li>
+                <a href="#style">Style it from theme.json</a>
+            </li>
+            <li>
+                <a href="#align">Alignment</a>
+            </li>
+        </ul>
+    </>
+);
+
+const sampleFooter = (
+    <>
+        <a href="#drop-cap">← Drop-cap</a>
+        <a href="#aside">Aside →</a>
+    </>
+);
+
+const sampleArticle = (
+    <>
+        <SectionHeader
+            level={1}
+            prefix="// 01 · Blocks"
+            title="Pull-quotes that stay where you put them."
+            size="x-large"
+            divider={0}
+        />
+        <MultiParagraph count={2} />
+        <h2 id="add">Add a pull-quote</h2>
+        <OrderedList />
+        <h2 id="style">Style it from theme.json</h2>
+        <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
+        <MultiParagraph count={2} />
+    </>
 );
 
 export const Playground: Story = {
     args: {
-        navWidth: 'medium',
-        navIsSticky: false,
-        navTopSpace: 0,
+        sidebarWidth: 'medium',
+        tocWidth: 'small',
+        sidebarIsSticky: false,
+        sidebarTopSpace: 0,
+        sidebarCollapse: 'dropdown',
         showBar: true,
         contentWidth: 'aligncontent',
+        showFooter: true,
+        showToc: true,
     },
     argTypes: {
-        navIsSticky: {
+        sidebarIsSticky: {
             name: 'isSticky',
-            description: '`isSticky` on DocsLayout.Nav',
+            description: '`isSticky` on DocsLayout.Sidebar',
             control: 'boolean',
-            table: { category: 'DocsLayout.Nav' },
+            table: { category: 'DocsLayout.Sidebar' },
         },
-        navTopSpace: {
+        sidebarTopSpace: {
             name: 'topSpace',
-            description: '`topSpace` on DocsLayout.Nav, in pixels',
+            description: '`topSpace` on DocsLayout.Sidebar, in pixels',
             control: 'number',
-            table: { category: 'DocsLayout.Nav' },
+            table: { category: 'DocsLayout.Sidebar' },
+        },
+        sidebarCollapse: {
+            name: 'collapse',
+            description:
+                '`collapse` on DocsLayout.Sidebar. Narrow the canvas to 1024px or less to collapse it behind the menu button in the header',
+            control: 'inline-radio',
+            options: ['none', 'dropdown', 'drawer'],
+            table: { category: 'DocsLayout.Sidebar' },
         },
         showBar: {
             description: 'Adds or removes DocsLayout.Bar',
@@ -117,26 +183,52 @@ export const Playground: Story = {
             options: Object.keys(maxWidthClasses),
             table: { category: 'DocsLayout.Content' },
         },
+        showFooter: {
+            description: 'Adds or removes DocsLayout.Footer',
+            control: 'boolean',
+            table: { category: 'DocsLayout.Footer' },
+        },
+        showToc: {
+            description: 'Adds or removes DocsLayout.Toc',
+            control: 'boolean',
+            table: { category: 'DocsLayout.Toc' },
+        },
     },
     render: (args) => (
-        <DocsLayout navWidth={args.navWidth}>
-            <DocsLayout.Nav isSticky={args.navIsSticky} topSpace={args.navTopSpace}>
-                {sampleNav}
-            </DocsLayout.Nav>
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                maxWidth="alignfull"
+                start={args.sidebarCollapse !== 'none' ? <DocsLayout.MenuButton /> : undefined}
+            />
+            <DocsLayout sidebarWidth={args.sidebarWidth} tocWidth={args.tocWidth}>
+                <DocsLayout.Sidebar
+                    isSticky={args.sidebarIsSticky}
+                    topSpace={args.sidebarTopSpace}
+                    collapse={args.sidebarCollapse}
+                >
+                    {sampleSidebar}
+                </DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    {args.showBar ? <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar> : null}
+                    <DocsLayout.Content contentWidth={args.contentWidth}>
+                        {sampleArticle}
+                    </DocsLayout.Content>
+                    {args.showFooter ? <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer> : null}
+                </DocsLayout.Main>
+                {args.showToc ? <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc> : null}
+            </DocsLayout>
+        </>
+    ),
+};
+
+export const Minimal: Story = {
+    render: () => (
+        <DocsLayout>
             <DocsLayout.Main>
-                {args.showBar ? <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar> : null}
-                <DocsLayout.Content contentWidth={args.contentWidth}>
-                    <SectionHeader
-                        level={1}
-                        prefix="// 01 · Blocks"
-                        title="Pull-quotes that stay where you put them."
-                        size="x-large"
-                        divider={0}
-                    />
-                    <MultiParagraph count={2} />
-                    <h2>Add a pull-quote</h2>
-                    <OrderedList />
-                    <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
+                <DocsLayout.Content>
+                    <h1>Just the article</h1>
                     <MultiParagraph count={2} />
                 </DocsLayout.Content>
             </DocsLayout.Main>
@@ -144,18 +236,18 @@ export const Playground: Story = {
     ),
 };
 
-export const StickyNav: Story = {
+export const StickySidebar: Story = {
     render: () => (
         <DocsLayout>
-            <DocsLayout.Nav isSticky>{sampleNav}</DocsLayout.Nav>
+            <DocsLayout.Sidebar isSticky>{sampleSidebar}</DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
                 <DocsLayout.Content>
-                    <h1>Sticky nav</h1>
+                    <h1>Sticky sidebar</h1>
                     <MultiParagraph count={4} />
                     <h2>Keep scrolling</h2>
                     <MultiParagraph count={4} />
-                    <h2>The nav stays put</h2>
+                    <h2>The sidebar stays put</h2>
                     <MultiParagraph count={4} />
                 </DocsLayout.Content>
             </DocsLayout.Main>
@@ -165,8 +257,8 @@ export const StickyNav: Story = {
 
 export const WideContent: Story = {
     render: () => (
-        <DocsLayout navWidth="small">
-            <DocsLayout.Nav>{sampleNav}</DocsLayout.Nav>
+        <DocsLayout sidebarWidth="small">
+            <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
                 <DocsLayout.Content contentWidth="alignwide">
@@ -179,6 +271,91 @@ export const WideContent: Story = {
     ),
 };
 
+export const BarWithAction: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main>
+                <DocsLayout.Bar>
+                    {sampleBreadcrumb}
+                    <a href="#edit">Edit this page</a>
+                </DocsLayout.Bar>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
+export const WithToc: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar isSticky>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main>
+                <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+            </DocsLayout.Main>
+            <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
+        </DocsLayout>
+    ),
+};
+
+export const WithFooter: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main>
+                <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
+export const CollapseDropdown: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    render: () => (
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                start={<DocsLayout.MenuButton />}
+            />
+            <DocsLayout>
+                <DocsLayout.Sidebar collapse="dropdown">{sampleSidebar}</DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                    <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+        </>
+    ),
+};
+
+export const CollapseDrawer: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    render: () => (
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                start={<DocsLayout.MenuButton />}
+            />
+            <DocsLayout>
+                <DocsLayout.Sidebar collapse="drawer">{sampleSidebar}</DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                    <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+        </>
+    ),
+};
+
 export const FullPage: Story = {
     render: () => (
         <>
@@ -186,6 +363,8 @@ export const FullPage: Story = {
             <SiteHeader
                 siteTitle="Glyph Blocks"
                 siteTitleAccent="Glyph"
+                maxWidth="alignfull"
+                start={<DocsLayout.MenuButton />}
                 navItems={[
                     { href: '#guide', label: 'Guide' },
                     { href: '#reference', label: 'Reference' },
@@ -193,23 +372,15 @@ export const FullPage: Story = {
                 ]}
             />
             <DocsLayout>
-                <DocsLayout.Nav isSticky>{sampleNav}</DocsLayout.Nav>
+                <DocsLayout.Sidebar isSticky collapse="dropdown">
+                    {sampleSidebar}
+                </DocsLayout.Sidebar>
                 <DocsLayout.Main>
                     <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
-                    <DocsLayout.Content>
-                        <SectionHeader
-                            level={1}
-                            prefix="// 01 · Blocks"
-                            title="Pull-quotes that stay where you put them."
-                            size="x-large"
-                            divider={0}
-                        />
-                        <MultiParagraph count={3} />
-                        <h2>Style it from theme.json</h2>
-                        <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
-                        <MultiParagraph count={2} />
-                    </DocsLayout.Content>
+                    <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                    <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer>
                 </DocsLayout.Main>
+                <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
             </DocsLayout>
             <SiteFooter name="Troy Chaplin" nameHref="/" />
         </>

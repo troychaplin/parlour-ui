@@ -40,32 +40,6 @@ const preview: Preview = {
                 transform: unwrapRender,
             },
         },
-        options: {
-            storySort: {
-                order: [
-                    'Overview',
-                    [
-                        'About Parlour',
-                        'Changelog',
-                        'Getting Started',
-                        ['Overview', 'Installation', 'Next.js', 'WordPress', 'Accessibility'],
-                        'Stylebook',
-                    ],
-                    'Components',
-                    [
-                        'Elements',
-                        'Headers',
-                        'Navigation',
-                        'Content',
-                        'Cards',
-                        'Layout',
-                        'Template Parts',
-                        'Utilities',
-                    ],
-                    '*',
-                ],
-            },
-        },
     },
 };
 

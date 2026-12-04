@@ -44,6 +44,25 @@ $parlour-radius: (
   'full': $parlour-radius-full,
 );
 
+// Layout
+$parlour-layout-content-size: 768px;
+$parlour-layout-wide-size: 1152px;
+$parlour-layout-small-size: 600px;
+$parlour-layout-full-size: 100vw;
+$parlour-layout-sidebar-small: 260px;
+$parlour-layout-sidebar-medium: 320px;
+$parlour-layout-sidebar-large: 380px;
+
+$parlour-layout: (
+  'content-size': $parlour-layout-content-size,
+  'wide-size': $parlour-layout-wide-size,
+  'small-size': $parlour-layout-small-size,
+  'full-size': $parlour-layout-full-size,
+  'sidebar-small': $parlour-layout-sidebar-small,
+  'sidebar-medium': $parlour-layout-sidebar-medium,
+  'sidebar-large': $parlour-layout-sidebar-large,
+);
+
 // Viewport
 $parlour-viewport-mobile: 600px;
 $parlour-viewport-tablet: 768px;

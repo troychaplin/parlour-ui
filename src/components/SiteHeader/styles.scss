@@ -5,6 +5,12 @@
     border-bottom: 1px solid var(--parlour--color-neutral-400);
 }
 
+.parlour-site-header__start {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-small);
+}
+
 .parlour-site-header__branding p {
     font-family: var(--parlour--font-family-source-serif-4);
     font-size: var(--parlour--font-size-large);

@@ -17,6 +17,7 @@ export interface SiteHeaderNavItem {
 
 export interface SiteHeaderProps {
     children?: React.ReactNode;
+    start?: React.ReactNode;
     siteTitle?: string;
     siteTitleAccent?: string;
     navItems?: SiteHeaderNavItem[];
@@ -39,6 +40,7 @@ const splitTitle = (title: string, accent?: string): [string, string?, string?] 
 export const SiteHeader = ({
     className = '',
     children,
+    start,
     siteTitle = 'Parlour',
     siteTitleAccent,
     navItems,
@@ -51,19 +53,22 @@ export const SiteHeader = ({
     return (
         <header className={rootClasses}>
             <FlexGroup gap="normal" maxWidth={maxWidth} justify="space-between" align="center">
-                <div className="parlour-site-header__branding">
-                    <p>
-                        {/* eslint-disable-next-line react-hooks/static-components -- LinkComponent is injected via context, stable across renders */}
-                        <LinkComponent href="/" rel="home">
-                            {titleStart}
-                            {titleAccent && (
-                                <span className="parlour-site-header__title-accent">
-                                    {titleAccent}
-                                </span>
-                            )}
-                            {titleEnd}
-                        </LinkComponent>
-                    </p>
+                <div className="parlour-site-header__start">
+                    {start}
+                    <div className="parlour-site-header__branding">
+                        <p>
+                            {/* eslint-disable-next-line react-hooks/static-components -- LinkComponent is injected via context, stable across renders */}
+                            <LinkComponent href="/" rel="home">
+                                {titleStart}
+                                {titleAccent && (
+                                    <span className="parlour-site-header__title-accent">
+                                        {titleAccent}
+                                    </span>
+                                )}
+                                {titleEnd}
+                            </LinkComponent>
+                        </p>
+                    </div>
                 </div>
                 {navItems && navItems.length > 0 && (
                     <nav className="parlour-site-header__nav" aria-label="Primary">

@@ -1,0 +1,37 @@
+// The trail is one wrapping flex row. Each item holds its separator, so the gap sits on both sides
+// of every separator and a wrapped line never starts with a stray one.
+.parlour-breadcrumb {
+    --parlour-breadcrumb-gap: var(--parlour--spacing-x-small);
+}
+
+.parlour-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--parlour-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.parlour-breadcrumb__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--parlour-breadcrumb-gap);
+    margin: 0;
+}
+
+// Links read like the rest of the trail; a thin underline on hover and focus marks them as links
+.parlour-breadcrumb__link {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+}

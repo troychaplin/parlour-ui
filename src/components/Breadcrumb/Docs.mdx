@@ -1,0 +1,88 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbStories from './Breadcrumb.stories';
+
+<Meta of={BreadcrumbStories} />
+
+# Breadcrumb
+
+The trail of pages leading to the current one. Renders a `<nav>` holding an ordered list, with each earlier page a link from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs) and the current page a `<span aria-current="page">`.
+
+## When to use
+
+- Above a page that sits a few levels deep, such as a docs page inside a chapter. In a docs page it goes in [`DocsLayout.Bar`](?path=/docs/components-layout-docs-layout--docs).
+- Use it to show where a page sits and let readers step back up a level. The links match the surrounding text, so the trail reads as a quiet line rather than a row of links.
+- It isn't for moving between sibling pages. Use [`Pagination`](?path=/docs/components-navigation-pagination--docs) for a paged list, or prev/next links in `DocsLayout.Footer`.
+
+## Import
+
+```tsx
+import { Breadcrumb } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// The last item is the current page, so it needs no href
+<Breadcrumb
+    items={[
+        { href: '/guide', label: 'Guide' },
+        { href: '/guide/blocks', label: 'Blocks' },
+        { label: 'Pull-quote' },
+    ]}
+/>
+
+// A different separator
+<Breadcrumb separator="›" items={items} />
+```
+
+## Examples
+
+### Default
+
+<Canvas of={BreadcrumbStories.Default} />
+<Controls of={BreadcrumbStories.Default} />
+
+### Custom separator
+
+`separator` takes any node: a character, or an inline icon. It's hidden from screen readers, which announce the list instead.
+
+<Canvas of={BreadcrumbStories.CustomSeparator} />
+
+### Long trail
+
+The trail wraps onto more lines in a narrow space. Each separator stays with the item after it, so no line starts with a stray separator.
+
+<Canvas of={BreadcrumbStories.LongTrail} />
+
+### In DocsLayout.Bar
+
+<Canvas of={BreadcrumbStories.InDocsLayoutBar} />
+
+## CSS classes
+
+| Class                           | When applied                                 |
+| ------------------------------- | -------------------------------------------- |
+| `parlour-breadcrumb`            | Always — base class, on the `<nav>`          |
+| `parlour-breadcrumb__list`      | Always — the `<ol>`                          |
+| `parlour-breadcrumb__item`      | Each `<li>`                                  |
+| `parlour-breadcrumb__separator` | Before every item after the first            |
+| `parlour-breadcrumb__link`      | An item with an `href`, other than the last  |
+| `parlour-breadcrumb__current`   | The last item, or any item without an `href` |
+
+`--parlour-breadcrumb-gap` sets the space on each side of a separator. Override it on `.parlour-breadcrumb` or through `style`.
+
+## Design tokens
+
+| Token                        | Controls                                             |
+| ---------------------------- | ---------------------------------------------------- |
+| `--parlour--spacing-x-small` | Default `--parlour-breadcrumb-gap` around separators |
+
+Text colour, size and weight are inherited, so the trail takes on the style of wherever it's placed. The hover underline is a fixed `1px` thick and sits `0.2em` below the text; neither has a token.
+
+## Accessibility
+
+- A `<nav>` landmark labelled "Breadcrumb" by default. Pass `label` for another name, which you need if a page has more than one breadcrumb.
+- The pages are an ordered list, so screen readers announce how many levels there are.
+- The last item has `aria-current="page"` and isn't a link, since it's the page the reader is on. An earlier item without an `href` is plain text.
+- Separators are `aria-hidden`, so they aren't read between items.
+- Links take the surrounding text colour, so they aren't told apart by colour. Keyboard focus shows the browser's focus ring plus the underline.

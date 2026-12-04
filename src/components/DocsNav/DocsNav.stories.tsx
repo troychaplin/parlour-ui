@@ -51,6 +51,7 @@ type Story = StoryObj<PlaygroundArgs>;
 export const Playground: Story = {
     args: {
         label: 'Chapters',
+        showToggleAll: true,
         chapterIsOpen: true,
         chapterIsCurrent: true,
         showPrefix: true,
@@ -89,7 +90,7 @@ export const Playground: Story = {
         },
     },
     render: (args) => (
-        <DocsNav label={args.label}>
+        <DocsNav label={args.label} showToggleAll={args.showToggleAll}>
             <DocsNav.Chapter
                 title="Blocks"
                 prefix={args.showPrefix ? '01' : undefined}
@@ -158,7 +159,7 @@ export const InDocsLayout: Story = {
     },
     render: () => (
         <DocsLayout>
-            <DocsLayout.Nav>
+            <DocsLayout.Sidebar>
                 <DocsSearch
                     action="/docs/search"
                     placeholder="Find in the docs"
@@ -183,7 +184,7 @@ export const InDocsLayout: Story = {
                         </DocsNav.Chapter>
                     ))}
                 </DocsNav>
-            </DocsLayout.Nav>
+            </DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Content>
                     <h1>Pull-quote</h1>

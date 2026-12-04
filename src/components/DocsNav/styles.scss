@@ -2,6 +2,37 @@
     font-family: var(--parlour--font-family-inter-tight);
 }
 
+// A quiet text button above the chapters, aligned with their chevrons
+.parlour-docs-nav__toggle-all {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-3-x-small);
+    margin: 0 0 var(--parlour--spacing-x-small) auto;
+    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-2-x-small);
+    color: var(--parlour--color-neutral-700);
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--parlour--radius-sm);
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: var(--parlour--font-size-2-x-small);
+    cursor: pointer;
+    transition: color var(--parlour--transition-fast);
+
+    &:hover {
+        color: var(--parlour--color-accent-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: 0;
+    }
+
+    svg {
+        width: 1em;
+        height: 1em;
+    }
+}
+
 .parlour-docs-nav__chapters,
 .parlour-docs-nav__items {
     list-style: none;

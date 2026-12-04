@@ -10,7 +10,7 @@ A chapter-by-chapter navigation for documentation, with each page marked read, c
 
 ## When to use
 
-- Put it in [`DocsLayout.Nav`](?path=/docs/components-layout-docs-layout--docs) to list a project's chapters and pages, under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs) if you have one.
+- Put it in [`DocsLayout.Sidebar`](?path=/docs/components-layout-docs-layout--docs) to list a project's chapters and pages, under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs) if you have one.
 - Use the read states when your site knows which pages a reader has seen. The components only draw what you pass them: they don't track anything.
 - Don't use it for a site's main menu, which is [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs), or for paging through a list, which is [`Pagination`](?path=/docs/components-navigation-pagination--docs).
 
@@ -50,7 +50,7 @@ import { DocsNav } from '@troychaplin/parlour-ui';
 <ControlTabs
     of={DocsNavStories.Playground}
     tabs={[
-        { label: 'DocsNav', include: ['label'] },
+        { label: 'DocsNav', include: ['label', 'showToggleAll'] },
         {
             label: 'DocsNav.Chapter',
             include: ['isOpen', 'isCurrent', 'showPrefix', 'showProgress'],
@@ -69,60 +69,64 @@ Chapters with only a title. With no `prefix` or `progress`, the title starts at 
 
 A whole project's chapters, mapped from data, with the current chapter open.
 
+A small "Expand all" button sits above the chapters, between a search field and the nav. It opens every chapter, then reads "Collapse all" and closes them. It follows chapters opened or closed by hand, so the label is right whichever way the reader gets there. Pass `expandAllLabel` and `collapseAllLabel` to change the wording, or `showToggleAll={false}` to leave it out.
+
 <Canvas of={DocsNavStories.ReadingProgress} />
 
 ### In DocsLayout
 
-The nav under a `DocsSearch` in `DocsLayout.Nav`.
+The nav under a `DocsSearch` in `DocsLayout.Sidebar`.
 
 <Canvas of={DocsNavStories.InDocsLayout} />
 
 ## CSS classes
 
-| Class                                | When applied                                                 |
-| ------------------------------------ | ------------------------------------------------------------ |
-| `parlour-docs-nav`                   | Always — on the `<nav>`                                      |
-| `parlour-docs-nav__chapters`         | Always — the list of chapters                                |
-| `parlour-docs-nav__chapter`          | Always — each chapter's `<details>`                          |
-| `parlour-docs-nav__chapter--current` | `isCurrent` on `DocsNav.Chapter`                             |
-| `parlour-docs-nav__summary`          | Always — the chapter's `<summary>` row                       |
-| `parlour-docs-nav__prefix`           | `prefix` is set                                              |
-| `parlour-docs-nav__title`            | Always — the chapter title                                   |
-| `parlour-docs-nav__progress`         | `progress` is set                                            |
-| `parlour-docs-nav__chevron`          | Always — rotates when the chapter is open                    |
-| `parlour-docs-nav__items`            | Always — the chapter's list of pages                         |
-| `parlour-docs-nav__item`             | Always — each page link                                      |
-| `parlour-docs-nav__item--{status}`   | The item's `status`: `read`, `current` or `unread` (default) |
-| `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                  |
-| `sr-only`                            | `status="read"`, and `progressLabel` alongside `progress`    |
+| Class                                | When applied                                                      |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| `parlour-docs-nav`                   | Always — on the `<nav>`                                           |
+| `parlour-docs-nav__toggle-all`       | Unless `showToggleAll={false}` — the expand / collapse all button |
+| `parlour-docs-nav__chapters`         | Always — the list of chapters                                     |
+| `parlour-docs-nav__chapter`          | Always — each chapter's `<details>`                               |
+| `parlour-docs-nav__chapter--current` | `isCurrent` on `DocsNav.Chapter`                                  |
+| `parlour-docs-nav__summary`          | Always — the chapter's `<summary>` row                            |
+| `parlour-docs-nav__prefix`           | `prefix` is set                                                   |
+| `parlour-docs-nav__title`            | Always — the chapter title                                        |
+| `parlour-docs-nav__progress`         | `progress` is set                                                 |
+| `parlour-docs-nav__chevron`          | Always — rotates when the chapter is open                         |
+| `parlour-docs-nav__items`            | Always — the chapter's list of pages                              |
+| `parlour-docs-nav__item`             | Always — each page link                                           |
+| `parlour-docs-nav__item--{status}`   | The item's `status`: `read`, `current` or `unread` (default)      |
+| `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                       |
+| `sr-only`                            | `status="read"`, and `progressLabel` alongside `progress`         |
 
-The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Main`.
+The item rules are scoped under `.parlour-docs-nav` so they win over the bold, underlined link styles from `Main` and `DocsLayout.Content`.
 
 ## Design tokens
 
-| Token                                   | Controls                                                    |
-| --------------------------------------- | ----------------------------------------------------------- |
-| `--parlour--color-neutral-200`          | Lines between chapters; current and hovered item background |
-| `--parlour--color-neutral-300`          | Rule beside a chapter's pages                               |
-| `--parlour--color-neutral-500`          | Dashed ring for unread pages                                |
-| `--parlour--color-neutral-600`          | Prefix and chevron                                          |
-| `--parlour--color-neutral-700`          | Progress text                                               |
-| `--parlour--color-accent-primary`       | Prefix of the current chapter; read icon                    |
-| `--parlour--color-black`                | Item text, current icon, focus outlines                     |
-| `--parlour--color-white`                | Check mark in the read icon                                 |
-| `--parlour--font-family-inter-tight`    | Chapter titles and item text                                |
-| `--parlour--font-family-jetbrains-mono` | Prefix and progress                                         |
-| `--parlour--font-size-small`            | Chapter titles and item text                                |
-| `--parlour--font-size-x-small`          | Prefix and progress                                         |
-| `--parlour--font-weight-medium`         | Chapter titles and the current item                         |
-| `--parlour--font-weight-normal`         | Other items                                                 |
-| `--parlour--line-height-normal`         | Titles and items                                            |
-| `--parlour--spacing-small`              | Summary padding and gaps; item list indent and bottom space |
-| `--parlour--spacing-x-small`            | Item padding, item gap, item list offset                    |
-| `--parlour--spacing-2-x-small`          | Summary side padding                                        |
-| `--parlour--spacing-3-x-small`          | Gap between items; focus outline offset                     |
-| `--parlour--radius-sm`                  | Item corners                                                |
-| `--parlour--transition-fast`            | Chevron turn and item hover                                 |
+| Token                                   | Controls                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------ |
+| `--parlour--color-neutral-200`          | Lines between chapters; current and hovered item background                    |
+| `--parlour--color-neutral-300`          | Rule beside a chapter's pages                                                  |
+| `--parlour--color-neutral-500`          | Dashed ring for unread pages                                                   |
+| `--parlour--color-neutral-600`          | Prefix and chevron                                                             |
+| `--parlour--color-neutral-700`          | Progress text; expand / collapse all button                                    |
+| `--parlour--color-accent-primary`       | Prefix of the current chapter; read icon; hovered expand / collapse all button |
+| `--parlour--color-black`                | Item text, current icon, focus outlines                                        |
+| `--parlour--color-white`                | Check mark in the read icon                                                    |
+| `--parlour--font-family-inter-tight`    | Chapter titles and item text                                                   |
+| `--parlour--font-family-jetbrains-mono` | Prefix, progress and the expand / collapse all button                          |
+| `--parlour--font-size-small`            | Chapter titles and item text                                                   |
+| `--parlour--font-size-x-small`          | Prefix and progress                                                            |
+| `--parlour--font-size-2-x-small`        | Expand / collapse all button                                                   |
+| `--parlour--font-weight-medium`         | Chapter titles and the current item                                            |
+| `--parlour--font-weight-normal`         | Other items                                                                    |
+| `--parlour--line-height-normal`         | Titles and items                                                               |
+| `--parlour--spacing-small`              | Summary padding and gaps; item list indent and bottom space                    |
+| `--parlour--spacing-x-small`            | Item padding, item gap, item list offset                                       |
+| `--parlour--spacing-2-x-small`          | Summary side padding                                                           |
+| `--parlour--spacing-3-x-small`          | Gap between items; focus outline offset                                        |
+| `--parlour--radius-sm`                  | Item corners                                                                   |
+| `--parlour--transition-fast`            | Chevron turn and item hover                                                    |
 
 Line and outline widths (`1px`, `2px`) and the icons' SVG stroke widths are raw values.
 
@@ -130,6 +134,7 @@ Line and outline widths (`1px`, `2px`) and the icons' SVG stroke widths are raw 
 
 - `DocsNav` is a `<nav>` labelled "Chapters" by default. Pass `label` to name it for your project.
 - Each chapter is a native `<details>`/`<summary>`. Tab reaches the summary, and Enter or Space opens or closes the chapter. Screen readers announce whether it's expanded.
+- The expand / collapse all button is a plain `<button>` whose text says what it will do. It needs JavaScript, which is why `DocsNav` renders it as its own client component; the chapters themselves work without it.
 - The current page's link has `aria-current="page"`.
 - Read pages add visually hidden "(read)" text, so the state isn't carried by the icon's colour or shape alone. Current pages are announced through `aria-current`. Every status icon is `aria-hidden`.
 - Visible progress like "2/11" is read as written unless you pass `progressLabel` (for example "2 of 11 read"), which screen readers hear instead.

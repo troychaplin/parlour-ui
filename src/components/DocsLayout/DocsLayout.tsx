@@ -1,21 +1,33 @@
-import { DocsLayoutNav } from './DocsLayoutNav';
+import { DocsLayoutSidebar } from './DocsLayoutSidebar';
 import { DocsLayoutMain } from './DocsLayoutMain';
 import { DocsLayoutBar } from './DocsLayoutBar';
 import { DocsLayoutContent } from './DocsLayoutContent';
+import { DocsLayoutFooter } from './DocsLayoutFooter';
+import { DocsLayoutToc } from './DocsLayoutToc';
+import { DocsLayoutMenuButton } from './DocsLayoutMenuButton';
 import './styles.scss';
+
+type columnWidth = 'small' | 'medium' | 'large';
 
 export interface DocsLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
     children: React.ReactNode;
-    navWidth?: 'small' | 'medium' | 'large';
+    sidebarWidth?: columnWidth;
+    tocWidth?: columnWidth;
 }
 
 export const DocsLayoutWrapper = ({
     children,
-    navWidth = 'medium',
+    sidebarWidth = 'medium',
+    tocWidth = 'small',
     className,
     ...rest
 }: DocsLayoutProps) => {
-    const rootClasses = ['parlour-docs-layout', `parlour-docs-layout--nav-${navWidth}`, className]
+    const rootClasses = [
+        'parlour-docs-layout',
+        `parlour-docs-layout--sidebar-${sidebarWidth}`,
+        `parlour-docs-layout--toc-${tocWidth}`,
+        className,
+    ]
         .filter(Boolean)
         .join(' ');
 
@@ -27,10 +39,13 @@ export const DocsLayoutWrapper = ({
 };
 
 export const DocsLayout = Object.assign(DocsLayoutWrapper, {
-    Nav: DocsLayoutNav,
+    Sidebar: DocsLayoutSidebar,
     Main: DocsLayoutMain,
     Bar: DocsLayoutBar,
     Content: DocsLayoutContent,
+    Footer: DocsLayoutFooter,
+    Toc: DocsLayoutToc,
+    MenuButton: DocsLayoutMenuButton,
 });
 
 DocsLayoutWrapper.displayName = 'DocsLayout';

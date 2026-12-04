@@ -19,15 +19,19 @@ Prefix the change with one of these keywords:
 
 _Fixed_ Per-component entry points (`@troychaplin/parlour-ui/DocsNav` and the rest) put each `'use client'` module in a chunk of its own instead of marking the whole entry as client code. A Server Component can now use a compound's parts, such as `<DocsNav.Chapter>` and `<DocsNav.Item>`, imported from its entry point. Before this, Next.js failed with "Element type is invalid" because it read the part off a client reference.
 
-_Changed_ A breadcrumb `<nav>` in `DocsLayout.Bar` lays out as a flex row with a gap around each separator. Its links take the bar's text colour and weight, with a thin underline on hover.
+_Added_ `SiteHeader` `start` prop, for a control before the title such as `DocsLayout.MenuButton`.
+
+_Added_ `Breadcrumb`, the trail of pages leading to the current one. Earlier pages link through `LinkProvider` in the surrounding text's colour and weight, with a thin underline on hover; the last is marked `aria-current="page"`. Takes a custom `separator`.
+
+_Changed_ The SCSS variables partial now includes the `layout` tokens (`$parlour-layout-content-size`, `$parlour-layout-sidebar-medium` and the rest), for use in `@media` queries.
 
 _Added_ `SiteHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `Container`. Defaults to `alignwide`.
 
-_Added_ `DocsNav`, a chapter navigation for documentation sidebars. `DocsNav.Chapter` is a native `<details>` that opens and closes without JavaScript, with an optional `prefix` and reading `progress`. `DocsNav.Item` links a page and marks it `read`, `current` or `unread`.
+_Added_ `DocsNav`, a chapter navigation for documentation sidebars. `DocsNav.Chapter` is a native `<details>` that opens and closes without JavaScript, with an optional `prefix` and reading `progress`. `DocsNav.Item` links a page and marks it `read`, `current` or `unread`. An expand / collapse all button sits above the chapters; `showToggleAll={false}` leaves it out.
 
 _Added_ `DocsSearch`, a search field for documentation sidebars. It submits a GET form to `action` with the query in `s`, and can show a `shortcutHint`.
 
-_Added_ `DocsLayout`, a full-width layout for documentation pages: a nav column beside a content column, with the spacing and divider lines between them. Its parts are `DocsLayout.Nav` (optionally sticky, stacking its contents with a gap), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` for a breadcrumb row, and `DocsLayout.Content`. The nav stacks above the content up to tablet width. Adds the `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens for its `navWidth` options.
+_Added_ `DocsLayout`, a full-width layout for documentation pages. Every part is an optional slot, exported both on `DocsLayout` and on its own (`DocsLayoutSidebar` and so on): `DocsLayout.Sidebar` (an `<aside>` that can be sticky, and with `collapse="dropdown"` or `"drawer"` folds away at 1024px and below into a panel opened by `DocsLayout.MenuButton`), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` (a row for a breadcrumb and an action), `DocsLayout.Content`, `DocsLayout.Footer` (a row for prev/next links) and `DocsLayout.Toc` (an on-this-page column shown on wide screens). The grid adds the sidebar and Toc columns only when they're present. `sidebarWidth` and `tocWidth` pick from the new `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens, and spacing, dividers and the sticky offset can be overridden through `--parlour-docs-*` custom properties.
 
 _Changed_ `Container` only adds side padding when `color` is set, matching RDS's `Section`. A Container without a colour is a plain width wrapper, so an `alignwide` one lines up with other wide blocks.
 
