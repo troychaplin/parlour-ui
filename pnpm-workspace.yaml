@@ -49,16 +49,16 @@ minimumReleaseAgeExclude:
   - '@vitest/ui@5.1.0'
   - '@vitest/utils@5.1.0'
   - vitest@5.1.0
-  - '@storybook/addon-a11y@10.6.6'
-  - '@storybook/addon-docs@10.6.6'
-  - '@storybook/addon-mcp@10.6.6'
-  - '@storybook/addon-vitest@10.6.6'
-  - '@storybook/builder-vite@10.6.6'
+  - '@storybook/addon-a11y@10.6.6 || 11.0.2'
+  - '@storybook/addon-docs@10.6.6 || 11.0.2'
+  - '@storybook/addon-mcp@10.6.6 || 11.0.2'
+  - '@storybook/addon-vitest@10.6.6 || 11.0.2'
+  - '@storybook/builder-vite@10.6.6 || 11.0.2'
   - '@storybook/react-dom-shim@10.6.6'
-  - '@storybook/react-vite@10.6.6'
-  - '@storybook/react@10.6.6'
-  - eslint-plugin-storybook@10.6.6
+  - '@storybook/react-vite@10.6.6 || 11.0.2'
+  - '@storybook/react@10.6.6 || 11.0.2'
+  - eslint-plugin-storybook@10.6.6 || 11.0.2
   - playwright-core@1.65.0
   - playwright@1.65.0
   - sass@1.108.0
-  - storybook@10.6.6
+  - storybook@10.6.6 || 11.0.2
