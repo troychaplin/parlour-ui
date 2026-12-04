@@ -4,6 +4,7 @@ import { DocsLayoutBar } from './DocsLayoutBar';
 import { DocsLayoutContent } from './DocsLayoutContent';
 import { DocsLayoutFooter } from './DocsLayoutFooter';
 import { DocsLayoutToc } from './DocsLayoutToc';
+import { DocsLayoutMenuButton } from './DocsLayoutMenuButton';
 import './styles.scss';
 
 type columnWidth = 'small' | 'medium' | 'large';
@@ -44,6 +45,7 @@ export const DocsLayout = Object.assign(DocsLayoutWrapper, {
     Content: DocsLayoutContent,
     Footer: DocsLayoutFooter,
     Toc: DocsLayoutToc,
+    MenuButton: DocsLayoutMenuButton,
 });
 
 DocsLayoutWrapper.displayName = 'DocsLayout';

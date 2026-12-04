@@ -42,6 +42,9 @@ import { Button, ButtonGroup, SiteHeader, type SiteHeaderNavItem } from '@troych
 // Your own title, with part of it in italics
 <SiteHeader siteTitle="troychaplin.work" siteTitleAccent="troychaplin" />
 
+// A control before the title, such as the docs sidebar's menu button
+<SiteHeader siteTitle="Glyph Blocks" start={<DocsLayout.MenuButton />} />
+
 // Two buttons
 <SiteHeader siteTitleAccent="Parlour">
     <ButtonGroup>
@@ -51,7 +54,7 @@ import { Button, ButtonGroup, SiteHeader, type SiteHeaderNavItem } from '@troych
 </SiteHeader>
 ```
 
-Each `navItems` entry is `{ href, label }`, rendered in order; the `<nav>` renders only when there are any. `children` fills the end of the row — usually a `ButtonGroup`. The title and navigation links render through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so a provider higher in the tree swaps in your router's `Link`.
+Each `navItems` entry is `{ href, label }`, rendered in order; the `<nav>` renders only when there are any. `children` fills the end of the row — usually a `ButtonGroup`. `start` goes before the title, for a single leading control. The title and navigation links render through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so a provider higher in the tree swaps in your router's `Link`.
 
 ## Examples
 
@@ -86,6 +89,12 @@ With no `navItems` and no `children`, the header holds just the title.
 
 <Canvas of={SiteHeaderStories.TwoButtons} />
 
+### Control before the title
+
+`start` puts a control in front of the title. The usual one is [`DocsLayout.MenuButton`](?path=/docs/components-layout-docs-layout--docs), which opens a collapsed docs sidebar. That button hides itself once the sidebar has room to show, so the title moves back to the edge on wide screens. Narrow the canvas to see it.
+
+<Canvas of={SiteHeaderStories.WithStartControl} />
+
 ## Layout
 
 The header spans the full width of the page, with the site's root padding either side. Inside it, a `FlexGroup` spreads the title and whichever of the navigation and actions you pass across the wide content width (`--parlour--layout-wide-size`). On narrow screens the row wraps rather than collapsing into a menu: on a phone, the actions drop to a second line below the title and links.
@@ -95,6 +104,7 @@ The header spans the full width of the page, with the site's root padding either
 | Class                               | When applied                                                        |
 | ----------------------------------- | ------------------------------------------------------------------- |
 | `parlour-site-header`               | Always — base class, on the `<header>`                              |
+| `parlour-site-header__start`        | Always — on the `<div>` holding `start` and the title               |
 | `parlour-site-header__branding`     | Always — on the `<div>` around the title                            |
 | `parlour-site-header__title-accent` | `siteTitleAccent` is set and found in `siteTitle` — on the `<span>` |
 | `parlour-site-header__nav`          | `navItems` has at least one link — on the `<nav>`                   |
@@ -107,6 +117,7 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | Token                                   | Used for                                                        |
 | --------------------------------------- | --------------------------------------------------------------- |
 | `--parlour--spacing-medium`             | Padding above and below the header; gap between nav links       |
+| `--parlour--spacing-small`              | Gap between `start` and the title                               |
 | `--parlour--root-padding-x`             | Padding either side of the header                               |
 | `--parlour--color-white`                | Background                                                      |
 | `--parlour--color-neutral-400`          | Bottom border color                                             |

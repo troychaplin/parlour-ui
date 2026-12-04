@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SiteHeader } from './SiteHeader';
 import { Button } from '../Button/Button';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
+import { DocsLayout } from '../DocsLayout/DocsLayout';
 import { maxWidthClasses } from '../../utils/propClasses';
 
 const widthOptions = Object.keys(maxWidthClasses);
@@ -23,6 +24,9 @@ const meta: Meta<typeof SiteHeader> = {
         },
         // Children are JSX, which the object control can only show as a raw React element
         children: {
+            control: false,
+        },
+        start: {
             control: false,
         },
     },
@@ -90,4 +94,32 @@ export const TitleOnly: Story = {
     args: {
         siteTitleAccent: 'Parlour',
     },
+};
+
+export const WithStartControl: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    parameters: {
+        layout: 'fullscreen',
+    },
+    render: () => (
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                start={<DocsLayout.MenuButton />}
+            />
+            <DocsLayout>
+                <DocsLayout.Sidebar collapse="dropdown">
+                    <p>The docs sidebar</p>
+                </DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    <DocsLayout.Content>
+                        <p>The article</p>
+                    </DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+        </>
+    ),
 };

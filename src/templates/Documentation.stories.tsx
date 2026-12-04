@@ -33,6 +33,7 @@ export const Documentation: Story = {
                 siteTitle="troychaplin projects"
                 siteTitleAccent="projects"
                 maxWidth="alignfull"
+                start={<DocsLayout.MenuButton />}
                 navItems={[
                     { href: '#guide', label: 'Guide' },
                     { href: '#reference', label: 'Reference' },
@@ -40,7 +41,7 @@ export const Documentation: Story = {
                 ]}
             />
             <DocsLayout>
-                <DocsLayout.Sidebar isSticky>
+                <DocsLayout.Sidebar isSticky collapse="drawer">
                     <DocsSearch
                         action="/docs/search"
                         placeholder="Find in the docs"

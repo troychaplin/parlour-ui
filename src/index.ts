@@ -24,6 +24,7 @@ export {
     DocsLayoutContent,
     DocsLayoutFooter,
     DocsLayoutToc,
+    DocsLayoutMenuButton,
     type DocsLayoutProps,
     type DocsLayoutSidebarProps,
     type DocsLayoutMainProps,
@@ -31,6 +32,7 @@ export {
     type DocsLayoutContentProps,
     type DocsLayoutFooterProps,
     type DocsLayoutTocProps,
+    type DocsLayoutMenuButtonProps,
 } from './components/DocsLayout';
 export { FlexGroup, type FlexGroupProps } from './components/FlexGroup/FlexGroup';
 export { GridGroup, type GridGroupProps } from './components/GridGroup/GridGroup';

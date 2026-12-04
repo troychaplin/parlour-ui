@@ -23,7 +23,7 @@ const columnWidthOptions = ['small', 'medium', 'large'] as const;
 type PlaygroundArgs = DocsLayoutProps & {
     sidebarIsSticky?: DocsLayoutSidebarProps['isSticky'];
     sidebarTopSpace?: DocsLayoutSidebarProps['topSpace'];
-    sidebarMobileToggle?: DocsLayoutSidebarProps['mobileToggle'];
+    sidebarCollapse?: DocsLayoutSidebarProps['collapse'];
     showBar?: boolean;
     contentWidth?: DocsLayoutContentProps['contentWidth'];
     showFooter?: boolean;
@@ -144,7 +144,7 @@ export const Playground: Story = {
         tocWidth: 'small',
         sidebarIsSticky: false,
         sidebarTopSpace: 0,
-        sidebarMobileToggle: 'Menu',
+        sidebarCollapse: 'dropdown',
         showBar: true,
         contentWidth: 'aligncontent',
         showFooter: true,
@@ -163,11 +163,12 @@ export const Playground: Story = {
             control: 'number',
             table: { category: 'DocsLayout.Sidebar' },
         },
-        sidebarMobileToggle: {
-            name: 'mobileToggle',
+        sidebarCollapse: {
+            name: 'collapse',
             description:
-                '`mobileToggle` on DocsLayout.Sidebar; clear it to always show the sidebar',
-            control: 'text',
+                '`collapse` on DocsLayout.Sidebar. Narrow the canvas below 1088px to collapse it behind the menu button in the header',
+            control: 'inline-radio',
+            options: ['none', 'dropdown', 'drawer'],
             table: { category: 'DocsLayout.Sidebar' },
         },
         showBar: {
@@ -194,23 +195,31 @@ export const Playground: Story = {
         },
     },
     render: (args) => (
-        <DocsLayout sidebarWidth={args.sidebarWidth} tocWidth={args.tocWidth}>
-            <DocsLayout.Sidebar
-                isSticky={args.sidebarIsSticky}
-                topSpace={args.sidebarTopSpace}
-                mobileToggle={args.sidebarMobileToggle || undefined}
-            >
-                {sampleSidebar}
-            </DocsLayout.Sidebar>
-            <DocsLayout.Main>
-                {args.showBar ? <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar> : null}
-                <DocsLayout.Content contentWidth={args.contentWidth}>
-                    {sampleArticle}
-                </DocsLayout.Content>
-                {args.showFooter ? <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer> : null}
-            </DocsLayout.Main>
-            {args.showToc ? <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc> : null}
-        </DocsLayout>
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                maxWidth="alignfull"
+                start={args.sidebarCollapse !== 'none' ? <DocsLayout.MenuButton /> : undefined}
+            />
+            <DocsLayout sidebarWidth={args.sidebarWidth} tocWidth={args.tocWidth}>
+                <DocsLayout.Sidebar
+                    isSticky={args.sidebarIsSticky}
+                    topSpace={args.sidebarTopSpace}
+                    collapse={args.sidebarCollapse}
+                >
+                    {sampleSidebar}
+                </DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    {args.showBar ? <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar> : null}
+                    <DocsLayout.Content contentWidth={args.contentWidth}>
+                        {sampleArticle}
+                    </DocsLayout.Content>
+                    {args.showFooter ? <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer> : null}
+                </DocsLayout.Main>
+                {args.showToc ? <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc> : null}
+            </DocsLayout>
+        </>
     ),
 };
 
@@ -303,18 +312,47 @@ export const WithFooter: Story = {
     ),
 };
 
-export const MobileToggle: Story = {
+export const CollapseDropdown: Story = {
     globals: {
         viewport: { value: 'mobile1', isRotated: false },
     },
     render: () => (
-        <DocsLayout>
-            <DocsLayout.Sidebar mobileToggle="Menu">{sampleSidebar}</DocsLayout.Sidebar>
-            <DocsLayout.Main>
-                <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
-                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
-            </DocsLayout.Main>
-        </DocsLayout>
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                start={<DocsLayout.MenuButton />}
+            />
+            <DocsLayout>
+                <DocsLayout.Sidebar collapse="dropdown">{sampleSidebar}</DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                    <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+        </>
+    ),
+};
+
+export const CollapseDrawer: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    render: () => (
+        <>
+            <SiteHeader
+                siteTitle="Glyph Blocks"
+                siteTitleAccent="Glyph"
+                start={<DocsLayout.MenuButton />}
+            />
+            <DocsLayout>
+                <DocsLayout.Sidebar collapse="drawer">{sampleSidebar}</DocsLayout.Sidebar>
+                <DocsLayout.Main>
+                    <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                    <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                </DocsLayout.Main>
+            </DocsLayout>
+        </>
     ),
 };
 
@@ -326,6 +364,7 @@ export const FullPage: Story = {
                 siteTitle="Glyph Blocks"
                 siteTitleAccent="Glyph"
                 maxWidth="alignfull"
+                start={<DocsLayout.MenuButton />}
                 navItems={[
                     { href: '#guide', label: 'Guide' },
                     { href: '#reference', label: 'Reference' },
@@ -333,7 +372,7 @@ export const FullPage: Story = {
                 ]}
             />
             <DocsLayout>
-                <DocsLayout.Sidebar isSticky mobileToggle="Menu">
+                <DocsLayout.Sidebar isSticky collapse="dropdown">
                     {sampleSidebar}
                 </DocsLayout.Sidebar>
                 <DocsLayout.Main>

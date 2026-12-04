@@ -15,7 +15,7 @@ export const stickyStyle = (
         return style;
     }
 
-    return { '--parlour-docs-sticky-top': `${topSpace}px`, ...style } as React.CSSProperties;
+    return { '--parlour-docs-top-space': `${topSpace}px`, ...style } as React.CSSProperties;
 };
 
 export const DocsLayoutSticky = ({
