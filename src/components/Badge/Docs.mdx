@@ -5,7 +5,7 @@ import * as BadgeStories from './Badge.stories';
 
 # Badge
 
-A short label for a status or category, such as "Released" or "Beta": mono uppercase text in a pill, filled with one of five colours or outlined in it. Renders a `<span>`.
+A short label for a status or category, such as "Released" or "Beta": small mono capitals in a box with slightly rounded corners, filled with one of five colours or outlined in it. Renders a `<span>`.
 
 ## When to use
 
@@ -49,7 +49,7 @@ import { Badge } from '@troychaplin/parlour-ui';
 
 ### Outline
 
-`isOutline` draws the colour as a 2px border on a transparent background. The text takes the colour of the text around it, since the lighter status colours, like warning's yellow, are too pale to read as text.
+`isOutline` draws the colour as a border on a transparent background. The text takes the colour of the text around it, since the lighter status colours, like warning's yellow, are too pale to read as text.
 
 <Canvas of={BadgeStories.Outline} />
 
@@ -77,13 +77,13 @@ Each colour class sets two custom properties, `--parlour-badge-color` (the fill,
 | `--parlour--color-black`                | Text on success and warning |
 | `--parlour--color-white`                | Text on info and error      |
 | `--parlour--font-family-jetbrains-mono` | Text                        |
-| `--parlour--font-size-x-small`          | Text                        |
+| `--parlour--font-size-2-x-small`        | Text                        |
 | `--parlour--font-weight-medium`         | Text                        |
-| `--parlour--line-height-normal`         | Height of the pill          |
-| `--parlour--spacing-x-small`            | Side padding                |
-| `--parlour--radius-full`                | Pill shape                  |
+| `--parlour--spacing-3-x-small`          | Top and bottom padding      |
+| `--parlour--spacing-2-x-small`          | Side padding                |
+| `--parlour--radius-sm`                  | Corners                     |
 
-The border widths (`1px`, `2px` outlined) and the letter spacing (`0.04em`) are raw values.
+The `1px` border, the `line-height: 1` and the letter spacing (`0.06em`) are raw values.
 
 ## Accessibility
 
