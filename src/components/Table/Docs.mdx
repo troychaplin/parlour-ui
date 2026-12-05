@@ -1,0 +1,226 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as TableStories from './Table.stories';
+import { ControlTabs } from '../../../.storybook/blocks/ControlTabs';
+
+<Meta of={TableStories} />
+
+# Table
+
+A data table built from part components that map one-to-one onto the table elements. Renders a `<table>` inside a `<div>` that scrolls when the table is wider or taller than its space.
+
+## When to use
+
+- Show data people compare across rows and columns: releases, prices, specifications, figures by month.
+- Put links, a [`Badge`](?path=/docs/components-elements-badge--docs) or a [`Button`](?path=/docs/components-elements-button--docs) in a cell; the parts take any children.
+- Use a [`ContentList`](?path=/docs/components-content-content-list--docs) for a list of posts or entries, and a [`GridGroup`](?path=/docs/components-layout-grid-group--docs) to lay out content in columns. A table is for tabular data, not layout.
+
+## Import
+
+```tsx
+import {
+    Table,
+    TableHead,
+    TableBody,
+    TableFoot,
+    TableRow,
+    TableHeader,
+    TableCell,
+} from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// A captioned table, numbers aligned to the end
+<Table caption="Recent releases">
+    <TableHead>
+        <TableRow>
+            <TableHeader>Version</TableHeader>
+            <TableHeader align="end">Size</TableHeader>
+        </TableRow>
+    </TableHead>
+    <TableBody>
+        <TableRow>
+            <TableCell>0.6.2</TableCell>
+            <TableCell align="end">24.6 kB</TableCell>
+        </TableRow>
+    </TableBody>
+</Table>
+
+// Zebra rows, cell borders, tighter padding
+<Table caption="Recent releases" striped bordered compact>…</Table>
+
+// Dark background; the caption stays for screen readers only
+<Table caption="Recent releases" color="dark" hideCaption>…</Table>
+
+// A tall table whose header stays put while the rows scroll
+<Table caption="Every release" stickyHeader maxHeight="20rem">…</Table>
+
+// Row headers: the first cell of each row names the row
+<TableRow>
+    <TableHeader scope="row">Parlour UI</TableHeader>
+    <TableCell align="end">960</TableCell>
+</TableRow>
+```
+
+**`Table` props**
+
+| Prop           | Type                                                 | Default | Description                                                                                   |
+| -------------- | ---------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `caption`      | `ReactNode`                                          | —       | Rendered as the `<caption>`, and names the scrolling region. Give every table one.            |
+| `hideCaption`  | `boolean`                                            | `false` | Hides the caption visually with `sr-only`; screen readers still read it.                      |
+| `color`        | `'pale' \| 'light' \| 'medium' \| 'dark' \| 'white'` | —       | Background, the same five as `Container`. `medium` and `dark` switch the text to white.       |
+| `striped`      | `boolean`                                            | `false` | Shades every other body row.                                                                  |
+| `bordered`     | `boolean`                                            | `false` | Borders every cell. Without it, each row has a rule underneath.                               |
+| `compact`      | `boolean`                                            | `false` | Tighter cell padding.                                                                         |
+| `stickyHeader` | `boolean`                                            | `false` | Keeps the column headers at the top of the wrapper while it scrolls. Pair with `maxHeight`.   |
+| `maxHeight`    | `string`                                             | —       | Any CSS length, such as `'20rem'`. Caps the wrapper's height; taller tables scroll inside it. |
+| `borderRadius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`   | —       | Rounds the wrapper's corners with the radius tokens.                                          |
+
+Every other prop, including `className`, `id` and `aria-*` attributes, goes on the `<table>`, not the wrapper.
+
+**Part props**
+
+| Part          | Renders   | Props                                                                                                    |
+| ------------- | --------- | -------------------------------------------------------------------------------------------------------- |
+| `TableHead`   | `<thead>` | —                                                                                                        |
+| `TableBody`   | `<tbody>` | —                                                                                                        |
+| `TableFoot`   | `<tfoot>` | —                                                                                                        |
+| `TableRow`    | `<tr>`    | —                                                                                                        |
+| `TableHeader` | `<th>`    | `align`: `'start' \| 'center' \| 'end'`; `scope`: `'col'` (default), `'row'`, `'colgroup'`, `'rowgroup'` |
+| `TableCell`   | `<td>`    | `align`: `'start' \| 'center' \| 'end'`                                                                  |
+
+Every part spreads its other props onto its element, so `className`, `colSpan`, `rowSpan`, `headers` and event handlers pass through. `align` defaults to `start`; use `end` for numbers so their digits line up.
+
+## Examples
+
+### Playground
+
+<Canvas of={TableStories.Playground} />
+
+<ControlTabs
+    of={TableStories.Playground}
+    tabs={[
+        {
+            label: 'Table',
+            include: [
+                'caption',
+                'hideCaption',
+                'color',
+                'striped',
+                'bordered',
+                'compact',
+                'stickyHeader',
+                'maxHeight',
+                'borderRadius',
+            ],
+        },
+        { label: 'TableHeader', include: ['align', 'scope'] },
+        { label: 'TableCell', include: ['align'] },
+    ]}
+/>
+
+### Striped
+
+Every other body row gets a shade. The header and footer are never striped.
+
+<Canvas of={TableStories.Striped} />
+
+### Bordered
+
+A border on every cell, for dense data where the eye needs column lines as well as row lines.
+
+<Canvas of={TableStories.Bordered} />
+
+### Compact
+
+Smaller cell padding, shown here with `striped` to keep the rows easy to follow.
+
+<Canvas of={TableStories.Compact} />
+
+### Colors
+
+The same backgrounds as `Container`, each shown striped. `medium` and `dark` switch the text and caption to light colours.
+
+<Canvas of={TableStories.Colors} />
+
+### With footer
+
+`TableFoot` gets semibold text and a heavier rule above it, for totals. Each row starts with a `TableHeader scope="row"`.
+
+<Canvas of={TableStories.WithFooter} />
+
+### Sticky header
+
+With `maxHeight` set, the wrapper scrolls and the column headers stay at its top.
+
+<Canvas of={TableStories.StickyHeader} />
+
+### Wide scroll
+
+A `minWidth` style on the table stops its columns squeezing; on a narrower screen the wrapper scrolls sideways instead. Tab to the table to scroll it with the arrow keys.
+
+<Canvas of={TableStories.WideScroll} />
+
+### Rich cells
+
+Cells take any content, here a `Badge` and a `Button`.
+
+<Canvas of={TableStories.RichCells} />
+
+## CSS classes
+
+| Class                                  | When applied                                                  |
+| -------------------------------------- | ------------------------------------------------------------- |
+| `parlour-table`                        | Always — on the wrapper `<div>`                               |
+| `parlour-table--{color}`               | When `color` is set, e.g. `parlour-table--dark`               |
+| `parlour-table--striped`               | When `striped` is true                                        |
+| `parlour-table--bordered`              | When `bordered` is true                                       |
+| `parlour-table--compact`               | When `compact` is true                                        |
+| `parlour-table--sticky-header`         | When `stickyHeader` is true                                   |
+| `parlour-table--radius-{size}`         | When `borderRadius` is set, e.g. `parlour-table--radius-md`   |
+| `parlour-table__table`                 | Always — on the `<table>`, alongside any `className` you pass |
+| `parlour-table__caption`               | On the `<caption>`, with `sr-only` added when `hideCaption`   |
+| `parlour-table__head`                  | `TableHead`                                                   |
+| `parlour-table__body`                  | `TableBody`                                                   |
+| `parlour-table__foot`                  | `TableFoot`                                                   |
+| `parlour-table__row`                   | `TableRow`                                                    |
+| `parlour-table__header`                | `TableHeader`                                                 |
+| `parlour-table__cell`                  | `TableCell`                                                   |
+| `parlour-table__header--align-{align}` | `TableHeader` with `align` set to `center` or `end`           |
+| `parlour-table__cell--align-{align}`   | `TableCell` with `align` set to `center` or `end`             |
+
+The colour modifiers only set local custom properties on the wrapper (`--parlour-table-background`, `--parlour-table-text`, `--parlour-table-caption`, `--parlour-table-head-background`, `--parlour-table-stripe` and `--parlour-table-rule`), which the cell rules read. Set those on a `className` of your own for a one-off colour scheme. `maxHeight` sets `--parlour-table-max-height` the same way. Only column headers, inside `TableHead`, get the header fill; a row header in the body keeps the row's background and is set apart by its weight.
+
+## Design tokens
+
+| Token                                | Used for                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| `--parlour--font-family-inter-tight` | Typeface                                                                              |
+| `--parlour--font-size-small`         | Font size                                                                             |
+| `--parlour--line-height-normal`      | Line height                                                                           |
+| `--parlour--font-weight-semibold`    | Header and footer text                                                                |
+| `--parlour--spacing-small`           | Cell and caption padding (block); compact cell padding (inline)                       |
+| `--parlour--spacing-medium`          | Cell and caption padding (inline)                                                     |
+| `--parlour--spacing-x-small`         | Compact cell padding (block)                                                          |
+| `--parlour--radius-*`                | Corners, one per `borderRadius` value: `sm`, `md`, `lg`, `xl`, `full`                 |
+| `--parlour--color-neutral-950`       | Text by default; header fill for `medium`; background for `dark`                      |
+| `--parlour--color-neutral-800`       | Caption by default; stripe for `medium`; header fill for `dark`                       |
+| `--parlour--color-neutral-100`       | Header fill by default; stripe for `pale` and `light`; caption on `medium` and `dark` |
+| `--parlour--color-neutral-50`        | Stripe by default and for `white`; background for `pale`                              |
+| `--parlour--color-neutral-200`       | Background for `light`; header fill for `pale`                                        |
+| `--parlour--color-neutral-300`       | Rules by default; header fill for `light`                                             |
+| `--parlour--color-neutral-400`       | Rules for `light`                                                                     |
+| `--parlour--color-neutral-700`       | Rules for `medium` and `dark`                                                         |
+| `--parlour--color-neutral-900`       | Background for `medium`; stripe for `dark`                                            |
+| `--parlour--color-white`             | Background for `white`; text for `medium` and `dark`                                  |
+
+Every value comes from a token except the rule widths: 1px between rows and around bordered cells, and 2px under the column headers and above the footer. Without `color`, the wrapper is transparent and takes the page's background. The table sets no margins, so it keeps the spacing of the layout it sits in.
+
+## Accessibility
+
+- It's a real `<table>` with `<thead>`, `<tbody>`, `<tfoot>`, `<th>` and `<td>`, so screen readers announce its size and read each cell with its row and column headers.
+- `TableHeader` defaults to `scope="col"`. Use `scope="row"` for a header that starts a row, so a cell is read with both its column and its row. For irregular tables, pass `id` and `headers` through to the cells.
+- Always give a `caption`. It's the table's accessible name, and it also names the wrapper: with a caption, the wrapper is a `role="region"` labelled by it, and has `tabIndex={0}` so keyboard users can Tab to it and scroll with the arrow keys. The global focus outline shows while it has focus. Without a caption, the wrapper is a plain `<div>` with no tab stop, so a table that scrolls can't be scrolled from the keyboard.
+- `hideCaption` uses `sr-only`, so the caption is still read and still names the region. Use it only when a visible heading right above already says what the table is.
+- Every colour sets its own text colour, and every text, header-fill and stripe pairing passes WCAG AA contrast, so the table stays readable inside any `Container`. Colour never carries meaning on its own here; stripes and fills only help the eye follow rows.

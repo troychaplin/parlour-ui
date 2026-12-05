@@ -76,6 +76,22 @@ export {
     type ContentListExcerptProps,
 } from './components/ContentList';
 export { CodeBlock, type CodeBlockProps } from './components/CodeBlock/CodeBlock';
+export {
+    Table,
+    TableHead,
+    TableBody,
+    TableFoot,
+    TableRow,
+    TableHeader,
+    TableCell,
+    type TableProps,
+    type TableHeadProps,
+    type TableBodyProps,
+    type TableFootProps,
+    type TableRowProps,
+    type TableHeaderProps,
+    type TableCellProps,
+} from './components/Table';
 export { Figure, type FigureProps } from './components/Figure/Figure';
 export { Quote, type QuoteProps } from './components/Quote/Quote';
 export { PostMeta, type PostMetaProps } from './components/PostMeta/PostMeta';

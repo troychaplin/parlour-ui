@@ -17,6 +17,8 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `Table` component, built from `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableHeader` and `TableCell` parts. It has a caption (which can be visually hidden), the same five colours as `Container`, `striped`, `bordered` and `compact` variants, a sticky header, and a keyboard-scrollable wrapper for wide or tall tables.
+
 _Breaking_ `Aside`'s inner sticky wrapper is now `parlour-aside__sticky` instead of `sticky`, and the unstyled `relative` class is gone (`parlour-aside` sets `position: relative` itself). Update any CSS that targeted `.sticky` or `.relative`.
 
 _Added_ `className` and attribute passthrough on `Article` and `Figure`.

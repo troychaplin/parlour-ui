@@ -1,0 +1,146 @@
+// The colour variants only reassign these local properties; the rules below read them, so each
+// variant is a few lines rather than a copy of every selector.
+.parlour-table {
+    --parlour-table-background: transparent;
+    --parlour-table-text: var(--parlour--color-neutral-950);
+    --parlour-table-caption: var(--parlour--color-neutral-800);
+    --parlour-table-head-background: var(--parlour--color-neutral-100);
+    --parlour-table-stripe: var(--parlour--color-neutral-50);
+    --parlour-table-rule: var(--parlour--color-neutral-300);
+
+    max-width: 100%;
+    max-height: var(--parlour-table-max-height, none);
+    overflow: auto;
+    color: var(--parlour-table-text);
+    background-color: var(--parlour-table-background);
+
+    // Background colours match Container and CodeBlock. medium and dark switch the text to white.
+    &--pale {
+        --parlour-table-background: var(--parlour--color-neutral-50);
+        --parlour-table-head-background: var(--parlour--color-neutral-200);
+        --parlour-table-stripe: var(--parlour--color-neutral-100);
+    }
+
+    &--light {
+        --parlour-table-background: var(--parlour--color-neutral-200);
+        --parlour-table-head-background: var(--parlour--color-neutral-300);
+        --parlour-table-stripe: var(--parlour--color-neutral-100);
+        --parlour-table-rule: var(--parlour--color-neutral-400);
+    }
+
+    &--white {
+        --parlour-table-background: var(--parlour--color-white);
+    }
+
+    &--medium {
+        --parlour-table-background: var(--parlour--color-neutral-900);
+        --parlour-table-text: var(--parlour--color-white);
+        --parlour-table-caption: var(--parlour--color-neutral-100);
+        --parlour-table-head-background: var(--parlour--color-neutral-950);
+        --parlour-table-stripe: var(--parlour--color-neutral-800);
+        --parlour-table-rule: var(--parlour--color-neutral-700);
+    }
+
+    &--dark {
+        --parlour-table-background: var(--parlour--color-neutral-950);
+        --parlour-table-text: var(--parlour--color-white);
+        --parlour-table-caption: var(--parlour--color-neutral-100);
+        --parlour-table-head-background: var(--parlour--color-neutral-800);
+        --parlour-table-stripe: var(--parlour--color-neutral-900);
+        --parlour-table-rule: var(--parlour--color-neutral-700);
+    }
+
+    &--radius-sm {
+        border-radius: var(--parlour--radius-sm);
+    }
+
+    &--radius-md {
+        border-radius: var(--parlour--radius-md);
+    }
+
+    &--radius-lg {
+        border-radius: var(--parlour--radius-lg);
+    }
+
+    &--radius-xl {
+        border-radius: var(--parlour--radius-xl);
+    }
+
+    &--radius-full {
+        border-radius: var(--parlour--radius-full);
+    }
+
+    &--radius-none {
+        border-radius: 0;
+    }
+}
+
+.parlour-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--parlour--font-family-inter-tight);
+    font-size: var(--parlour--font-size-small);
+    line-height: var(--parlour--line-height-normal);
+    color: inherit;
+}
+
+.parlour-table__caption {
+    padding: var(--parlour--spacing-small) var(--parlour--spacing-medium);
+    font-style: italic;
+    text-align: start;
+    color: var(--parlour-table-caption);
+}
+
+.parlour-table__header,
+.parlour-table__cell {
+    padding: var(--parlour--spacing-small) var(--parlour--spacing-medium);
+    text-align: start;
+    vertical-align: top;
+    border-bottom: 1px solid var(--parlour-table-rule);
+
+    .parlour-table--compact & {
+        padding: var(--parlour--spacing-x-small) var(--parlour--spacing-small);
+    }
+
+    .parlour-table--bordered & {
+        border: 1px solid var(--parlour-table-rule);
+    }
+
+    &--align-center {
+        text-align: center;
+    }
+
+    &--align-end {
+        text-align: end;
+    }
+}
+
+.parlour-table__header {
+    font-weight: var(--parlour--font-weight-semibold);
+}
+
+// Column headers get the heavier rule and a solid fill. Row headers inside the body stay on the
+// row's own background.
+.parlour-table__head .parlour-table__header {
+    background-color: var(--parlour-table-head-background);
+    border-bottom-width: 2px;
+    vertical-align: bottom;
+
+    .parlour-table--sticky-header & {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+}
+
+.parlour-table__foot {
+    .parlour-table__header,
+    .parlour-table__cell {
+        font-weight: var(--parlour--font-weight-semibold);
+        border-top: 2px solid var(--parlour-table-rule);
+    }
+}
+
+.parlour-table--striped .parlour-table__body .parlour-table__row:nth-child(even) {
+    background-color: var(--parlour-table-stripe);
+}
