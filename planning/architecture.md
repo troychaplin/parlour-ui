@@ -98,7 +98,7 @@ the docs, the safe default wins; the extra wrapper `<div>` costs nothing.
 
 Follow the house conventions found in the existing code: array-`filter`-`join` class construction,
 capitalized-local polymorphism (`const Wrapper = as;`), `Object.assign` for compound components
-with explicit `displayName` on every part, prop unions derived from `src/utils/propClasses.tsx` via
+with explicit `displayName` on every part, prop unions derived from `src/utils/propClasses.ts` via
 `keyof typeof`, and `undefined` rather than `''` for absent classes.
 
 ### `SiteHeader` — `src/components/SiteHeader/`
@@ -279,10 +279,8 @@ export { SkipLink } from './components/SkipLink/SkipLink';
 - **A z-index token for the sticky header.** `c2b.config.json` has generic `zIndex` values
   (`100`, `200`, `500`).
 
-Note: `c2b.config.scss` at the repo root drafts `--parlour--z-header: 100` and a commented-out
-`--header-height: 4rem`, but it is **dead scratch** — referenced by nothing, and using an older
-`--parlour--color--white` double-dash convention that does not match the generated tokens. Treat it
-as intent, not as a source. All real tokens come from `c2b.config.json` via `npm run c2b`.
+Note: all real tokens come from `c2b.config.json` via `npm run c2b`; a header z-index or height
+token would be added there.
 
 ## Build order
 
