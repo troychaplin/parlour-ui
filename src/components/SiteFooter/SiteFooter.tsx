@@ -1,7 +1,5 @@
 'use client';
 
-import React from 'react';
-
 import { useLinkContext } from '../LinkProvider/useLinkContext';
 import { SocialLinkList, splitSocialLinks, type SocialLinkProps } from '../../utils/socialLinks';
 import './styles.scss';

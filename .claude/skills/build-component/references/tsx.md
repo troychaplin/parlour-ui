@@ -24,10 +24,10 @@ export type { ComponentNameProps } from './ComponentName';
 - Use `children: React.ReactNode` for wrapper components
 - For polymorphic shapes, prefer a discriminated union over a pile of optional props that are
   only valid in certain combinations
-- Use typed keys from `src/utils/propClasses.tsx` for shared prop options rather than redeclaring
+- Use typed keys from `src/utils/propClasses.ts` for shared prop options rather than redeclaring
   a union that already exists there
 
-`propClasses.tsx` exports `maxWidthClasses`, `elementClasses`, `gridColumnClasses`, `colorClasses`,
+`propClasses.ts` exports `maxWidthClasses`, `elementClasses`, `gridColumnClasses`, `colorClasses`,
 `fontSizeClasses`, `spacingClasses`, `borderRadiusClasses`, `justifyClasses`, `flexJustifyClasses`,
 `flexAlignClasses` and `backgroundColorClasses`. Derive the prop type from the map so the two can't
 drift:

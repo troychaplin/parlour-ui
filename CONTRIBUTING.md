@@ -28,6 +28,7 @@ pnpm dev    # regenerates tokens, then starts Storybook at http://localhost:6006
 | `pnpm typecheck`      | TypeScript, no emit                                              |
 | `pnpm lint`           | ESLint over `src/`                                               |
 | `pnpm format`         | Prettier over `src/`                                             |
+| `pnpm test:unit`      | Unit tests for pure logic (`src/**/*.test.ts[x]`)                |
 | `pnpm test:storybook` | Every story in headless Chromium with axe at the error threshold |
 | `pnpm build`          | The library build                                                |
 | `pnpm size`           | Size budgets for the built JS and CSS (run after `pnpm build`)   |
@@ -40,7 +41,7 @@ Design tokens live in `c2b.config.json`. Never edit `src/styles/c2b/`; it is gen
 - **pre-commit:** lint-staged formats and fixes the staged files, then `pnpm lint` and
   `pnpm typecheck` run.
 - **pre-push:** `pnpm test:storybook`.
-- **CI** on every pull request: lint, `format:check`, typecheck, build, size, the Storybook build,
+- **CI** on every pull request: lint, `format:check`, typecheck, unit tests, build, size, the Storybook build,
   and the story tests.
 
 Never skip the hooks with `--no-verify`.

@@ -1,3 +1,7 @@
-.parlour-aside > .sticky {
+.parlour-aside {
+    position: relative;
+}
+
+.parlour-aside__sticky {
     position: sticky;
 }

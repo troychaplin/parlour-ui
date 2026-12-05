@@ -1,4 +1,3 @@
-import React from 'react';
 import { backgroundColorClasses } from '../../utils/propClasses';
 import './styles.scss';
 

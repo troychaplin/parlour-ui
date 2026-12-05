@@ -119,4 +119,4 @@ The four size widths (`320px`, `440px`, `512px`, `48rem`) are raw values rather 
 - The caption doesn't replace alt text. Give every `<img>` its own `alt` describing the image, and `alt=""` only if it's purely decorative.
 - Floating changes only the visual position. The figure keeps its place in the reading order, so put it in the DOM next to the text it belongs with.
 - The caption's `neutral-800` text on `neutral-100` passes WCAG AA.
-- `Figure` doesn't spread extra props, so it can't take `aria-*` attributes or a `className`.
+- A `className` you pass is appended, and any other attribute, such as `aria-*` or `id`, is spread onto the `<figure>`.

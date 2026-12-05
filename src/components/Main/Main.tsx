@@ -1,4 +1,3 @@
-import React from 'react';
 import './styles.scss';
 
 export interface MainProps extends React.HTMLAttributes<HTMLElement> {

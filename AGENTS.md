@@ -32,7 +32,8 @@ pnpm dev                # regenerate tokens, then start Storybook on :6006
 pnpm typecheck          # tsc --noEmit
 pnpm lint               # ESLint over src/
 pnpm lint:fix           # ESLint with --fix
-pnpm test               # every Vitest project (today: all stories + axe; no unit tests yet)
+pnpm test               # every Vitest project: unit tests plus all stories + axe
+pnpm test:unit          # unit tests only (src/**/*.test.ts[x]), no browser needed
 pnpm test:storybook     # all stories + axe a11y (requires Node 24+)
 pnpm build              # Vite library build
 pnpm c2b                # regenerate tokens + variables
@@ -42,7 +43,7 @@ pnpm format:check       # Prettier check over src/
 
 **Before committing:** `pnpm typecheck && pnpm lint && pnpm test:storybook` must all pass. The
 pre-commit hook runs lint-staged, `pnpm lint` and `pnpm typecheck`; the pre-push hook runs
-`pnpm test:storybook`. CI runs all of these plus `format:check`, `build` and `size`.
+`pnpm test:storybook`. CI runs all of these plus `format:check`, `test:unit`, `build` and `size`.
 
 ---
 

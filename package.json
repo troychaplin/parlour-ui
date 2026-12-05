@@ -67,12 +67,13 @@
         "c2b": "c2b generate",
         "test": "vitest run",
         "test:watch": "vitest",
+        "test:unit": "vitest run --project=unit",
         "test:storybook": "vitest --project=storybook",
         "test:coverage": "vitest run --coverage",
         "lint": "eslint src/",
         "lint:fix": "eslint src/ --fix",
-        "format": "prettier --write 'src/**/*.{ts,tsx,scss}'",
-        "format:check": "prettier --check 'src/**/*.{ts,tsx,scss}'",
+        "format": "prettier --write 'src/**/*.{ts,tsx,scss}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
+        "format:check": "prettier --check 'src/**/*.{ts,tsx,scss}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
         "typecheck": "tsc --noEmit",
         "size": "size-limit",
         "prepare": "husky",
@@ -87,6 +88,12 @@
             "prettier --write"
         ],
         "*.{json,md,mdx}": [
+            "prettier --write"
+        ],
+        "{scripts,.storybook}/**/*.{ts,tsx,mjs}": [
+            "prettier --write"
+        ],
+        "*.{ts,mjs}": [
             "prettier --write"
         ]
     },

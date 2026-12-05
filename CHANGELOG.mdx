@@ -17,6 +17,10 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Breaking_ `Aside`'s inner sticky wrapper is now `parlour-aside__sticky` instead of `sticky`, and the unstyled `relative` class is gone (`parlour-aside` sets `position: relative` itself). Update any CSS that targeted `.sticky` or `.relative`.
+
+_Added_ `className` and attribute passthrough on `Article` and `Figure`.
+
 _Added_ `topSpace` on `DocsLayout`, which sets the sticky offset for every part, so a sticky `DocsLayout.Bar` sits below a fixed header.
 
 _Added_ `className` and attribute passthrough on `Body`, `ButtonGroup`, `Column`, `Column.Content`, `InfoBar` and `SiteHeader`.

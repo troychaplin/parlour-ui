@@ -1,6 +1,4 @@
-@use '../c2b/parlour-variables' as *;
-
-// Global width classes for Gutenberg alignments, to be used in Section component
+// Global width classes matching WordPress's alignments, set by the components' maxWidth props
 .alignsmall {
     max-width: var(--parlour--layout-small-size) !important;
 }
@@ -33,26 +31,3 @@ $parlour-flow-blocks: '.parlour-figure:not(.parlour-figure--left, .parlour-figur
 :where(.entry-content, .has-global-padding) > :is(#{$parlour-flow-blocks}) + * {
     margin-block-start: var(--parlour--spacing-2-x-large);
 }
-
-// .parlour-main > * > .parlour-layout.alignfull + .parlour-layout.alignfull {
-//     margin-top: 0;
-// }
-
-// .parlour-layout > .has-global-padding {
-//     > * + * {
-//         margin-block-start: var(--parlour--spacing-medium);
-//     }
-
-//     > .parlour-layout + *,
-//     > * + .parlour-layout {
-//         margin-block-start: var(--parlour--spacing-medium);
-
-//         @include above-tablet {
-//             margin-block-start: var(--parlour--spacing-large);
-//         }
-//     }
-// }
-
-// .parlour-main--padding .parlour-layout.alignfull:first-child {
-//     margin-top: calc(-1 * var(--parlour--spacing-large));
-// }

@@ -262,9 +262,10 @@ pnpm run dev           # Storybook at http://localhost:6006
 | `pnpm run typecheck`         | TypeScript type checking (no emit)                                                                  |
 | `pnpm run lint`              | ESLint across `src/`                                                                                |
 | `pnpm run lint:fix`          | ESLint with auto-fix                                                                                |
-| `pnpm run format`            | Prettier write across `src/` (TS, TSX, SCSS)                                                        |
-| `pnpm run format:check`      | Prettier check across `src/` (no write)                                                             |
-| `pnpm run test`              | Vitest: every Vitest project, which today means every story with axe checks (requires Playwright)   |
+| `pnpm run format`            | Prettier write across `src/`, `scripts/`, `.storybook/` and root configs                            |
+| `pnpm run format:check`      | Prettier check over the same files (no write)                                                       |
+| `pnpm run test`              | Vitest: unit tests plus every story with axe checks (requires Playwright)                           |
+| `pnpm run test:unit`         | Unit tests only (`src/**/*.test.ts[x]`), no browser needed                                          |
 | `pnpm run test:watch`        | Vitest in watch mode                                                                                |
 | `pnpm run test:storybook`    | Every story with axe checks only (requires Playwright)                                              |
 | `pnpm run test:coverage`     | Vitest with coverage report                                                                         |
@@ -276,11 +277,11 @@ pnpm run dev           # Storybook at http://localhost:6006
 Formatting is enforced automatically, so nobody's diffs are about personal editor preferences:
 
 - **EditorConfig** (`.editorconfig`) sets base whitespace rules: 4-space indent, LF line endings, and trimmed trailing whitespace.
-- **Prettier** (`.prettierrc`) formats TS, TSX, and SCSS in `src/`, plus JSON, Markdown, and MDX files when they're committed. `.prettierignore` excludes build output and generated files (`dist/`, `storybook-static/`, `src/styles/c2b/`, and so on).
+- **Prettier** (`.prettierrc`) formats TS, TSX, and SCSS in `src/`, the build scripts, `.storybook/` and root configs, plus JSON, Markdown, and MDX files when they're committed. `.prettierignore` excludes build output and generated files (`dist/`, `storybook-static/`, `src/styles/c2b/`, and so on).
 - **ESLint** (`eslint.config.mjs`) lints `src/` for code quality (React, hooks, jsx-a11y, and Storybook rules), with `eslint-config-prettier` turning off any formatting rules that could conflict with Prettier.
 - **VS Code workspace settings** (`.vscode/settings.json`) set Prettier as the default formatter with format-on-save and ESLint auto-fix-on-save. `.vscode/extensions.json` recommends the Prettier, ESLint, and EditorConfig extensions to new contributors.
 - **`.gitattributes`** normalizes line endings to LF across operating systems.
-- **CI** (`.github/workflows/ci.yml`) runs lint, `format:check`, typecheck, the build, `size`, the Storybook build, and every story with axe on each pull request.
+- **CI** (`.github/workflows/ci.yml`) runs lint, `format:check`, typecheck, unit tests, the build, `size`, the Storybook build, and every story with axe on each pull request.
 - **Husky and lint-staged** run on every commit: `lint-staged` formats and auto-fixes only the staged files, then the full `pnpm lint` and `pnpm typecheck` run as a final check. `.husky/pre-push` runs `pnpm test:storybook`.
 
 Run `pnpm format` to format everything in `src/`, or `pnpm format:check` to check formatting without writing changes.

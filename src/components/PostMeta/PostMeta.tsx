@@ -1,4 +1,3 @@
-import React from 'react';
 import './styles.scss';
 
 export interface PostMetaProps extends React.HTMLAttributes<HTMLDivElement> {

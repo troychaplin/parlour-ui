@@ -1,4 +1,3 @@
-import React from 'react';
 import { colorClasses, fontSizeClasses } from '../../utils/propClasses';
 import { brandIcons, type BrandIconName } from './brandIcons';
 import './styles.scss';

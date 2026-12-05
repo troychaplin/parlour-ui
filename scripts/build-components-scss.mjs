@@ -11,20 +11,20 @@ const distDir = join(root, 'dist/components');
 const entries = await readdir(srcDir, { withFileTypes: true });
 
 for (const entry of entries) {
-  if (!entry.isDirectory()) continue;
-  const name = entry.name;
-  const srcScss = join(srcDir, name, 'styles.scss');
+    if (!entry.isDirectory()) continue;
+    const name = entry.name;
+    const srcScss = join(srcDir, name, 'styles.scss');
 
-  try {
-    await access(srcScss, constants.F_OK);
-  } catch {
-    continue;
-  }
+    try {
+        await access(srcScss, constants.F_OK);
+    } catch {
+        continue;
+    }
 
-  const result = sass.compile(srcScss);
-  const outDir = join(distDir, name);
-  await mkdir(outDir, { recursive: true });
-  await writeFile(join(outDir, 'styles.css'), result.css);
-  await writeFile(join(outDir, 'styles.scss'), result.css);
-  console.log(`  ✓ ${name}/styles.{css,scss}`);
+    const result = sass.compile(srcScss);
+    const outDir = join(distDir, name);
+    await mkdir(outDir, { recursive: true });
+    await writeFile(join(outDir, 'styles.css'), result.css);
+    await writeFile(join(outDir, 'styles.scss'), result.css);
+    console.log(`  ✓ ${name}/styles.{css,scss}`);
 }

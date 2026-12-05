@@ -7,33 +7,35 @@ import storybook from 'eslint-plugin-storybook';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  js.configs.recommended,
-  ...tseslint.configs.strict,
-  {
-    files: ['src/**/*.{ts,tsx}'],
-    plugins: {
-      react,
-      'react-hooks': reactHooks,
-      'jsx-a11y': jsxA11y,
+    js.configs.recommended,
+    ...tseslint.configs.strict,
+    {
+        files: ['src/**/*.{ts,tsx}'],
+        plugins: {
+            react,
+            'react-hooks': reactHooks,
+            'jsx-a11y': jsxA11y,
+        },
+        languageOptions: {
+            parserOptions: {
+                ecmaFeatures: { jsx: true },
+            },
+        },
+        settings: {
+            // Not 'detect': eslint-plugin-react 7.37 calls context.getFilename(), which ESLint 10
+            // removed, so detection crashes. Matches the lowest React in peerDependencies.
+            react: { version: '18' },
+        },
+        rules: {
+            ...react.configs.recommended.rules,
+            ...react.configs['jsx-runtime'].rules,
+            ...reactHooks.configs.recommended.rules,
+            ...jsxA11y.configs.recommended.rules,
+        },
     },
-    languageOptions: {
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
+    ...storybook.configs['flat/recommended'],
+    prettier,
+    {
+        ignores: ['dist/', 'storybook-static/', 'coverage/', '*.config.*'],
     },
-    settings: {
-      react: { version: '18' },
-    },
-    rules: {
-      ...react.configs.recommended.rules,
-      ...react.configs['jsx-runtime'].rules,
-      ...reactHooks.configs.recommended.rules,
-      ...jsxA11y.configs.recommended.rules,
-    },
-  },
-  ...storybook.configs['flat/recommended'],
-  prettier,
-  {
-    ignores: ['dist/', 'storybook-static/', 'coverage/', '*.config.*'],
-  },
 );

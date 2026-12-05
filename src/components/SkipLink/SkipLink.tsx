@@ -1,4 +1,3 @@
-import React from 'react';
 import './styles.scss';
 
 export interface SkipLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {

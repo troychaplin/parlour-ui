@@ -1,6 +1,5 @@
-// The margin on headers is set as :where in the c2b can easily be overridden if needed.
-// This ensures consistent spacing across the design system while allowing flexibility.
-// TODO: consider adding option in c2b for forcing header margins without :where
+// c2b sets heading margins inside :where(), so they're easy to override. Spacing after a heading
+// comes from the flow gap instead (parlour-typography.css), so the bottom margin is forced off.
 h1,
 h2,
 h3,

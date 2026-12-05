@@ -1,4 +1,3 @@
-import React from 'react';
 import { maxWidthClasses } from '../../utils/propClasses';
 
 import './styles.scss';

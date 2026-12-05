@@ -13,10 +13,10 @@ const entries = await readdir(srcDir, { withFileTypes: true });
 await mkdir(distDir, { recursive: true });
 
 for (const entry of entries) {
-  if (!entry.isFile() || extname(entry.name) !== '.scss') continue;
+    if (!entry.isFile() || extname(entry.name) !== '.scss') continue;
 
-  const name = basename(entry.name, '.scss');
-  const result = sass.compile(join(srcDir, entry.name));
-  await writeFile(join(distDir, `${name}.css`), result.css);
-  console.log(`  ✓ ${name}.css`);
+    const name = basename(entry.name, '.scss');
+    const result = sass.compile(join(srcDir, entry.name));
+    await writeFile(join(distDir, `${name}.css`), result.css);
+    console.log(`  ✓ ${name}.css`);
 }

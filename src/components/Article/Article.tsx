@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLinkNavigate } from '../LinkProvider/useLinkContext';
 
-export interface ArticleProps {
+export interface ArticleProps extends Omit<React.HTMLAttributes<HTMLElement>, 'content'> {
     children?: React.ReactNode;
     content?: string;
 }
@@ -33,7 +33,7 @@ const internalPath = (event: MouseEvent, anchor: HTMLAnchorElement) => {
     return href;
 };
 
-export const Article = ({ children, content }: ArticleProps) => {
+export const Article = ({ children, content, className, ...rest }: ArticleProps) => {
     const ref = useRef<HTMLElement>(null);
     const navigate = useLinkNavigate();
 
@@ -62,8 +62,19 @@ export const Article = ({ children, content }: ArticleProps) => {
     }, [navigate]);
 
     if (content) {
-        return <article ref={ref} dangerouslySetInnerHTML={{ __html: content }} />;
+        return (
+            <article
+                ref={ref}
+                className={className}
+                dangerouslySetInnerHTML={{ __html: content }}
+                {...rest}
+            />
+        );
     }
 
-    return <article ref={ref}>{children}</article>;
+    return (
+        <article ref={ref} className={className} {...rest}>
+            {children}
+        </article>
+    );
 };
