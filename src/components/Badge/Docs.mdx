@@ -5,7 +5,7 @@ import * as BadgeStories from './Badge.stories';
 
 # Badge
 
-A short label for a status or category, such as "Released" or "Beta": small mono capitals in a box with slightly rounded corners, filled with one of five colours or outlined in it. Renders a `<span>`.
+A short label for a status or category, such as "Released" or "Beta": small mono capitals on one of [`Container`](?path=/docs/components-layout-container--docs)'s backgrounds, with an optional coloured dot before the text for a status. Renders a `<span>`.
 
 ## When to use
 
@@ -22,16 +22,17 @@ import { Badge } from '@troychaplin/parlour-ui';
 ## Basic usage
 
 ```tsx
-// Neutral, the default
-<Badge>Draft</Badge>
+// A plain label on the light background, the default
+<Badge>WordPress plugin</Badge>
 
-// A status colour
-<Badge color="success">Released</Badge>
-<Badge color="info">Beta</Badge>
-<Badge color="warning">Experimental</Badge>
+// With a status dot
+<Badge status="success">Released</Badge>
+<Badge status="info">Beta</Badge>
+<Badge status="warning">Experimental</Badge>
+<Badge status="error">Archived</Badge>
 
-// Outlined: the colour moves to the border
-<Badge color="success" isOutline>Released</Badge>
+// On another of Container's backgrounds
+<Badge color="dark" status="success">Released</Badge>
 ```
 
 ## Examples
@@ -41,53 +42,62 @@ import { Badge } from '@troychaplin/parlour-ui';
 <Canvas of={BadgeStories.Default} />
 <Controls of={BadgeStories.Default} />
 
-### Colours
+### Statuses
 
-`color` takes `neutral` (default), `info`, `success`, `warning` or `error`. Each filled badge picks its text colour for contrast: black on success and warning, white on info and error.
+`status` adds a dot before the text in `success`, `info`, `warning` or `error`. Leave it out for a plain label.
+
+<Canvas of={BadgeStories.Statuses} />
+
+### Backgrounds
+
+`color` takes the same backgrounds as `Container`: `pale`, `light` (default), `medium`, `dark` and `white`. The text turns white on `medium` and `dark`, and `pale` and `white` get a border so they stand out from a page of the same colour.
 
 <Canvas of={BadgeStories.Colors} />
 
-### Outline
+### Without a status
 
-`isOutline` draws the colour as a border on a transparent background. The text takes the colour of the text around it, since the lighter status colours, like warning's yellow, are too pale to read as text.
-
-<Canvas of={BadgeStories.Outline} />
+<Canvas of={BadgeStories.WithoutStatus} />
 
 ## CSS classes
 
-| Class                    | When applied                                                              |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `parlour-badge`          | Always                                                                    |
-| `parlour-badge--{color}` | The `color`: `neutral` (default), `info`, `success`, `warning` or `error` |
-| `parlour-badge--outline` | `isOutline`                                                               |
+| Class                     | When applied                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| `parlour-badge`           | Always                                                                       |
+| `parlour-badge--{color}`  | Always — the `color`: `pale`, `light` (default), `medium`, `dark` or `white` |
+| `parlour-badge--{status}` | `status` is set: `success`, `info`, `warning` or `error`                     |
+| `parlour-badge__dot`      | `status` is set — the dot before the text                                    |
 
-Each colour class sets two custom properties, `--parlour-badge-color` (the fill, or the border when outlined) and `--parlour-badge-text`. Set them on a badge to give it a colour of your own.
+Each background class sets `--parlour-badge-background`, `--parlour-badge-border` and `--parlour-badge-text`, and each status class sets `--parlour-badge-dot`. Set them on a badge to give it colours of your own.
 
 ## Design tokens
 
-| Token                                   | Controls                    |
-| --------------------------------------- | --------------------------- |
-| `--parlour--color-neutral-200`          | Neutral fill                |
-| `--parlour--color-neutral-500`          | Neutral outline border      |
-| `--parlour--color-neutral-900`          | Neutral text                |
-| `--parlour--color-info`                 | Info fill or border         |
-| `--parlour--color-success`              | Success fill or border      |
-| `--parlour--color-warning`              | Warning fill or border      |
-| `--parlour--color-error`                | Error fill or border        |
-| `--parlour--color-black`                | Text on success and warning |
-| `--parlour--color-white`                | Text on info and error      |
-| `--parlour--font-family-jetbrains-mono` | Text                        |
-| `--parlour--font-size-2-x-small`        | Text                        |
-| `--parlour--font-weight-medium`         | Text                        |
-| `--parlour--spacing-3-x-small`          | Top and bottom padding      |
-| `--parlour--spacing-2-x-small`          | Side padding                |
-| `--parlour--radius-sm`                  | Corners                     |
+| Token                                   | Controls                                         |
+| --------------------------------------- | ------------------------------------------------ |
+| `--parlour--color-neutral-50`           | Pale background                                  |
+| `--parlour--color-neutral-200`          | Light background                                 |
+| `--parlour--color-neutral-300`          | Border on the pale and white backgrounds         |
+| `--parlour--color-neutral-900`          | Medium background; text on pale, light and white |
+| `--parlour--color-neutral-950`          | Dark background                                  |
+| `--parlour--color-white`                | White background; text on medium and dark        |
+| `--parlour--color-success`              | Success dot                                      |
+| `--parlour--color-info`                 | Info dot                                         |
+| `--parlour--color-warning`              | Warning dot                                      |
+| `--parlour--color-error`                | Error dot                                        |
+| `--parlour--font-family-jetbrains-mono` | Text                                             |
+| `--parlour--font-size-2-x-small`        | Text                                             |
+| `--parlour--font-weight-medium`         | Text                                             |
+| `--parlour--line-height-tight`          | Text                                             |
+| `--parlour--spacing-3-x-small`          | Top and bottom padding                           |
+| `--parlour--spacing-x-small`            | Side padding                                     |
+| `--parlour--spacing-2-x-small`          | Gap between the dot and the text                 |
+| `--parlour--radius-sm`                  | Corners                                          |
+| `--parlour--radius-full`                | The round dot                                    |
 
-The `1px` border, the `line-height: 1` and the letter spacing (`0.06em`) are raw values.
+The `1px` border, the dot's size (`0.6em`) and the letter spacing (`0.06em`) are raw values.
 
 ## Accessibility
 
 - A badge is plain text in a `<span>`, read in place with the text around it. It has no role of its own.
-- The text carries the meaning; the colour only backs it up. Write the status out ("Released", not a colour alone), so it reads the same to people who can't tell the colours apart.
-- Filled badges pair each colour with black or white text that passes WCAG AA. Outlined badges use the surrounding text colour, so they pass wherever that text does.
+- The dot is `aria-hidden`, and its colour only backs up the text. Write the status out ("Released"), so it reads the same to people who can't see or tell apart the colours. Warning's yellow dot is faint on the light backgrounds, which is fine only because the text carries the meaning.
+- Each background pairs its text colour for contrast: near-black on `pale`, `light` and `white`, white on `medium` and `dark`. Both pass WCAG AA.
 - The capitals come from CSS, so write the text in normal case. Text typed in capitals can be spelled out letter by letter.

@@ -1,52 +1,78 @@
-// A short status label: small mono capitals in a box with slightly rounded corners.
-// `--parlour-badge-color` is the colour's fill, and the text colour is picked per colour so it
-// keeps its contrast.
+// A short label: small mono capitals on one of Container's backgrounds, with an optional status dot
+// before the text. Each background sets the text and border colours; each status sets the dot's.
 .parlour-badge {
-    --parlour-badge-color: var(--parlour--color-neutral-200);
+    --parlour-badge-background: var(--parlour--color-neutral-200);
+    --parlour-badge-border: var(--parlour--color-neutral-200);
     --parlour-badge-text: var(--parlour--color-neutral-900);
 
-    display: inline-block;
-    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-2-x-small);
-    border: 1px solid var(--parlour-badge-color);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--parlour--spacing-2-x-small);
+    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-x-small);
+    border: 1px solid var(--parlour-badge-border);
     border-radius: var(--parlour--radius-sm);
-    background-color: var(--parlour-badge-color);
+    background-color: var(--parlour-badge-background);
     color: var(--parlour-badge-text);
     font-family: var(--parlour--font-family-jetbrains-mono);
     font-size: var(--parlour--font-size-2-x-small);
     font-weight: var(--parlour--font-weight-medium);
-    line-height: 1;
+    line-height: var(--parlour--line-height-tight);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
+    vertical-align: middle;
 }
 
-.parlour-badge--info {
-    --parlour-badge-color: var(--parlour--color-info);
+// Backgrounds, matching Container's `color`. The pale and white ones sit close to the page, so
+// they get a visible border.
+.parlour-badge--pale {
+    --parlour-badge-background: var(--parlour--color-neutral-50);
+    --parlour-badge-border: var(--parlour--color-neutral-300);
+}
+
+.parlour-badge--light {
+    --parlour-badge-background: var(--parlour--color-neutral-200);
+    --parlour-badge-border: var(--parlour--color-neutral-200);
+}
+
+.parlour-badge--medium {
+    --parlour-badge-background: var(--parlour--color-neutral-900);
+    --parlour-badge-border: var(--parlour--color-neutral-900);
     --parlour-badge-text: var(--parlour--color-white);
+}
+
+.parlour-badge--dark {
+    --parlour-badge-background: var(--parlour--color-neutral-950);
+    --parlour-badge-border: var(--parlour--color-neutral-950);
+    --parlour-badge-text: var(--parlour--color-white);
+}
+
+.parlour-badge--white {
+    --parlour-badge-background: var(--parlour--color-white);
+    --parlour-badge-border: var(--parlour--color-neutral-300);
+}
+
+// The status dot, sized to the text
+.parlour-badge__dot {
+    flex: none;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: var(--parlour--radius-full);
+    background-color: var(--parlour-badge-dot);
 }
 
 .parlour-badge--success {
-    --parlour-badge-color: var(--parlour--color-success);
-    --parlour-badge-text: var(--parlour--color-black);
+    --parlour-badge-dot: var(--parlour--color-success);
+}
+
+.parlour-badge--info {
+    --parlour-badge-dot: var(--parlour--color-info);
 }
 
 .parlour-badge--warning {
-    --parlour-badge-color: var(--parlour--color-warning);
-    --parlour-badge-text: var(--parlour--color-black);
+    --parlour-badge-dot: var(--parlour--color-warning);
 }
 
 .parlour-badge--error {
-    --parlour-badge-color: var(--parlour--color-error);
-    --parlour-badge-text: var(--parlour--color-white);
-}
-
-.parlour-badge--neutral.parlour-badge--outline {
-    --parlour-badge-color: var(--parlour--color-neutral-500);
-}
-
-// The colour moves to the border, and the text keeps the page's own colour, since the lighter
-// status colours are too pale for text
-.parlour-badge--outline {
-    background-color: transparent;
-    color: inherit;
+    --parlour-badge-dot: var(--parlour--color-error);
 }
