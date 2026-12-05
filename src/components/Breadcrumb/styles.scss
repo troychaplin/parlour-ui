@@ -21,7 +21,8 @@
     margin: 0;
 }
 
-// Links read like the rest of the trail; a thin underline on hover and focus marks them as links
+// Links read like the rest of the trail; on hover and focus, the accent colour and a thin underline
+// mark them as links
 .parlour-breadcrumb__link {
     color: inherit;
     font-weight: inherit;
@@ -29,7 +30,7 @@
 
     &:hover,
     &:focus-visible {
-        color: inherit;
+        color: var(--parlour--color-accent-primary);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;

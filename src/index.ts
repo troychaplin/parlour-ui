@@ -25,6 +25,7 @@ export {
     DocsLayoutFooter,
     DocsLayoutToc,
     DocsLayoutMenuButton,
+    DocsLayoutTocDropdown,
     type DocsLayoutProps,
     type DocsLayoutSidebarProps,
     type DocsLayoutMainProps,
@@ -33,6 +34,7 @@ export {
     type DocsLayoutFooterProps,
     type DocsLayoutTocProps,
     type DocsLayoutMenuButtonProps,
+    type DocsLayoutTocDropdownProps,
 } from './components/DocsLayout';
 export { FlexGroup, type FlexGroupProps } from './components/FlexGroup/FlexGroup';
 export { GridGroup, type GridGroupProps } from './components/GridGroup/GridGroup';
@@ -43,6 +45,7 @@ export { BrandIcon, type BrandIconProps } from './components/BrandIcon/BrandIcon
 export { brandIcons, type BrandIconName } from './components/BrandIcon/brandIcons';
 export { Button, type ButtonProps } from './components/Button/Button';
 export { ButtonGroup } from './components/ButtonGroup/ButtonGroup';
+export { Dropdown, type DropdownProps } from './components/Dropdown';
 export { Icon, type IconProps, icons, type IconName } from './components/Icon';
 export { IconButton, type IconButtonProps } from './components/IconButton';
 

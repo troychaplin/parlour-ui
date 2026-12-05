@@ -6,19 +6,19 @@
 $docs-toc-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-content-size +
     $parlour-layout-sidebar-small;
 
-// A collapsible sidebar folds behind its menu button at 1024px and below. A fixed width rather than
-// one built from the layout tokens: the viewport tokens stop at tablet, and no sum of layout tokens
-// lands on it.
+// A collapsible sidebar folds behind its menu button below 1024px (1023px and narrower). A fixed
+// width rather than one built from the layout tokens: the viewport tokens stop at tablet, and no sum
+// of layout tokens lands on it.
 $docs-collapse-breakpoint: 1024px;
 
 @mixin docs-collapsed {
-    @media (width <= #{$docs-collapse-breakpoint}) {
+    @media (width < #{$docs-collapse-breakpoint}) {
         @content;
     }
 }
 
 @mixin docs-expanded {
-    @media (width > #{$docs-collapse-breakpoint}) {
+    @media (width >= #{$docs-collapse-breakpoint}) {
         @content;
     }
 }
@@ -84,7 +84,8 @@ $docs-collapse-breakpoint: 1024px;
     }
 }
 
-// Hidden until there's room for it: its links repeat the page's own headings
+// Hidden until there's room for it. On narrower screens DocsLayout.TocDropdown in the bar carries
+// its links instead.
 .parlour-docs-layout__toc {
     display: none;
     padding: var(--parlour-docs-sidebar-padding);
@@ -124,12 +125,38 @@ $docs-collapse-breakpoint: 1024px;
             align-self: stretch;
             border-left: var(--parlour-docs-divider);
         }
+    }
+}
 
-        // A collapsible DocsToc at the top of the article repeats the Toc column's links, so it
-        // steps aside once the column shows
-        .parlour-docs-toc--collapsible {
+// The Toc's dropdown in the bar, for screens too narrow for the column. The button already says
+// "On this page", so the DocsToc inside drops its title (its nav keeps it as its name). The list
+// loses its rule and runs to the panel's sides, so the current link's accent bar sits on the
+// panel's left edge while the text keeps the panel's padding.
+.parlour-docs-layout__toc-dropdown {
+    // Doubled up to outrank Dropdown's own display, whichever stylesheet loads last
+    @media (width > #{$docs-toc-breakpoint}) {
+        &.parlour-dropdown {
             display: none;
         }
+    }
+
+    .parlour-docs-toc .parlour-docs-toc__title {
+        display: none;
+    }
+
+    .parlour-docs-toc .parlour-docs-toc__list {
+        margin-inline: calc(-1 * var(--parlour--spacing-normal));
+        border-left: 0;
+    }
+
+    .parlour-docs-toc .parlour-docs-toc__link {
+        margin-left: 0;
+        padding: var(--parlour--spacing-x-small) var(--parlour--spacing-normal);
+        padding-left: calc(var(--parlour--spacing-normal) - 2px);
+    }
+
+    .parlour-docs-toc .parlour-docs-toc__item--level-3 .parlour-docs-toc__link {
+        padding-left: calc(var(--parlour--spacing-normal) - 2px + var(--parlour--spacing-large));
     }
 }
 
@@ -224,10 +251,11 @@ $docs-collapse-breakpoint: 1024px;
 .parlour-docs-layout__bar,
 .parlour-docs-layout__content,
 .parlour-docs-layout__footer {
-    padding-inline: var(--parlour-docs-gutter);
+    padding-inline: var(--parlour-docs-gutter) var(--parlour--root-padding-x);
 }
 
-// A row: a breadcrumb on the left, and anything after it (an "Edit this page" link) on the right
+// A row: a breadcrumb on the left, and anything after it (an "Edit this page" link or
+// DocsLayout.TocDropdown) on the right
 .parlour-docs-layout__bar {
     display: flex;
     flex-wrap: wrap;
@@ -237,6 +265,28 @@ $docs-collapse-breakpoint: 1024px;
     padding-block: var(--parlour--spacing-medium);
     border-bottom: var(--parlour-docs-divider);
     font-size: var(--parlour--font-size-small);
+}
+
+// With isSticky, the bar sticks below `topSpace` while the Toc is a dropdown, so it stays in reach
+// down the page. Once the Toc is a column, which sticks on its own, the bar scrolls away.
+.parlour-docs-layout__bar--sticky {
+    @media (width <= #{$docs-toc-breakpoint}) {
+        position: sticky;
+        top: var(--parlour-docs-top-space);
+        z-index: 1;
+        background-color: var(--parlour--color-neutral-50);
+    }
+}
+
+// So a heading a link jumps to lands below the stuck bar rather than under it: the bar's padding
+// and one line of its text, plus a gap
+@media (width <= #{$docs-toc-breakpoint}) {
+    .parlour-docs-layout__main:has(> .parlour-docs-layout__bar--sticky) [id] {
+        scroll-margin-top: calc(
+            var(--parlour-docs-top-space) + 2 * var(--parlour--spacing-medium) + 1.5rem +
+                var(--parlour--spacing-large)
+        );
+    }
 }
 
 .parlour-docs-layout__content {

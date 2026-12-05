@@ -5,12 +5,12 @@ import * as DocsTocStories from './DocsToc.stories';
 
 # Docs Toc
 
-An "On this page" list of links to the headings of the current article. Renders a `<nav>` with a title and a list, or the list inside a `<details>` box when `isCollapsible` is set, and marks the section being read as the reader scrolls.
+An "On this page" list of links to the headings of the current article. Renders a `<nav>` with a title and a list, and marks the section being read as the reader scrolls.
 
 ## When to use
 
 - In `DocsLayout.Toc`, the on-this-page column beside a documentation article, under the breadcrumb bar.
-- At the top of the article with `isCollapsible`, so readers on smaller screens still get the links when the column is hidden.
+- In `DocsLayout.TocDropdown`, the same links as a dropdown in the breadcrumb bar on screens too narrow for the column. Its title is hidden there, since the button already says it.
 - Not for navigating between pages. Use [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) for the chapters of a project, and [`PrevNext`](?path=/docs/components-navigation-prev-next--docs) for the pages either side.
 
 ## Import
@@ -28,19 +28,19 @@ const items: DocsTocItem[] = [
     { href: '#colours', label: 'Colours', level: 3 },
 ];
 
-// In the on-this-page column
+// In the on-this-page column, and in a dropdown in the bar for narrower screens
 <DocsLayout.Main>
+    <DocsLayout.Bar isSticky>
+        <Breadcrumb items={…} />
+        <DocsLayout.TocDropdown>
+            <DocsToc items={items} />
+        </DocsLayout.TocDropdown>
+    </DocsLayout.Bar>
     …
     <DocsLayout.Toc isSticky>
         <DocsToc items={items} />
     </DocsLayout.Toc>
 </DocsLayout.Main>
-
-// The same links at the top of the article, for screens without the column
-<DocsLayout.Content>
-    <DocsToc items={items} isCollapsible />
-    …
-</DocsLayout.Content>
 ```
 
 Each `href` points at a heading's `id`. Build the list from the same data that renders the headings, so the two can't drift.
@@ -51,12 +51,6 @@ Each `href` points at a heading's `id`. Build the list from the same data that r
 
 <Canvas of={DocsTocStories.Default} />
 <Controls of={DocsTocStories.Default} />
-
-### Collapsible
-
-The list in a bordered box that opens from its title. In a `DocsLayout` that has a Toc column, it hides itself once the column appears (above 1348px), so placing both shows the links once at any width.
-
-<Canvas of={DocsTocStories.Collapsible} />
 
 ### Scroll spy
 
@@ -69,10 +63,7 @@ Scroll the article: the link for the section that has passed the top quarter of 
 | Class                             | When applied                                                   |
 | --------------------------------- | -------------------------------------------------------------- |
 | `parlour-docs-toc`                | Always — on the `<nav>`                                        |
-| `parlour-docs-toc--collapsible`   | `isCollapsible`                                                |
-| `parlour-docs-toc__title`         | Always — the `<p>` title, or the `<summary>` when collapsible  |
-| `parlour-docs-toc__details`       | `isCollapsible` — the `<details>` box                          |
-| `parlour-docs-toc__chevron`       | `isCollapsible` — turns when the box is open                   |
+| `parlour-docs-toc__title`         | Always — the `<p>` title                                       |
 | `parlour-docs-toc__list`          | Always — the list of links                                     |
 | `parlour-docs-toc__item`          | Always — each `<li>`                                           |
 | `parlour-docs-toc__item--level-3` | `level: 3` on the item — indented under the level-2 item above |
@@ -93,15 +84,11 @@ The current link is marked with `aria-current="location"`, which the stylesheet 
 | `--parlour--color-neutral-700`       | Links                                              |
 | `--parlour--color-black`             | Hovered and current links; focus outlines          |
 | `--parlour--color-accent-primary`    | The current link's left rule                       |
-| `--parlour--color-neutral-300`       | The list's left rule; the collapsible box's border |
-| `--parlour--color-neutral-600`       | Chevron                                            |
+| `--parlour--color-neutral-300`       | The list's left rule                               |
 | `--parlour--spacing-3-x-small`       | Link padding above and below; focus outline offset |
-| `--parlour--spacing-small`           | Link indent; gap under the title; box padding      |
+| `--parlour--spacing-small`           | Link indent; gap under the title                   |
 | `--parlour--spacing-large`           | Level-3 link indent                                |
-| `--parlour--spacing-normal`          | Collapsible box side padding                       |
-| `--parlour--spacing-x-small`         | Gap between title and chevron                      |
-| `--parlour--radius-md`               | Collapsible box corners                            |
-| `--parlour--transition-fast`         | Link colour and rule; chevron turn                 |
+| `--parlour--transition-fast`         | Link colour and rule                               |
 
 The rule widths (`1px` list, `2px` current link, `2px` focus outline) and the `-1px` offset that lays the current link's rule over the list's are raw values. So is the reading line, a quarter of the window's height down.
 
@@ -109,5 +96,4 @@ The rule widths (`1px` list, `2px` current link, `2px` focus outline) and the `-
 
 - A `<nav>` named by its title ("On this page" by default), so screen reader users can jump to it from the landmarks list. Pass `aria-label` to name it differently.
 - The current section's link has `aria-current="location"`, so it's announced as the current location, not only shown by its colour and accent rule. Its weight changes too.
-- The collapsible version is a native `<details>`/`<summary>`: Tab reaches the title, Enter or Space opens it, and its expanded state is announced.
 - Without JavaScript, the list still works as links; only the current-section marking needs it.

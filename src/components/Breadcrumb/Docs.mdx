@@ -73,11 +73,12 @@ The trail wraps onto more lines in a narrow space. Each separator stays with the
 
 ## Design tokens
 
-| Token                        | Controls                                             |
-| ---------------------------- | ---------------------------------------------------- |
-| `--parlour--spacing-x-small` | Default `--parlour-breadcrumb-gap` around separators |
+| Token                             | Controls                                             |
+| --------------------------------- | ---------------------------------------------------- |
+| `--parlour--spacing-x-small`      | Default `--parlour-breadcrumb-gap` around separators |
+| `--parlour--color-accent-primary` | Link colour on hover and focus                       |
 
-Text colour, size and weight are inherited, so the trail takes on the style of wherever it's placed. The hover underline is a fixed `1px` thick and sits `0.2em` below the text; neither has a token.
+Text colour, size and weight are inherited, so the trail takes on the style of wherever it's placed; links turn to the accent colour on hover and focus. The hover underline is a fixed `1px` thick and sits `0.2em` below the text; neither has a token.
 
 ## Accessibility
 
@@ -85,4 +86,4 @@ Text colour, size and weight are inherited, so the trail takes on the style of w
 - The pages are an ordered list, so screen readers announce how many levels there are.
 - The last item has `aria-current="page"` and isn't a link, since it's the page the reader is on. An earlier item without an `href` is plain text.
 - Separators are `aria-hidden`, so they aren't read between items.
-- Links take the surrounding text colour, so they aren't told apart by colour. Keyboard focus shows the browser's focus ring plus the underline.
+- Links take the surrounding text colour at rest, so they aren't told apart by colour alone. Hover and keyboard focus add the accent colour and the underline, and focus also shows the browser's focus ring.

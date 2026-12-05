@@ -33,14 +33,6 @@ export const Default: Story = {
     args: {
         items: DocsTocData,
         title: 'On this page',
-        isCollapsible: false,
-    },
-};
-
-export const Collapsible: Story = {
-    args: {
-        items: DocsTocData,
-        isCollapsible: true,
     },
 };
 

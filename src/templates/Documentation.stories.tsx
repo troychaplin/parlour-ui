@@ -74,7 +74,7 @@ export const Documentation: Story = {
                 </DocsLayout.Sidebar>
 
                 <DocsLayout.Main>
-                    <DocsLayout.Bar>
+                    <DocsLayout.Bar isSticky>
                         <Breadcrumb
                             items={[
                                 { href: '#guide', label: 'Guide' },
@@ -82,6 +82,9 @@ export const Documentation: Story = {
                                 { label: 'Pull-quote' },
                             ]}
                         />
+                        <DocsLayout.TocDropdown>
+                            <DocsToc items={DocsTocData} />
+                        </DocsLayout.TocDropdown>
                     </DocsLayout.Bar>
 
                     <DocsLayout.Content>
@@ -90,7 +93,6 @@ export const Documentation: Story = {
                             title="Pull-quotes that stay"
                             titleAccent="where you put them."
                         />
-                        <DocsToc items={DocsTocData} isCollapsible />
                         <MultiParagraph count={2} />
                         <SectionHeader id="add" level={2} title="Add a pull-quote" divider={1} />
                         <MultiParagraph count={2} />

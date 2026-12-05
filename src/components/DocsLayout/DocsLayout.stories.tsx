@@ -112,7 +112,6 @@ const sampleArticle = (
             size="x-large"
             divider={0}
         />
-        <DocsToc items={DocsTocData} isCollapsible />
         <MultiParagraph count={2} />
         <h2 id="add">Add a pull-quote</h2>
         <OrderedList />
@@ -155,7 +154,7 @@ export const Playground: Story = {
         sidebarCollapse: {
             name: 'collapse',
             description:
-                '`collapse` on DocsLayout.Sidebar. Narrow the canvas to 1024px or less to collapse it behind the menu button in the header',
+                '`collapse` on DocsLayout.Sidebar. Narrow the canvas below 1024px to collapse it behind the menu button in the header',
             control: 'inline-radio',
             options: ['none', 'dropdown', 'drawer'],
             table: { category: 'DocsLayout.Sidebar' },
@@ -200,7 +199,14 @@ export const Playground: Story = {
                     {sampleSidebar}
                 </DocsLayout.Sidebar>
                 <DocsLayout.Main>
-                    {args.showBar ? <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar> : null}
+                    {args.showBar ? (
+                        <DocsLayout.Bar>
+                            {sampleBreadcrumb}
+                            {args.showToc ? (
+                                <DocsLayout.TocDropdown>{sampleToc}</DocsLayout.TocDropdown>
+                            ) : null}
+                        </DocsLayout.Bar>
+                    ) : null}
                     <DocsLayout.Content contentWidth={args.contentWidth}>
                         {sampleArticle}
                     </DocsLayout.Content>
@@ -280,7 +286,28 @@ export const WithToc: Story = {
         <DocsLayout>
             <DocsLayout.Sidebar isSticky>{sampleSidebar}</DocsLayout.Sidebar>
             <DocsLayout.Main>
-                <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                <DocsLayout.Bar>
+                    {sampleBreadcrumb}
+                    <DocsLayout.TocDropdown>{sampleToc}</DocsLayout.TocDropdown>
+                </DocsLayout.Bar>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
+export const TocDropdown: Story = {
+    globals: {
+        viewport: { value: 'mobile1', isRotated: false },
+    },
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Main>
+                <DocsLayout.Bar isSticky>
+                    {sampleBreadcrumb}
+                    <DocsLayout.TocDropdown>{sampleToc}</DocsLayout.TocDropdown>
+                </DocsLayout.Bar>
                 <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
                 <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
             </DocsLayout.Main>
@@ -365,7 +392,10 @@ export const FullPage: Story = {
                     {sampleSidebar}
                 </DocsLayout.Sidebar>
                 <DocsLayout.Main>
-                    <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                    <DocsLayout.Bar isSticky>
+                        {sampleBreadcrumb}
+                        <DocsLayout.TocDropdown>{sampleToc}</DocsLayout.TocDropdown>
+                    </DocsLayout.Bar>
                     <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
                     <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer>
                     <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>

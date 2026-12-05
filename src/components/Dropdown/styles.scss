@@ -1,0 +1,110 @@
+.parlour-dropdown {
+    display: inline-block;
+}
+
+// Text with a chevron in the surrounding text's font and colour, so it reads like the links or
+// breadcrumb beside it in a bar or a nav
+.parlour-dropdown__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--parlour--spacing-x-small);
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color var(--parlour--transition-fast);
+
+    &:hover {
+        color: var(--parlour--color-accent-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-black);
+        outline-offset: var(--parlour--spacing-3-x-small);
+    }
+}
+
+.parlour-dropdown__chevron {
+    flex: none;
+    font-size: 0.875em;
+    transition: transform var(--parlour--transition-fast);
+
+    .parlour-dropdown:has(> .parlour-dropdown__panel:popover-open) & {
+        transform: rotate(180deg);
+    }
+}
+
+// A card under the button, placed by the component (`top` and `left` or `right`). It's never wider
+// or taller than the window leaves room for; a long list scrolls on its own.
+.parlour-dropdown__panel {
+    position: fixed;
+    inset: auto;
+    min-width: 12rem;
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100dvh - var(--parlour-dropdown-top, 0px) - 0.5rem);
+    margin: 0;
+    padding: var(--parlour--spacing-small) var(--parlour--spacing-normal);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: inherit;
+    font-family: var(--parlour--font-family-inter-tight);
+    font-size: var(--parlour--font-size-small);
+    background-color: var(--parlour--color-white);
+    border: 1px solid var(--parlour--color-neutral-300);
+    border-radius: var(--parlour--radius-md);
+    box-shadow: var(--parlour--shadow-natural);
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    transition:
+        opacity var(--parlour--transition-fast),
+        transform var(--parlour--transition-fast),
+        display var(--parlour--transition-fast) allow-discrete,
+        overlay var(--parlour--transition-fast) allow-discrete;
+
+    &:popover-open {
+        opacity: 1;
+        transform: none;
+
+        @starting-style {
+            opacity: 0;
+            transform: translateY(-0.25rem);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+
+        &:popover-open {
+            @starting-style {
+                transform: none;
+            }
+        }
+    }
+}
+
+// Links listed in the panel, without a list's markers or indent
+.parlour-dropdown__panel :where(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.parlour-dropdown__panel :where(li) {
+    margin: 0;
+    padding: 0;
+}
+
+.parlour-dropdown__panel :where(a) {
+    display: block;
+    padding-block: var(--parlour--spacing-2-x-small);
+    color: var(--parlour--color-neutral-950);
+    font-weight: var(--parlour--font-weight-normal);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--parlour--color-accent-primary);
+    }
+}

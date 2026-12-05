@@ -1,0 +1,103 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DropdownStories from './Dropdown.stories';
+
+<Meta of={DropdownStories} />
+
+# Dropdown
+
+A text button with a chevron that opens a small panel beneath it. The button takes its font and colour from the surrounding text, turning to the accent colour on hover. The panel holds whatever you pass, usually a list of links, and lines up with the button's start or end edge.
+
+## When to use
+
+- A short group of links behind one label, such as a "Resources" item in a header nav.
+- Secondary navigation that would crowd a bar, such as the on-this-page links in [`DocsLayout.TocDropdown`](?path=/docs/components-layout-docs-layout--docs).
+- Not for choosing a value in a form. Use a `<select>`.
+- Not for a list of actions that change the page. This is a disclosure of content, not an ARIA menu with arrow-key navigation.
+
+## Import
+
+```tsx
+import { Dropdown } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// A list of links, lined up with the button's start edge
+<Dropdown label="Resources">
+    <ul>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/reference">API reference</a></li>
+    </ul>
+</Dropdown>
+
+// Near the end of a row, lined up with the button's end edge so it stays on screen
+<Dropdown label="On this page" align="end">
+    <DocsToc items={items} />
+</Dropdown>
+```
+
+The panel opens under the button and stays with it as the page scrolls. It's never wider or taller than the window leaves room for; a long list scrolls on its own. It closes on the button, Esc, a click outside it, or a click on a link inside it.
+
+## Examples
+
+### Default
+
+<Canvas of={DropdownStories.Default} />
+<Controls of={DropdownStories.Default} />
+
+### Aligned to the end
+
+For a button near the right of a row. The panel's right edge lines up with the button's.
+
+<Canvas of={DropdownStories.AlignEnd} />
+
+### In a nav
+
+The button takes its font and colour from the surrounding text, so it sits beside plain links.
+
+<Canvas of={DropdownStories.InANav} />
+
+## CSS classes
+
+| Class                           | When applied                                              |
+| ------------------------------- | --------------------------------------------------------- |
+| `parlour-dropdown`              | Always — on the wrapping `<div>`                          |
+| `parlour-dropdown--align-start` | `align="start"` (default)                                 |
+| `parlour-dropdown--align-end`   | `align="end"`                                             |
+| `parlour-dropdown__button`      | Always — the `<button>`                                   |
+| `parlour-dropdown__chevron`     | Always — the chevron, turned over while the panel is open |
+| `parlour-dropdown__panel`       | Always — the panel, a `popover="auto"` element            |
+
+Lists and links inside the panel get plain styles (no markers, block links with a little padding) at zero specificity, so a component placed in the panel keeps its own.
+
+## Design tokens
+
+| Token                                | Controls                                          |
+| ------------------------------------ | ------------------------------------------------- |
+| `--parlour--font-family-inter-tight` | Panel text                                        |
+| `--parlour--font-size-small`         | Panel text                                        |
+| `--parlour--font-weight-normal`      | Panel links                                       |
+| `--parlour--color-neutral-950`       | Panel links                                       |
+| `--parlour--color-accent-primary`    | Button text and panel links on hover              |
+| `--parlour--color-black`             | Button focus ring                                 |
+| `--parlour--color-white`             | Panel background                                  |
+| `--parlour--color-neutral-300`       | Panel border                                      |
+| `--parlour--radius-md`               | Panel corners                                     |
+| `--parlour--shadow-natural`          | Panel shadow                                      |
+| `--parlour--spacing-x-small`         | Gap between the label and chevron                 |
+| `--parlour--spacing-small`           | Panel padding above and below                     |
+| `--parlour--spacing-normal`          | Panel padding either side                         |
+| `--parlour--spacing-2-x-small`       | Padding above and below each panel link           |
+| `--parlour--spacing-3-x-small`       | Button focus ring offset                          |
+| `--parlour--transition-fast`         | Button colour, chevron turn, panel fade and slide |
+
+The panel's `12rem` minimum width, the `6px` gap under the button, the `8px` it keeps from the window's sides, and the `1px` border and `2px` focus ring are raw values.
+
+## Accessibility
+
+- The button opens the panel through the browser's popover API (`popoverTarget`), so it works without JavaScript and is announced as expanded or collapsed. JavaScript only places the panel and closes it on a link click.
+- The label is the button's visible text, so it's also its accessible name. The chevron is an `aria-hidden` icon.
+- Tab moves from the button into the open panel, and Esc closes it and returns focus to the button.
+- It's a disclosure, not an ARIA menu: links inside are ordinary links, reached with Tab. Give a `<nav>` inside the panel its own label if it holds navigation, as `DocsToc` does.
+- The panel's opening slide is turned off with reduced motion; it only fades.
