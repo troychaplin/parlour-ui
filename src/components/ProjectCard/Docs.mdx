@@ -57,7 +57,7 @@ The stories read their projects from `src/data/ProjectData.json`, which uses the
 
 ### Colours
 
-`backgroundColor` sets the surface, and the text, icon, divider and hover colours follow it: dark text on `white` and `light`, light text on `medium` and `dark`. Pass a matching `borderColor` for an edge in the same tone.
+`backgroundColor` sets the surface, and the text, icon, divider and hover colours follow it: dark text on `white`, `pale` and `light`, light text on `medium` and `dark`. Pass a matching `borderColor` for an edge in the same tone. Unlike `Card`, whose corners are square by default, a ProjectCard's `borderRadius` defaults to `sm`.
 
 <Canvas of={ProjectCardStories.Colors} />
 
@@ -129,7 +129,7 @@ The title's `letter-spacing` (`-0.5px`) and the footer divider's `1px` width are
 ## Accessibility
 
 - With `href`, the link wraps only the title, and its overlay makes the whole card clickable. Its name is the visible title, such as "Glyph Blocks", so screen readers announce a short link and voice-control users can activate it by saying the title.
-- The link goes through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so it uses your router's link component.
+- The link goes through [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs), so it uses your router's link component.
 - While the link has focus, the outline is drawn around the whole card.
 - The arrow is decorative and hidden from screen readers.
 - The icon is announced by its brand name, such as "WordPress", when screen reader users read through the card. It sits outside the link, so the link's name is the title alone.

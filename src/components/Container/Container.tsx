@@ -7,7 +7,8 @@ import {
 import './styles.scss';
 
 type maxWidthKeys = keyof typeof maxWidthClasses;
-type elementKeys = keyof typeof elementClasses;
+// A Container wraps its children in a <div>, which can't sit directly inside a list
+type elementKeys = Exclude<keyof typeof elementClasses, 'ul' | 'ol'>;
 type borderRadiusKeys = keyof typeof borderRadiusClasses;
 type colorKeys = keyof typeof backgroundColorClasses;
 

@@ -55,7 +55,7 @@ When `content` is provided, the component renders via `dangerouslySetInnerHTML`.
 
 ### Links in an HTML string
 
-Links in a `content` string are plain anchors, so clicking one reloads the page in an app with a client-side router. Give [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs) a `navigate` function and `Article` passes it the path of any site-relative link (`/docs/install`) that's clicked, instead of letting the browser load it. Links to other sites, `#` links, links with a `target` or `download`, and clicks with a modifier key or the middle button behave as normal.
+Links in a `content` string are plain anchors, so clicking one reloads the page in an app with a client-side router. Give [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs) a `navigate` function and `Article` passes it the path of any site-relative link (`/docs/install`) that's clicked, instead of letting the browser load it. Links to other sites, `#` links, links with a `target` or `download`, and clicks with a modifier key or the middle button behave as normal.
 
 ```tsx
 const navigate = useNavigate();
@@ -88,7 +88,7 @@ None. `Article` has no stylesheet of its own.
 
 ## Accessibility
 
-- `<article>` is a landmark element. Screen readers expose it as a distinct region users can navigate to directly.
-- A page should only contain one primary `<article>` for the main content. Multiple articles (e.g. a news feed) are valid but each should have a discernible heading so screen reader landmark navigation is meaningful.
+- `<article>` has the `article` role, a document-structure role rather than a landmark: screen readers announce it as an article, and some let users move between articles, but it isn't listed with the page's landmarks.
+- A page should only contain one primary `<article>` for the main content. Multiple articles (e.g. a news feed) are valid but each should have a discernible heading so screen reader users can tell them apart.
 - Links handed to `navigate` are still real `<a href>` elements, so they can be focused, opened in a new tab and read as links. Only the primary click is taken over.
 - When using the `content` prop, ensure the HTML string comes from a trusted, sanitised source — `dangerouslySetInnerHTML` bypasses React's XSS protections entirely.

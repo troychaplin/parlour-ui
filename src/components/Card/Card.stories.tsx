@@ -7,7 +7,7 @@ import { GridGroup } from '../GridGroup/GridGroup';
 import { SingleParagraph } from '../../data/SampleContent';
 import { borderRadiusClasses, spacingClasses } from '../../utils/propClasses';
 
-const surfaceOptions = ['white', 'light', 'medium', 'dark'] as const;
+const surfaceOptions = ['white', 'pale', 'light', 'medium', 'dark'] as const;
 const hoverOptions = ['light', 'dark'] as const;
 const radiusOptions = Object.keys(borderRadiusClasses);
 const spacingOptions = Object.keys(spacingClasses);

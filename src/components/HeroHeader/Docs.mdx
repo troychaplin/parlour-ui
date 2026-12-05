@@ -11,7 +11,7 @@ The heading block that opens a page: an optional prefix line, a large title with
 
 - Lead the page, usually as the first thing in its opening [`Container`](?path=/docs/components-layout-container--docs) — on its own, or in a two-column [`GridGroup`](?path=/docs/components-layout-grid-group--docs) next to a code sample or image.
 - Add a stats row, an intro paragraph or actions below the title by passing them as children.
-- Don't use it for the sections further down the page — [`SectionHeader`](?path=/docs/components-content-section-header--docs) is the smaller heading for those — or for the site-wide header, which is `SiteHeader`.
+- Don't use it for the sections further down the page — [`SectionHeader`](?path=/docs/components-headers-section-header--docs) is the smaller heading for those — or for the site-wide header, which is `SiteHeader`.
 
 ## Import
 
@@ -78,7 +78,7 @@ Children can be any content. Here an intro paragraph sits below the title instea
 
 ### Prefix styles
 
-`prefixStyle` switches the prefix between the light italic line (`italic`, default) and a small mono uppercase label (`mono`), the same style as [`SectionHeader`](?path=/docs/components-content-section-header--docs)'s prefix. It works at any `size`.
+`prefixStyle` switches the prefix between the light italic line (`italic`, default) and a small mono uppercase label (`mono`), the same style as [`SectionHeader`](?path=/docs/components-headers-section-header--docs)'s prefix. It works at any `size`.
 
 <Canvas of={HeroHeaderStories.PrefixStyles} />
 
@@ -156,7 +156,7 @@ The title's `line-height` (`1.1`) and `letter-spacing` (`-2.5px`, `-2px`, `-1.5p
 
 ## Accessibility
 
-- `HeroHeader` renders a `<header>`. `Hero` renders a `<section>`, so it's a grouping element there rather than a second `banner` landmark next to the site header. If you use it outside a `Hero`, keep it inside [`Main`](?path=/docs/components-template-parts-main--docs) for the same reason.
+- `HeroHeader` renders a `<header>`. Inside [`Main`](?path=/docs/components-template-parts-main--docs) or a sectioning element it's a plain grouping element, not a second `banner` landmark next to the site header, so keep it there.
 - The title is the page's `<h1>` by default, so use one `HeroHeader` per page. Pass `level={2}` only when something else on the page is the main heading.
 - `titleAccent` is part of the heading. A space separates it from `title`, so screen readers announce the whole phrase as one heading; the italic styling is visual only.
 - The prefix is a paragraph before the heading, not part of it. Screen reader users who jump between headings skip it, so don't put information only there.

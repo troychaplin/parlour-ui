@@ -35,7 +35,7 @@ import { Main } from '@troychaplin/parlour-ui';
 
 ### Default
 
-`hasPadding` is `true` by default, adding `--parlour--spacing-large` top and bottom padding.
+`hasPadding` is `true` by default, adding `--parlour--spacing-4-x-large` top and bottom padding.
 
 <Canvas of={MainStories.Default} />
 <Controls of={MainStories.Default} />
@@ -60,12 +60,12 @@ extra element.
 <div class="alignfull has-global-padding is-layout-constrained entry-content"></div>
 ```
 
-| Class                   | Effect                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `alignfull`             | Sets `max-width` to `--parlour--layout-full-size` (100%)                                       |
-| `has-global-padding`    | Applies horizontal padding via `--parlour--layout-gutter`; lets `alignfull` children break out |
-| `is-layout-constrained` | Constrains child elements to content or wide max-widths; applies heading margin scale          |
-| `entry-content`         | Applies stacked child margin rhythm                                                            |
+| Class                   | Effect                                                                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `alignfull`             | Full width (`--parlour--layout-full-size`, `100vw`); inside `has-global-padding` it sets `max-width: none` and pulls out over the padding |
+| `has-global-padding`    | Applies horizontal padding from `--parlour--root-padding-left` and `-right`; lets `alignfull` children break out                          |
+| `is-layout-constrained` | Constrains child elements to content or wide max-widths; applies heading margin scale                                                     |
+| `entry-content`         | Applies stacked child margin rhythm                                                                                                       |
 
 These classes are defined in the auto-generated `layout.css` and `typography.css` files produced by `@troychaplin/component2block`. They mirror WordPress's block editor layout system so that React and WordPress share the same spacing rules.
 
@@ -80,18 +80,18 @@ The direct children of `Main`'s content are spaced like a post body. Text — pa
 | `parlour-main`          | Always — base class on `<main>` |
 | `parlour-main--padding` | `hasPadding={true}` (default)   |
 
-`parlour-main` also applies link styles to all descendant anchors: bold weight, no underline at rest, `--parlour--color-primary-dark` on hover with underline.
+`parlour-main` also applies link styles to all descendant anchors: bold weight and no underline at rest, underlined on hover. The link colour itself comes from the base styles.
 
 ## Design tokens
 
-| Token                           | Used for                                                 |
-| ------------------------------- | -------------------------------------------------------- |
-| `--parlour--spacing-large`      | Top and bottom padding when `hasPadding` is true         |
-| `--parlour--spacing-medium`     | Margin between stacked direct children of `parlour-main` |
-| `--parlour--color-primary-dark` | Link hover colour                                        |
+| Token                          | Used for                                         |
+| ------------------------------ | ------------------------------------------------ |
+| `--parlour--spacing-4-x-large` | Top and bottom padding when `hasPadding` is true |
+| `--parlour--font-weight-bold`  | Link weight                                      |
+| `--parlour--transition-base`   | Link colour transition                           |
 
 ## Accessibility
 
 - `<main>` is a landmark element. There should be exactly one `<main>` per page — screen readers use it as a skip-navigation target.
-- `<main>` gets `id="main"` and `tabIndex={-1}` by default, so a [`SkipLink`](?path=/docs/components-template-parts-skip-link--docs) can move keyboard focus into it. Pass `id` to change the target. `tabIndex={-1}` keeps `<main>` out of the tab order; it only lets the link focus it. Its focus outline is removed because `<main>` isn't interactive.
+- `<main>` gets `id="main"` and `tabIndex={-1}` by default, so a [`SkipLink`](?path=/docs/components-utilities-skip-link--docs) can move keyboard focus into it. Pass `id` to change the target. `tabIndex={-1}` keeps `<main>` out of the tab order; it only lets the link focus it. Its focus outline is removed because `<main>` isn't interactive.
 - The inner layout div is presentational and carries no ARIA role.

@@ -28,6 +28,11 @@ li.parlour-card {
 // Each background sets the text colour that goes with it, so the card reads correctly in any
 // section: a light card inside a dark Container keeps dark text. `light` is the card surface
 // from the design, a step lighter than a light Container.
+.parlour-card--bg-pale {
+    background-color: var(--parlour--color-neutral-50);
+    color: var(--parlour--color-black);
+}
+
 .parlour-card--bg-white {
     background-color: var(--parlour--color-white);
     color: var(--parlour--color-black);
@@ -53,6 +58,10 @@ li.parlour-card {
 .parlour-card--border {
     border-width: 1px;
     border-style: solid;
+}
+
+.parlour-card--border-pale {
+    border-color: var(--parlour--color-neutral-300);
 }
 
 .parlour-card--border-white {

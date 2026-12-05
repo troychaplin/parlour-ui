@@ -141,10 +141,6 @@
     border-top: none;
 }
 
-.parlour-container--full {
-    width: 100%;
-}
-
 .parlour-container--radius-sm:not(.alignfull) {
     border-radius: var(--parlour--radius-sm);
 }
@@ -168,84 +164,3 @@
 .parlour-container--radius-none:not(.alignfull) {
     border-radius: 0;
 }
-
-// .parlour-container--grey,
-// .parlour-container--black,
-// .parlour-container--light-gradient,
-// .parlour-container--hero {
-//     padding: var(--parlour--spacing-large);
-
-//     @include above-tablet {
-//         padding: var(--parlour--spacing-x-large);
-//     }
-// }
-
-// .parlour-container--grey,
-// .parlour-container--black,
-// .parlour-container--light-gradient {
-//     &.aligncontent {
-//         max-width: calc(
-//             var(--parlour--layout-content-size) + (var(--parlour--spacing-large) * 2)
-//         ) !important;
-
-//         @include above-tablet {
-//             max-width: calc(
-//                 var(--parlour--layout-content-size) + (var(--parlour--spacing-x-large) * 2)
-//             ) !important;
-//         }
-//     }
-// }
-
-// .parlour-container--grey {
-//     background-color: var(--parlour--color-grey-pale);
-
-//     & + .parlour-container--grey {
-//         padding-top: 0;
-//     }
-
-//     & + .parlour-container--grey.alignwide {
-//         margin-block-start: 0;
-//     }
-// }
-
-// .parlour-container--black {
-//     background-color: var(--parlour--color-black);
-
-//     & + .parlour-container--black {
-//         padding-top: 0;
-//     }
-
-//     & + .parlour-container--black.alignwide {
-//         margin-block-start: 0;
-//     }
-// }
-
-// .parlour-container--light-gradient {
-//     background-image: var(--parlour--gradient-white-to-pale-grey);
-
-//     & + .parlour-container--light-gradient {
-//         padding-top: 0;
-//     }
-
-//     & + .parlour-container--light-gradient.alignwide {
-//         margin-block-start: 0;
-//     }
-// }
-
-// .parlour-container--grey:not(.alignfull),
-// .parlour-container--black:not(.alignfull),
-// .parlour-container--light-gradient:not(.alignfull) {
-//     border-radius: var(--parlour--radius-md);
-// }
-
-// .parlour-main .parlour-container--grey.alignfull:last-child,
-// .parlour-main .parlour-container--black.alignfull:last-child,
-// .parlour-main .parlour-container--light-gradient.alignfull:last-child {
-//     margin-bottom: calc(-1 * var(--parlour--spacing-large));
-// }
-
-// .parlour-main .parlour-container--grey.alignfull:first-child,
-// .parlour-main .parlour-container--black.alignfull:first-child,
-// .parlour-main .parlour-container--light-gradient.alignfull:first-child {
-//     margin-top: calc(-1 * var(--parlour--spacing-large));
-// }

@@ -48,7 +48,18 @@ const meta: Meta<typeof FlexGroup> = {
     argTypes: {
         as: {
             control: 'select',
-            options: ['div', 'header', 'main', 'section', 'article', 'aside', 'footer'],
+            options: [
+                'div',
+                'section',
+                'header',
+                'main',
+                'footer',
+                'article',
+                'nav',
+                'aside',
+                'ul',
+                'ol',
+            ],
         },
         direction: {
             control: 'inline-radio',

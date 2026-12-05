@@ -1,11 +1,9 @@
-@use '../../styles/c2b/parlour-variables' as *;
-
 .parlour-button,
 a.parlour-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: var(--parlour--spacing-x-small);
     padding: var(--parlour--spacing-small) var(--parlour--spacing-medium);
     font-family: var(--parlour--font-family-inter-tight);
     font-size: var(--parlour--font-size-medium);
@@ -17,14 +15,17 @@ a.parlour-button {
     border-radius: var(--parlour--radius-sm);
     white-space: nowrap;
     cursor: pointer;
+}
 
-    &:hover,
-    &.parlour-button--outline:hover {
-        text-decoration: none;
-        color: var(--parlour--color-white);
-        background-color: var(--parlour--color-accent-secondary);
-        border-color: var(--parlour--color-accent-secondary);
-    }
+// Shared hover. The base link styles use :where(), so no `a.` qualifier is needed here; leaving it
+// off keeps the `--link` hover below able to win. :where(:not(...)) skips disabled buttons without
+// adding specificity, and the outline rule is one class heavier so it beats each colour's outline.
+.parlour-button:where(:not(.parlour-button--disabled)):hover,
+.parlour-button.parlour-button--outline:where(:not(.parlour-button--disabled)):hover {
+    text-decoration: none;
+    color: var(--parlour--color-white);
+    background-color: var(--parlour--color-accent-secondary);
+    border-color: var(--parlour--color-accent-secondary);
 }
 
 // Kept off `a.parlour-button` above: at that specificity it outranked the colour modifiers below,
@@ -127,6 +128,10 @@ a.parlour-button--small {
     border-radius: var(--parlour--radius-lg);
 }
 
+.parlour-button--radius-xl {
+    border-radius: var(--parlour--radius-xl);
+}
+
 .parlour-button--radius-full {
     border-radius: var(--parlour--radius-full);
 }
@@ -134,14 +139,3 @@ a.parlour-button--small {
 .parlour-button--radius-none {
     border-radius: 0;
 }
-
-// .parlour-column + .parlour-button,
-// .parlour-column + .parlour-buttongroup,
-// .parlour-stackedlist + .parlour-button,
-// .parlour-stackedlist + .parlour-buttongroup {
-//     margin-top: 2rem;
-
-//     @include above-tablet {
-//         margin-top: 2.5rem;
-//     }
-// }

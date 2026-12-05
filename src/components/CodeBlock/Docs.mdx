@@ -42,9 +42,9 @@ const snippet = `private function init_allowed_blocks(): void {
 
 Don't write the code as JSX children instead. JSX reads `{` as the start of an expression and collapses whitespace, so braces break the build and the line breaks are lost. Inside a template literal, escape any backticks and `${` in the code as `` \` `` and `\${`.
 
-`color` takes the same four backgrounds as `Container`: `light`, `medium`, `dark` and `white`. Without it, the background is `neutral-200`, the same as `light`.
+`color` takes the same five backgrounds as `Container`: `pale`, `light`, `medium`, `dark` and `white`. Without it, the background is `neutral-200`, the same as `light`.
 
-`hasBorder` adds a 1px border. On the default, `light` and `white` backgrounds it's `neutral-300`, which outlines the block against the page. On `medium` and `dark` it matches the background, so it doesn't show, but a bordered block stays the same size whatever its color.
+`hasBorder` adds a 1px border. On the default, `pale`, `light` and `white` backgrounds it's `neutral-300`, which outlines the block against the page. On `medium` and `dark` it matches the background, so it doesn't show, but a bordered block stays the same size whatever its color.
 
 `borderRadius` rounds the corners with the radius tokens: `none`, `sm`, `md`, `lg`, `xl` or `full`. Without it, the corners are square.
 
@@ -102,7 +102,8 @@ The border's colour always comes from the base class or the `color` modifier; `-
 | `--parlour--spacing-x-large`            | Padding                                                               |
 | `--parlour--radius-*`                   | Corners, one per `borderRadius` value: `sm`, `md`, `lg`, `xl`, `full` |
 | `--parlour--color-neutral-950`          | Text by default; background and border for `dark`                     |
-| `--parlour--color-neutral-300`          | Border by default and for `light` and `white`                         |
+| `--parlour--color-neutral-300`          | Border by default and for `pale`, `light` and `white`                 |
+| `--parlour--color-neutral-50`           | Background for `pale`                                                 |
 | `--parlour--color-neutral-200`          | Background by default and for `light`                                 |
 | `--parlour--color-neutral-900`          | Background and border for `medium`                                    |
 | `--parlour--color-white`                | Text for `medium` and `dark`; background for `white`                  |
@@ -113,4 +114,4 @@ The border colours only show with `hasBorder`. Every value comes from a token ex
 
 - `<pre>` keeps the code's whitespace, and `<code>` marks the content as computer code. Screen readers read it as plain text.
 - The `<pre>` has `tabIndex={0}`, so keyboard users can Tab to it and scroll long lines with the arrow keys. The global focus outline shows while it has focus. Without this, a block that scrolls couldn't be reached from the keyboard. It's a tab stop even when every line fits.
-- Every background sets its own text color: `neutral-950` on the default, `light` and `white` backgrounds, and white on `medium` and `dark`. Each pairing is above 10:1 contrast, and because the block sets its own text color, it stays readable inside any `Container`.
+- Every background sets its own text color: `neutral-950` on the default, `pale`, `light` and `white` backgrounds, and white on `medium` and `dark`. Each pairing is above 10:1 contrast, and because the block sets its own text color, it stays readable inside any `Container`.

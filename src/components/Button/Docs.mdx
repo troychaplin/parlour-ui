@@ -10,7 +10,7 @@ An action trigger that renders a native `<button>`, or a link styled as a button
 ## When to use
 
 - Trigger an in-page action — submitting a form, opening a dialog, or kicking off a process.
-- Pass `href` for a call-to-action link that should look like a button, such as "Get started" or "Download". It renders through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so it uses your framework's router link.
+- Pass `href` for a call-to-action link that should look like a button, such as "Get started" or "Download". It renders through [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs), so it uses your framework's router link.
 - Don't use it for links inside running text — a plain link reads as part of the sentence.
 - When placing two or more buttons side by side, wrap them in a [`ButtonGroup`](?path=/docs/components-elements-button-group--docs) rather than managing spacing manually.
 
@@ -27,7 +27,7 @@ import { Button } from '@troychaplin/parlour-ui';
 <Button text="Get started" />
 
 // Outline variant
-<Button text="Cancel" color="neutral" isOutline />
+<Button text="Cancel" color="dark" isOutline />
 
 // Form submit — buttons default to type="button"
 <Button text="Save" type="submit" />
@@ -40,7 +40,7 @@ import { Button } from '@troychaplin/parlour-ui';
 
 ### Default
 
-The default color is `primary`.
+The default color is `medium` and the default radius is `sm`.
 
 <Canvas of={ButtonStories.Default} />
 <Controls of={ButtonStories.Default} />
@@ -59,47 +59,47 @@ The default color is `primary`.
 
 ## CSS classes
 
-| Class                       | When applied                                 |
-| --------------------------- | -------------------------------------------- |
-| `parlour-button`            | Always — base class                          |
-| `parlour-button--primary`   | `color="primary"` (default)                  |
-| `parlour-button--secondary` | `color="secondary"`                          |
-| `parlour-button--neutral`   | `color="neutral"`                            |
-| `parlour-button--dark`      | `color="dark"`                               |
-| `parlour-button--light`     | `color="light"`                              |
-| `parlour-button--disabled`  | `disabled={true}` — replaces the color class |
-| `parlour-button--outline`   | `isOutline={true}` (ignored when disabled)   |
-| `parlour-button--small`     | `isSmall={true}`                             |
-| `parlour-button--full`      | `isFull={true}`                              |
+| Class                      | When applied                                                  |
+| -------------------------- | ------------------------------------------------------------- |
+| `parlour-button`           | Always — base class                                           |
+| `parlour-button--light`    | `color="light"`                                               |
+| `parlour-button--medium`   | `color="medium"` (default)                                    |
+| `parlour-button--dark`     | `color="dark"`                                                |
+| `parlour-button--white`    | `color="white"`                                               |
+| `parlour-button--link`     | `color="link"`                                                |
+| `parlour-button--radius-*` | `rounded`: `none`, `sm` (default), `md`, `lg`, `xl` or `full` |
+| `parlour-button--disabled` | `disabled={true}` — replaces the color class                  |
+| `parlour-button--outline`  | `isOutline={true}` (ignored when disabled)                    |
+| `parlour-button--small`    | `isSmall={true}`                                              |
+| `parlour-button--full`     | `isFull={true}`                                               |
 
-A `className` you pass is appended after these classes rather than replacing them. When the button renders as a link, the `a.parlour-button` selector applies the same base styles and keeps the underline off on hover.
-
-A top margin (`2rem` mobile, `2.5rem` desktop) is automatically applied when a `Button` or `ButtonGroup` directly follows a `Column` or `StackedList` element — no extra spacing class needed.
+A `className` you pass is appended after these classes rather than replacing them. When the button renders as a link, the same classes apply and the underline stays off on hover. A disabled button keeps its disabled colours on hover.
 
 ## Design tokens
 
 These `--parlour--*` custom properties drive the Button's appearance. Overriding them at a higher scope will change every Button on the page.
 
-| Token                                | Used for                                                                                       |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `--parlour--spacing-x-small`         | Vertical padding                                                                               |
-| `--parlour--spacing-medium`          | Horizontal padding                                                                             |
-| `--parlour--spacing-small`           | Horizontal padding when `isSmall`                                                              |
-| `--parlour--font-family-inter-tight` | Font family                                                                                    |
-| `--parlour--font-size-small`         | Font size                                                                                      |
-| `--parlour--font-size-x-small`       | Font size when `isSmall`                                                                       |
-| `--parlour--font-weight-normal`      | Font weight                                                                                    |
-| `--parlour--line-height-tight`       | Line height                                                                                    |
-| `--parlour--radius-md`               | Border radius                                                                                  |
-| `--parlour--color-accent-primary`    | `primary` background; hover background for `neutral`, `dark` and `light`                       |
-| `--parlour--color-accent-secondary`  | `secondary` background                                                                         |
-| `--parlour--color-neutral-800`       | `dark` background; `neutral` and disabled text; hover background for `primary` and `secondary` |
-| `--parlour--color-neutral-100`       | `neutral` background                                                                           |
-| `--parlour--color-neutral-300`       | Disabled background                                                                            |
-| `--parlour--color-white`             | `light` background; text on filled variants; outline background                                |
-| `--parlour--color-black`             | `light` text                                                                                   |
+| Token                                 | Used for                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| Token                                 | Used for                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `--parlour--spacing-small`            | Vertical padding; horizontal padding when `isSmall`                         |
+| `--parlour--spacing-medium`           | Horizontal padding                                                          |
+| `--parlour--spacing-x-small`          | Gap; vertical padding when `isSmall`                                        |
+| `--parlour--font-family-inter-tight`  | Font family                                                                 |
+| `--parlour--font-size-medium`         | Font size                                                                   |
+| `--parlour--font-size-x-small`        | Font size when `isSmall`                                                    |
+| `--parlour--font-weight-light`        | Font weight                                                                 |
+| `--parlour--line-height-tight`        | Line height                                                                 |
+| `--parlour--radius-*`                 | Border radius (`sm` by default)                                             |
+| `--parlour--color-accent-secondary`   | Hover background for every colour; `link` background and outline text       |
+| `--parlour--color-neutral-100`        | `light` background                                                          |
+| `--parlour--color-neutral-300`        | Disabled background                                                         |
+| `--parlour--color-neutral-800`        | `medium` background; `white` text; disabled text; `link` hover background   |
+| `--parlour--color-neutral-900`        | `dark` background; `light` text                                             |
+| `--parlour--color-white`              | `white` background; text on filled variants; outline background             |
 
-The `gap`, the `1px` border width and the top margin after a `Column` or `StackedList` use raw values rather than design tokens.
+The `1px` border width is a raw value rather than a design token.
 
 ## Accessibility
 

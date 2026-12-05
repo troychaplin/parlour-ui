@@ -78,7 +78,13 @@ export const DocsSearch = ({
 
             const panel = input.closest<HTMLElement>('[popover]');
 
-            if (panel && !input.checkVisibility()) {
+            // checkVisibility needs Safari 17.4+; an element with no layout box is hidden too
+            const isHidden =
+                typeof input.checkVisibility === 'function'
+                    ? !input.checkVisibility()
+                    : input.getClientRects().length === 0;
+
+            if (panel && isHidden) {
                 panel.showPopover();
             }
 
@@ -111,6 +117,11 @@ export const DocsSearch = ({
                     placeholder={placeholder}
                     value={text}
                     onChange={(event) => setText(event.target.value)}
+                    aria-keyshortcuts={
+                        shortcutKey
+                            ? `Meta+${shortcutKey.toUpperCase()} Control+${shortcutKey.toUpperCase()}`
+                            : undefined
+                    }
                 />
                 {shortcutHint ? (
                     <kbd className="parlour-docs-search__hint" aria-hidden="true">

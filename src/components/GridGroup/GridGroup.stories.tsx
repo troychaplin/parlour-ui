@@ -5,7 +5,7 @@ import { Card } from '../Card/Card';
 import { Container } from '../Container/Container';
 import { Main } from '../Main/Main';
 import { SingleParagraph } from '../../data/SampleContent';
-import { elementClasses, maxWidthClasses, spacingClasses } from '../../utils/propClasses';
+import { maxWidthClasses, spacingClasses } from '../../utils/propClasses';
 
 const columnOptions = [1, 2, 3] as const;
 const alignOptions = ['start', 'center', 'end', 'stretch'] as const;
@@ -52,7 +52,7 @@ const meta: Meta<typeof GridGroup> = {
         },
         as: {
             control: 'select',
-            options: Object.keys(elementClasses),
+            options: ['div', 'section', 'ul', 'ol'],
         },
         columns: {
             control: 'inline-radio',

@@ -6,13 +6,13 @@ import * as DocsLayoutStories from './DocsLayout.stories';
 
 # DocsLayout
 
-A full-width page layout for documentation: a sidebar beside the article, with an optional on-this-page column on wide screens. Renders a `<div>` grid holding an `<aside>` for the sidebar, the page's `<main>` landmark for the article, and a second `<aside>` for the on-this-page column. The sidebar stacks above the article on screens up to tablet width.
+A full-width page layout for documentation: a sidebar beside the article, with an optional on-this-page column on wide screens. Renders a `<div>` grid holding an `<aside>` for the sidebar, the page's `<main>` landmark for the article, and, inside `<main>`, a `<div>` for the on-this-page column. The sidebar stacks above the article on screens up to tablet width.
 
 ## When to use
 
 - Lay out a documentation or guide page where a chapter nav sits beside the article. Each part is a slot: drop in your own markup or components, and leave out the parts you don't need.
 - Use it **in place of** [`Main`](?path=/docs/components-template-parts-main--docs), since `DocsLayout.Main` is the page's `<main>`. Put `SiteHeader` above it and `SiteFooter` below it.
-- Don't use it for a sidebar inside a normal page. For an article-plus-sidebar split within `Main`, use [`Column`](?path=/docs/components-layout-column--docs) with an [`Aside`](?path=/docs/components-layout-aside--docs).
+- Don't use it for a sidebar inside a normal page. For an article-plus-sidebar split within `Main`, use [`Column`](?path=/docs/components-layout-column--docs) with an [`Aside`](?path=/docs/components-template-parts-aside--docs).
 
 `DocsLayout.Sidebar` is the column; [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) is the chapter list you usually put in it, often under a [`DocsSearch`](?path=/docs/components-navigation-docs-search--docs).
 
@@ -123,7 +123,7 @@ The bar is a row with its children spread to either end, so a second child, like
 
 Below 1348px the column hides and a `DocsLayout.TocDropdown` in the bar takes over: an "On this page" [`Dropdown`](?path=/docs/components-elements-dropdown--docs) after the breadcrumb, lined up with the bar's end. Pass it its own `DocsToc` with the same items; its title is hidden, since the button already says it. Above 1348px the dropdown hides. Without one, the links are simply hidden on narrower screens.
 
-Give the bar `isSticky` so the dropdown stays in reach as the reader scrolls. While the Toc is a dropdown, the bar sticks below `topSpace`, and headings a link jumps to land below it. Once the Toc is a column, which sticks on its own, the bar scrolls away with the page.
+Give the bar `isSticky` so the dropdown stays in reach as the reader scrolls. While the Toc is a dropdown, the bar sticks below the `topSpace` set on `DocsLayout` itself, and headings a link jumps to land below it. Set `topSpace` on the root rather than on the sidebar when the bar is sticky: a value on `DocsLayout.Sidebar` or `DocsLayout.Toc` only reaches that column. Once the Toc is a column, which sticks on its own, the bar scrolls away with the page.
 
 <Canvas of={DocsLayoutStories.TocDropdown} />
 
@@ -170,16 +170,16 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 <DocsLayout style={{ '--parlour-docs-gutter': 'var(--parlour--spacing-x-large)' } as React.CSSProperties}>
 ```
 
-| Property                               | Default                                                  | Sets                                                                                    |
-| -------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `--parlour-docs-sidebar-width`         | Set by `sidebarWidth`                                    | Sidebar column width                                                                    |
-| `--parlour-docs-toc-width`             | Set by `tocWidth`                                        | Toc column width                                                                        |
-| `--parlour-docs-divider`               | `1px solid` `--parlour--color-neutral-300`               | Every divider line                                                                      |
-| `--parlour-docs-sidebar-padding`       | `--parlour--spacing-x-large`                             | Padding inside the sidebar and Toc, and the gap above them when stuck                   |
-| `--parlour-docs-sidebar-gap`           | `--parlour--spacing-large`                               | Gap between pieces stacked in the sidebar and Toc                                       |
-| `--parlour-docs-gutter`                | `--parlour--spacing-3-x-large`, `4-x-large` above tablet | Side padding of the bar, content and footer                                             |
-| `--parlour-docs-content-padding-block` | `--parlour--spacing-5-x-large`                           | Space above and below the article                                                       |
-| `--parlour-docs-top-space`             | `0px`, or `topSpace`                                     | Offset of a sticky sidebar or Toc; where a collapsed panel starts without a menu button |
+| Property                               | Default                                                  | Sets                                                                                                                                                                                                   |
+| -------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--parlour-docs-sidebar-width`         | Set by `sidebarWidth`                                    | Sidebar column width                                                                                                                                                                                   |
+| `--parlour-docs-toc-width`             | Set by `tocWidth`                                        | Toc column width                                                                                                                                                                                       |
+| `--parlour-docs-divider`               | `1px solid` `--parlour--color-neutral-300`               | Every divider line                                                                                                                                                                                     |
+| `--parlour-docs-sidebar-padding`       | `--parlour--spacing-x-large`                             | Padding inside the sidebar and Toc, and the gap above them when stuck                                                                                                                                  |
+| `--parlour-docs-sidebar-gap`           | `--parlour--spacing-large`                               | Gap between pieces stacked in the sidebar and Toc                                                                                                                                                      |
+| `--parlour-docs-gutter`                | `--parlour--spacing-3-x-large`, `4-x-large` above tablet | Side padding of the bar, content and footer                                                                                                                                                            |
+| `--parlour-docs-content-padding-block` | `--parlour--spacing-5-x-large`                           | Space above and below the article                                                                                                                                                                      |
+| `--parlour-docs-top-space`             | `0px`, or `topSpace`                                     | Offset of a sticky bar, sidebar or Toc; where a collapsed panel starts without a menu button. `topSpace` on `DocsLayout` sets it for every part; on `Sidebar` or `Toc` it overrides it for that column |
 
 ## CSS classes
 

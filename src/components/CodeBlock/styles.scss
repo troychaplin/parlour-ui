@@ -17,6 +17,10 @@
 
     // Background colours match Container's color variants. Each one also sets the colour
     // a border would be; medium and dark match their background.
+    &--pale {
+        background-color: var(--parlour--color-neutral-50);
+    }
+
     &--light {
         background-color: var(--parlour--color-neutral-200);
     }

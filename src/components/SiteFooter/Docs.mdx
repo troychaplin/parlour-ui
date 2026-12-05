@@ -45,7 +45,7 @@ import { SiteFooter } from '@troychaplin/parlour-ui';
 <SiteFooter name="Troy Chaplin" maxWidth="alignfull" />
 ```
 
-`name` is the only required prop. The social props are `github`, `wordpress`, `npm`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube` and `tiktok`, drawn in that order whatever order you pass them; `SiteHeader` takes the same ones. `maxWidth` sets how wide the content runs: `aligncontent`, `alignwide` (default) or `alignfull`, the same choices as `SiteHeader`'s. `year` defaults to the current year, and `nameHref` links the name through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs). `text` takes any `ReactNode`, so it can hold links.
+`name` is the only required prop. The social props are `github`, `wordpress`, `npm`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube` and `tiktok`, drawn in that order whatever order you pass them; `SiteHeader` takes the same ones. `maxWidth` sets how wide the content runs: `aligncontent`, `alignwide` (default) or `alignfull`. `SiteHeader` also takes `alignsmall`, which the footer leaves out. `year` defaults to the current year, and `nameHref` links the name through [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs). `text` takes any `ReactNode`, so it can hold links.
 
 ## Examples
 
@@ -58,7 +58,7 @@ The layout from the site design: the copyright on the left, the text centred, an
 
 ### All networks
 
-Each network has its own prop, which takes the profile URL. A link renders only when its prop is set, always in this order: `github`, `wordpress`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube`, `tiktok`. Each icon is `neutral-500` and turns `accent-secondary` on hover and keyboard focus.
+Each network has its own prop, which takes the profile URL. A link renders only when its prop is set, always in this order: `github`, `wordpress`, `npm`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube`, `tiktok`. Each icon is `neutral-500` and turns `accent-secondary` on hover and keyboard focus.
 
 <Canvas of={SiteFooterStories.AllNetworks} />
 
@@ -88,34 +88,33 @@ With no `text` and no social props, only the copyright line renders. Without `na
 
 ## Design tokens
 
-| Token                                   | Used for                                                         |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| `--parlour--color-white`                | Background                                                       |
-| `--parlour--color-neutral-800`          | Text                                                             |
-| `--parlour--color-accent-secondary`     | Links in the copyright and text; social icons on hover and focus |
-| `--parlour--color-neutral-500`          | Social icons                                                     |
-| `--parlour--color-accent-primary`       | Social link focus outline                                        |
-| `--parlour--font-family-jetbrains-mono` | Footer text                                                      |
-| `--parlour--font-size-x-small`          | Footer text                                                      |
-| `--parlour--font-size-small`            | Social icon size                                                 |
-| `--parlour--font-weight-medium`         | Links                                                            |
-| `--parlour--spacing-large`              | Top and bottom padding                                           |
-| `--parlour--root-padding-x`             | Side padding                                                     |
-| `--parlour--spacing-medium`             | Gap between the three parts                                      |
-| `--parlour--spacing-small`              | Gap between social links                                         |
-| `--parlour--spacing-2-x-small`          | Social link hover lift; focus outline offset                     |
-| `--parlour--layout-wide-size`           | Maximum width of the content with `alignwide`                    |
-| `--parlour--layout-content-size`        | Maximum width of the content with `aligncontent`                 |
-| `--parlour--transition-fast`            | Social link hover lift and colour change                         |
+| Token                                   | Used for                                                   |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `--parlour--color-white`                | Background                                                 |
+| `--parlour--color-neutral-800`          | Text                                                       |
+| `--parlour--color-accent-primary`       | Links in the copyright and text; social link focus outline |
+| `--parlour--color-accent-secondary`     | Links on hover; social icons on hover and focus            |
+| `--parlour--color-neutral-500`          | Social icons                                               |
+| `--parlour--font-family-jetbrains-mono` | Footer text                                                |
+| `--parlour--font-size-x-small`          | Footer text                                                |
+| `--parlour--font-size-medium`           | Social icon size                                           |
+| `--parlour--font-weight-medium`         | Links                                                      |
+| `--parlour--spacing-large`              | Top and bottom padding                                     |
+| `--parlour--root-padding-x`             | Side padding                                               |
+| `--parlour--spacing-medium`             | Gap between the three parts, and between social links      |
+| `--parlour--spacing-2-x-small`          | Social link hover lift; focus outline offset               |
+| `--parlour--layout-wide-size`           | Maximum width of the content with `alignwide`              |
+| `--parlour--layout-content-size`        | Maximum width of the content with `aligncontent`           |
+| `--parlour--transition-fast`            | Social link hover lift and colour change                   |
 
 The text's `letter-spacing` (`-1px`) and the focus outline's `2px` are raw values rather than design tokens.
 
 ## Accessibility
 
 - `<footer>` at the top level of the page is the `contentinfo` landmark, so screen reader users can jump to it. Keep it outside `Main` and `Article`, where it would lose that role.
-- Links are `accent-secondary` and medium weight, and underline on hover.
+- Links are `accent-primary` and medium weight, and turn `accent-secondary` with an underline on hover.
 - Each social link is named by its network — "GitHub", "LinkedIn" — and its icon is hidden from screen readers. The links are a list, so screen readers announce how many there are.
 - Social links carry `rel="me"`, which tells services such as Mastodon and Bluesky that the profile belongs to the site's owner.
-- Each icon is about 16px with no padding, smaller than the 24px minimum target size. It passes WCAG 2.5.8 through the spacing exception: with the gap between links, a 24px circle centred on each icon doesn't overlap its neighbour's. Keep that gap if you shrink the spacing.
+- Each icon is 16–20px (the fluid `font-size-medium`) with no padding, smaller than the 24px minimum target size. It passes WCAG 2.5.8 through the spacing exception: with the gap between links, a 24px circle centred on each icon doesn't overlap its neighbour's. Keep that gap if you shrink the spacing.
 - The `neutral-500` icons are 4.29:1 on the white background and `accent-secondary` is 5.56:1, both above the 3:1 needed for graphics.
 - The icons come from [`BrandIcon`](?path=/docs/components-elements-brand-icon--docs). LinkedIn's comes from an older Simple Icons release, since LinkedIn asked to be removed from the current one; check LinkedIn's brand guidelines if you need their official logo.

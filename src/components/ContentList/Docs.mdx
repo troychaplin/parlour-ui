@@ -183,6 +183,9 @@ Each fixed part takes its width from a custom property set on the list: `--parlo
 | `--parlour--color-accent-secondary-light`                  | The same in dark and medium Containers                                       |
 | `--parlour--color-overlay-light` / `-dark`                 | `backgroundHover` overlays                                                   |
 | `--parlour--color-overlay-light-subtle` / `-dark-subtle`   | `backgroundHover` subtle overlays                                            |
+| `--parlour--font-weight-normal`                            | Index, meta and label weight                                                 |
+| `--parlour--spacing-2-x-small`                             | Focus outline offset                                                         |
+| `--parlour--transition-fast`                               | Linked title colour change                                                   |
 
 The column widths, the `1px` rules, the `2px` focus outline, the mono parts' `0.1em` letter spacing and the title's `-0.5px` letter spacing are raw values rather than design tokens.
 
@@ -193,5 +196,5 @@ The column widths, the `1px` rules, the `2px` focus outline, the mono parts' `0.
 - Use one linked title per row. The overlay sits above the row's other content, so another link inside the row needs `position: relative` and a `z-index` to stay clickable.
 - `ContentListImage` requires `alt`. Thumbnails usually repeat what the title says, so pass `alt=""` to have screen readers skip them.
 - The index, meta and label come before the title in reading order. Write them so they make sense read aloud, e.g. "No. 184" rather than a bare number.
-- `ContentListTitle` is a client component (`'use client'`) because it reads [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs); the other parts are not. Server components can render all of them.
+- `ContentListTitle` is a client component (`'use client'`) because it reads [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs); the other parts are not. Server components can render all of them.
 - Muted text, accent text and titles pass WCAG AA on light sections and in dark and medium Containers.

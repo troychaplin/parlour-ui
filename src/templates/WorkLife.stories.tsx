@@ -27,13 +27,6 @@ export default meta;
 type Story = StoryObj;
 
 export const WorkLife: Story = {
-    parameters: {
-        a11y: {
-            config: {
-                rules: [{ id: 'color-contrast', enabled: false }],
-            },
-        },
-    },
     render: () => (
         <>
             <SkipLink />

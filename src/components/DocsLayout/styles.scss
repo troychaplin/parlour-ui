@@ -163,11 +163,14 @@ $docs-collapse-breakpoint: 1024px;
     .parlour-docs-toc .parlour-docs-toc__link {
         margin-left: 0;
         padding: var(--parlour--spacing-x-small) var(--parlour--spacing-normal);
-        padding-left: calc(var(--parlour--spacing-normal) - 2px);
+        padding-left: calc(var(--parlour--spacing-normal) - var(--parlour-docs-toc-rule-width));
     }
 
     .parlour-docs-toc .parlour-docs-toc__item--level-3 .parlour-docs-toc__link {
-        padding-left: calc(var(--parlour--spacing-normal) - 2px + var(--parlour--spacing-large));
+        padding-left: calc(
+            var(--parlour--spacing-normal) - var(--parlour-docs-toc-rule-width) +
+                var(--parlour--spacing-large)
+        );
     }
 }
 

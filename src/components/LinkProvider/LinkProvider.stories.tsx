@@ -4,7 +4,7 @@ import { LinkProvider } from './index';
 import { Button } from '../Button/Button';
 
 const meta: Meta<typeof LinkProvider> = {
-    title: 'Components/Utilities/LinkProvider',
+    title: 'Components/Utilities/Link Provider',
     component: LinkProvider,
     tags: ['!autodocs'],
     parameters: {

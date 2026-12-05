@@ -29,13 +29,6 @@ export default meta;
 type Story = StoryObj;
 
 export const Homepage: Story = {
-    parameters: {
-        a11y: {
-            config: {
-                rules: [{ id: 'color-contrast', enabled: true }],
-            },
-        },
-    },
     render: () => (
         <>
             <SkipLink />

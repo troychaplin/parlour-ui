@@ -17,6 +17,38 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `topSpace` on `DocsLayout`, which sets the sticky offset for every part, so a sticky `DocsLayout.Bar` sits below a fixed header.
+
+_Added_ `className` and attribute passthrough on `Body`, `ButtonGroup`, `Column`, `Column.Content`, `InfoBar` and `SiteHeader`.
+
+_Added_ Exported types `ArticleProps`, `AsideProps`, `BodyProps`, `MainProps`, `InfoBarProps`, `ColumnProps`, `ColumnContentProps`, `ButtonGroupProps`, `DocsNavVariant`, `LinkProviderProps`, `LinkComponent` and `LinkNavigate`.
+
+_Changed_ `Column` with `cols="4"` now shows four columns above tablet width (two between mobile and tablet).
+
+_Changed_ `Container`'s `as` no longer accepts `ul` or `ol`, which put a `<div>` directly inside a list.
+
+_Changed_ Article, Aside, Info Bar and Link Provider moved or were renamed in the Storybook sidebar, so their docs URLs changed.
+
+_Fixed_ A disabled `Button` no longer changes colour on hover, and a `color="link"` Button with an `href` keeps its own hover colour. Added the missing `rounded="xl"` style.
+
+_Fixed_ `Card` and `CodeBlock` with `pale` had no styles; they now match `Container`'s pale surface.
+
+_Fixed_ A `SectionHeader` with `level={1}` in a dark or medium `Container` was dark on dark; its title now turns white.
+
+_Fixed_ `InfoBar` without a `date` no longer raises a hydration error when the server and browser disagree on the day.
+
+_Fixed_ `Column.Content` only resets the margins of its direct children, so nested lists and quotes keep theirs.
+
+_Fixed_ `Dropdown` with `align="start"` keeps its right edge on screen; modified clicks (⌘/Ctrl-click) on links in a Dropdown or collapsed menu no longer close it.
+
+_Fixed_ `Pagination` clamps an out-of-range `currentPage`, and drops `aria-disabled` from the plain-text Prev/Next.
+
+_Fixed_ `DocsSearch` exposes its shortcut through `aria-keyshortcuts` and works in Safari before 17.4. `DocsToc` no longer warns about `useLayoutEffect` during React 18 server rendering.
+
+_Fixed_ The Toc dropdown in `DocsLayout` lines its links up with the 3px rule `DocsToc` actually draws.
+
+_Fixed_ Component docs whose props, defaults, classes or tokens disagreed with the code (Button, ButtonGroup, Card, CodeBlock, Main, SiteFooter, Container, DocsLayout, DocsToc and others), and broken links between docs pages.
+
 _Fixed_ The npm package no longer ships unused sample images or type declarations for story data and docs pages, cutting it from 1.66 MB to about 480 kB.
 
 _Fixed_ Storybook docs: the About page lists all 36 components, the Next.js guide lists every client component, the Spacing, Colors and Typography pages match the tokens, and the Accessibility page reflects shipped reduced-motion support.

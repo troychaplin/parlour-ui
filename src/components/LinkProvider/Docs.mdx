@@ -11,7 +11,7 @@ Replaces the plain `<a>` that Parlour's link-rendering components use with your 
 
 - Wrap your app once, near the root, when it uses a router with its own link component — Next.js, React Router or similar — so Parlour's links get client-side navigation and prefetching.
 - Leave it out on sites without a client-side router. Without a provider, every link is a standard `<a>`.
-- It only changes the links Parlour renders — `Button` with an `href`, `SiteHeader`, and with `navigate` the links in an `Article`'s HTML — plus your own components that read it with `useLinkContext`. Other links on the page are untouched.
+- It only changes the links Parlour renders — `Button` with an `href`, `SiteHeader`, `SiteFooter`, `Breadcrumb`, `Pagination`, `PrevNext`, `CardLink` (and so `ProjectCard`), `ContentListTitle`, `DocsNav`'s items, and with `navigate` the links in an `Article`'s HTML — plus your own components that read it with `useLinkContext`. Other links on the page are untouched.
 
 ## Import
 
@@ -60,7 +60,7 @@ Then wrap the root layout's children in `<Providers>`. The [Next.js guide](?path
 
 ### Links in HTML strings
 
-Some links aren't rendered by React, such as those inside an [`Article`](?path=/docs/components-layout-article--docs)'s `content` string. Pass `navigate` too, and `Article` calls it with the path of a clicked site-relative link instead of letting the page reload:
+Some links aren't rendered by React, such as those inside an [`Article`](?path=/docs/components-template-parts-article--docs)'s `content` string. Pass `navigate` too, and `Article` calls it with the path of a clicked site-relative link instead of letting the page reload:
 
 ```tsx
 import { useNavigate } from 'react-router-dom';
@@ -104,7 +104,7 @@ Without a provider above it, `useLinkContext` returns a component that renders a
 
 ### Default — plain anchor
 
-Without a provider, a `Button` with an `href` renders a native `<a>`.
+Without a provider, every one of those components renders a native `<a>`.
 
 <Canvas of={LinkProviderStories.DefaultFallback} />
 

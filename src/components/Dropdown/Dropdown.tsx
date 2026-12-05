@@ -31,8 +31,11 @@ const place = (button: HTMLElement, panel: HTMLElement, align: 'start' | 'end') 
         return;
     }
 
+    // Keep the right edge on screen too: a button near the right edge would otherwise push the
+    // panel (at least its min-width wide) past it. offsetWidth is 0 while the panel is closed.
+    const maxLeft = viewportWidth - EDGE - panel.offsetWidth;
     panel.style.right = 'auto';
-    panel.style.left = `${Math.max(EDGE, rect.left)}px`;
+    panel.style.left = `${Math.max(EDGE, Math.min(rect.left, maxLeft))}px`;
 };
 
 export const Dropdown = ({
@@ -72,6 +75,9 @@ export const Dropdown = ({
         const beforeToggle = (event: Event) => {
             if ((event as ToggleEvent).newState === 'open') {
                 place(button, panel, align);
+                // The panel has no width until it's shown, so place it again on the next frame
+                // to clamp its right edge
+                follow();
                 window.addEventListener('scroll', follow, { passive: true, capture: true });
                 window.addEventListener('resize', follow, { passive: true });
                 return;
@@ -82,7 +88,9 @@ export const Dropdown = ({
         };
 
         const closeOnLink = (event: MouseEvent) => {
-            if (event.target instanceof Element && event.target.closest('a')) {
+            // A modified click opens the link elsewhere, so the page and the panel stay
+            const isModified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+            if (!isModified && event.target instanceof Element && event.target.closest('a')) {
                 panel.hidePopover();
             }
         };

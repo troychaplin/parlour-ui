@@ -67,8 +67,10 @@ export const Pagination = ({
         .filter(Boolean)
         .join(' ');
 
-    const hasPrev = currentPage > 1;
-    const hasNext = currentPage < totalPages;
+    // An out-of-range or fractional currentPage would leave no page marked current
+    const page = Math.min(Math.max(1, Math.round(currentPage)), totalPages);
+    const hasPrev = page > 1;
+    const hasNext = page < totalPages;
 
     return (
         <nav className={rootClasses} aria-label={label} {...rest}>
@@ -78,22 +80,19 @@ export const Pagination = ({
                         // eslint-disable-next-line react-hooks/static-components -- injected via context, stable across renders
                         <LinkComponent
                             className="parlour-pagination__step parlour-pagination__step--prev"
-                            href={pageHref(currentPage - 1)}
+                            href={pageHref(page - 1)}
                             rel="prev"
                         >
                             <span aria-hidden="true">←</span> Prev
                         </LinkComponent>
                     ) : (
-                        <span
-                            className="parlour-pagination__step parlour-pagination__step--prev"
-                            aria-disabled="true"
-                        >
+                        <span className="parlour-pagination__step parlour-pagination__step--prev parlour-pagination__step--disabled">
                             <span aria-hidden="true">←</span> Prev
                         </span>
                     )}
                 </li>
 
-                {getPageItems(currentPage, totalPages).map((item) => {
+                {getPageItems(page, totalPages).map((item) => {
                     if (typeof item !== 'number') {
                         return (
                             <li
@@ -106,7 +105,7 @@ export const Pagination = ({
                         );
                     }
 
-                    if (item === currentPage) {
+                    if (item === page) {
                         return (
                             <li key={item}>
                                 <span
@@ -138,16 +137,13 @@ export const Pagination = ({
                         // eslint-disable-next-line react-hooks/static-components -- injected via context, stable across renders
                         <LinkComponent
                             className="parlour-pagination__step parlour-pagination__step--next"
-                            href={pageHref(currentPage + 1)}
+                            href={pageHref(page + 1)}
                             rel="next"
                         >
                             Next <span aria-hidden="true">→</span>
                         </LinkComponent>
                     ) : (
-                        <span
-                            className="parlour-pagination__step parlour-pagination__step--next"
-                            aria-disabled="true"
-                        >
+                        <span className="parlour-pagination__step parlour-pagination__step--next parlour-pagination__step--disabled">
                             Next <span aria-hidden="true">→</span>
                         </span>
                     )}

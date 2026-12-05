@@ -16,5 +16,5 @@ export const LinkProvider: FC<LinkProviderProps> = ({ component, navigate, child
 );
 
 export { useLinkContext, useLinkNavigate } from './useLinkContext';
-export { LinkContext } from './LinkContext';
+export { LinkContext, LinkNavigateContext } from './LinkContext';
 export type { LinkComponent, LinkNavigate } from './LinkContext';

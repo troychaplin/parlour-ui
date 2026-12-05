@@ -20,7 +20,7 @@ import { Body } from '@troychaplin/parlour-ui';
 ## Basic usage
 
 ```tsx
-<Body className="parlour-utils--alignfull">
+<Body>
     <Main>
         <Container>...</Container>
     </Main>
@@ -36,7 +36,7 @@ import { Body } from '@troychaplin/parlour-ui';
 
 ## CSS classes
 
-`Body` applies no classes of its own beyond the optional `className` prop passthrough. The example above uses `parlour-utils--alignfull`, a global utility class that removes default body margin and sets the layout to full width.
+`Body` applies no classes of its own. A `className` you pass, and any other attribute such as `lang` or `data-*`, goes straight onto `<body>`. Body margin and colours come from the global stylesheet.
 
 ## Design tokens
 

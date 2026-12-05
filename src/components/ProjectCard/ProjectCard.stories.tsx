@@ -6,7 +6,7 @@ import { GridGroup } from '../GridGroup/GridGroup';
 import { ProjectData } from '../../data/ProjectData';
 import { brandIcons } from '../BrandIcon/brandIcons';
 
-const surfaceOptions = ['white', 'light', 'medium', 'dark'] as const;
+const surfaceOptions = ['white', 'pale', 'light', 'medium', 'dark'] as const;
 
 // One card per background, cycling through the sample projects
 const colorCards = surfaceOptions.map((surface, i) => ({

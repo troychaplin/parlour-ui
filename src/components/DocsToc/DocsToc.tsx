@@ -65,6 +65,14 @@ const sameItems = (a: DocsTocItem[], b: DocsTocItem[]) =>
             item.href === b[i].href && item.label === b[i].label && item.level === b[i].level,
     );
 
+// A shared empty list, so leaving `items` out doesn't hand the scroll effect a new array (and a
+// fresh subscription) on every render
+const NO_ITEMS: DocsTocItem[] = [];
+
+// useLayoutEffect warns when React 18 renders on the server, where it can't run. The headings are
+// only in the DOM on the client anyway.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 // With `auto`, collects the article's headings and keeps them in step as the content changes, such
 // as on a client-side route change. Mutations inside a Toc are skipped, so its own updates don't
 // set off another read.
@@ -75,7 +83,7 @@ const useAutoItems = (
 ) => {
     const [items, setItems] = useState<DocsTocItem[]>([]);
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         const nav = navRef.current;
 
         if (!auto || !nav) {
@@ -116,7 +124,7 @@ const useAutoItems = (
 };
 
 export const DocsToc = ({
-    items: givenItems = [],
+    items: givenItems = NO_ITEMS,
     title = 'On this page',
     auto = false,
     selector = DEFAULT_SELECTOR,

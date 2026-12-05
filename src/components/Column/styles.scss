@@ -32,6 +32,10 @@
         @include above-mobile {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        @include above-tablet {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
     }
 
     &--one-third {
@@ -51,11 +55,12 @@
     }
 }
 
-.parlour-column > .parlour-column__content *:first-child {
+// Direct children only, so lists and quotes nested inside the content keep their own spacing
+.parlour-column > .parlour-column__content > :first-child {
     margin-top: 0;
 }
 
-.parlour-column > .parlour-column__content *:last-child {
+.parlour-column > .parlour-column__content > :last-child {
     margin-bottom: 0;
 }
 

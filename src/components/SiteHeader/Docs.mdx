@@ -9,9 +9,9 @@ The header at the top of every page: the site title as a link home, and optional
 
 ## When to use
 
-- Open every page with it, above [`Main`](?path=/docs/components-template-parts-main--docs) rather than inside it. The [Work template](?path=/story/overview-templates--work-layout) shows it in place.
+- Open every page with it, above [`Main`](?path=/docs/components-template-parts-main--docs) rather than inside it. The [Work template](?path=/story/overview-templates-pages--work-life) shows it in place.
 - Pass your buttons as `children`: they fill the right-hand end of the row, usually in a `ButtonGroup`.
-- Don't use it for the page's own heading — that's [`HeroHeader`](?path=/docs/components-content-hero-header--docs) — or for the headings of sections further down, which is [`SectionHeader`](?path=/docs/components-content-section-header--docs).
+- Don't use it for the page's own heading — that's [`HeroHeader`](?path=/docs/components-headers-hero-header--docs) — or for the headings of sections further down, which is [`SectionHeader`](?path=/docs/components-headers-section-header--docs).
 
 ## Import
 
@@ -62,7 +62,7 @@ import { Button, ButtonGroup, SiteHeader, type SiteHeaderNavItem } from '@troych
 </SiteHeader>
 ```
 
-Each `navItems` entry is `{ href, label }`, rendered in order; the `<nav>` renders only when there are any. `children` fills the end of the row — usually a `ButtonGroup`. `start` goes before the title, for a single leading control. The title and navigation links render through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so a provider higher in the tree swaps in your router's `Link`.
+Each `navItems` entry is `{ href, label }`, rendered in order; the `<nav>` renders only when there are any. `children` fills the end of the row — usually a `ButtonGroup`. `start` goes before the title, for a single leading control. The title and navigation links render through [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs), so a provider higher in the tree swaps in your router's `Link`.
 
 ## Examples
 
@@ -156,6 +156,8 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | `--parlour--color-neutral-200`          | Lines between links in the menu panel                           |
 | `--parlour--color-neutral-700`          | Social icons                                                    |
 | `--parlour--color-accent-primary`       | Social link focus outline                                       |
+| `--parlour--spacing-2-x-small`          | Social link hover lift; focus outline offset                    |
+| `--parlour--transition-fast`            | Social link hover lift and colour change                        |
 
 The bottom border's `1px` width is a raw value rather than a design token.
 

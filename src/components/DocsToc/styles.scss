@@ -1,4 +1,7 @@
 .parlour-docs-toc {
+    // DocsLayout's Toc dropdown reads this to line the link text up with its other items
+    --parlour-docs-toc-rule-width: 3px;
+
     font-family: var(--parlour--font-family-inter-tight);
     font-size: var(--parlour--font-size-small);
 }
@@ -31,7 +34,7 @@
     margin-left: -1px;
     padding: var(--parlour--spacing-3-x-small) 0 var(--parlour--spacing-3-x-small)
         var(--parlour--spacing-small);
-    border-left: 3px solid transparent;
+    border-left: var(--parlour-docs-toc-rule-width) solid transparent;
     color: var(--parlour--color-neutral-700);
     font-weight: var(--parlour--font-weight-normal);
     line-height: var(--parlour--line-height-normal);

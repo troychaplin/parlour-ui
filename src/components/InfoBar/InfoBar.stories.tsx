@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { InfoBar } from './InfoBar';
 
 const meta: Meta<typeof InfoBar> = {
-    title: 'Components/Template Parts/InfoBar',
+    title: 'Components/Template Parts/Info Bar',
     component: InfoBar,
     tags: ['!autodocs'],
     argTypes: {

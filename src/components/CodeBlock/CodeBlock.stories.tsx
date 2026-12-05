@@ -3,7 +3,7 @@ import { CodeBlock } from './CodeBlock';
 import { Main } from '../Main/Main';
 import { CodeDataPhp, CodeDataReact } from '../../data/CodeData';
 
-const colorOptions = ['light', 'medium', 'dark', 'white'] as const;
+const colorOptions = ['pale', 'light', 'medium', 'dark', 'white'] as const;
 const radiusOptions = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
 
 const meta: Meta<typeof CodeBlock> = {
@@ -17,7 +17,6 @@ const meta: Meta<typeof CodeBlock> = {
         },
         hasBorder: {
             control: 'boolean',
-            options: [true, false],
         },
         borderRadius: {
             control: 'inline-radio',

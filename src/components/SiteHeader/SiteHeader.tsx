@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 
 import { FlexGroup } from '../FlexGroup/FlexGroup';
 import { IconButton } from '../IconButton/IconButton';
@@ -18,7 +18,7 @@ export interface SiteHeaderNavItem {
     label: string;
 }
 
-export interface SiteHeaderProps extends SocialLinkProps {
+export interface SiteHeaderProps extends React.HTMLAttributes<HTMLElement>, SocialLinkProps {
     children?: React.ReactNode;
     start?: React.ReactNode;
     siteTitle?: string;
@@ -27,7 +27,6 @@ export interface SiteHeaderProps extends SocialLinkProps {
     maxWidth?: maxWidthKeys;
     menuLabel?: string;
     navId?: string;
-    className?: string;
 }
 
 // Splits the title around the first match of `accent`. With no match, the whole title comes back
@@ -45,7 +44,7 @@ const splitTitle = (title: string, accent?: string): [string, string?, string?] 
 export const SiteHeader = (props: SiteHeaderProps) => {
     const { urls, rest: headerProps } = splitSocialLinks(props);
     const {
-        className = '',
+        className,
         children,
         start,
         siteTitle = 'Parlour',
@@ -54,6 +53,7 @@ export const SiteHeader = (props: SiteHeaderProps) => {
         maxWidth = 'alignwide',
         menuLabel = 'Menu',
         navId = 'site-nav',
+        ...rest
     } = headerProps;
     const rootClasses = ['parlour-site-header', className].filter(Boolean).join(' ');
     const LinkComponent = useLinkContext();
@@ -65,7 +65,7 @@ export const SiteHeader = (props: SiteHeaderProps) => {
     usePopoverPanel(navRef, { collapsedProperty: '--parlour-site-nav-collapsed', enabled: hasNav });
 
     return (
-        <header className={rootClasses}>
+        <header className={rootClasses} {...rest}>
             <FlexGroup gap="normal" maxWidth={maxWidth} justify="space-between" align="center">
                 <div className="parlour-site-header__start">
                     {start}
@@ -93,8 +93,8 @@ export const SiteHeader = (props: SiteHeaderProps) => {
                         popover="auto"
                     >
                         <ul>
-                            {navItems.map(({ href, label }) => (
-                                <li key={href}>
+                            {navItems.map(({ href, label }, index) => (
+                                <li key={`${href}-${index}`}>
                                     <LinkComponent href={href}>{label}</LinkComponent>
                                 </li>
                             ))}

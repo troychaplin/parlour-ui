@@ -2,20 +2,14 @@
     outline: none;
 }
 
-.parlour-main > * + * {
-    margin-block-start: var(--parlour--spacing-medium);
-    margin-block-end: 0;
-}
-
 .parlour-main a {
-    font-weight: 700;
+    font-weight: var(--parlour--font-weight-bold);
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color var(--parlour--transition-base);
 }
 
 .parlour-main a:hover {
     text-decoration: underline;
-    transition: color 0.25s ease;
 }
 
 .parlour-main--padding {

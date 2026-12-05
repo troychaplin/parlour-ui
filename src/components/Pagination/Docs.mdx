@@ -5,7 +5,7 @@ import * as PaginationStories from './Pagination.stories';
 
 # Pagination
 
-Links between the pages of a long list: previous and next, the first and last pages, and the pages around the current one. Renders a `<nav>` holding a `<ul>`, with each page a link from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs) and the current page a `<span>`.
+Links between the pages of a long list: previous and next, the first and last pages, and the pages around the current one. Renders a `<nav>` holding a `<ul>`, with each page a link from [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs) and the current page a `<span>`.
 
 ## When to use
 
@@ -79,20 +79,21 @@ In dark and medium [`Container`](?path=/docs/components-layout-container--docs)s
 
 ## CSS classes
 
-| Class                               | When applied                                                                 |
-| ----------------------------------- | ---------------------------------------------------------------------------- |
-| `parlour-pagination`                | Always — base class, on the `<nav>`                                          |
-| `parlour-pagination--align-{align}` | Always — the `align` value, e.g. `parlour-pagination--align-start` (default) |
-| `parlour-pagination--{color}`       | `color` is set, e.g. `parlour-pagination--white`                             |
-| `parlour-pagination__list`          | Always — the `<ul>`                                                          |
-| `parlour-pagination__step`          | Prev and Next                                                                |
-| `parlour-pagination__step--prev`    | Prev                                                                         |
-| `parlour-pagination__step--next`    | Next                                                                         |
-| `parlour-pagination__page`          | Each page number                                                             |
-| `parlour-pagination__page--current` | The current page                                                             |
-| `parlour-pagination__ellipsis`      | Each `…` between the page numbers                                            |
+| Class                                | When applied                                                                 |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| `parlour-pagination`                 | Always — base class, on the `<nav>`                                          |
+| `parlour-pagination--align-{align}`  | Always — the `align` value, e.g. `parlour-pagination--align-start` (default) |
+| `parlour-pagination--{color}`        | `color` is set, e.g. `parlour-pagination--white`                             |
+| `parlour-pagination__list`           | Always — the `<ul>`                                                          |
+| `parlour-pagination__step`           | Prev and Next                                                                |
+| `parlour-pagination__step--prev`     | Prev                                                                         |
+| `parlour-pagination__step--next`     | Next                                                                         |
+| `parlour-pagination__step--disabled` | Prev on the first page, Next on the last                                     |
+| `parlour-pagination__page`           | Each page number                                                             |
+| `parlour-pagination__page--current`  | The current page                                                             |
+| `parlour-pagination__ellipsis`       | Each `…` between the page numbers                                            |
 
-The colours are custom properties set on `parlour-pagination` — `--parlour-pagination-text` and `-muted` for Prev, Next and the ellipsis, and `-fill`, `-page-text`, `-border`, `-border-hover`, `-current-fill` and `-current-text` for the page boxes — so you can override any of them there. A disabled Prev or Next is a `<span>` with `aria-disabled="true"`, which the muted colour targets. The component renders nothing when `totalPages` is below 2.
+The colours are custom properties set on `parlour-pagination` — `--parlour-pagination-text` and `-muted` for Prev, Next and the ellipsis, and `-fill`, `-page-text`, `-border`, `-border-hover`, `-current-fill` and `-current-text` for the page boxes — so you can override any of them there. A disabled Prev or Next is a `<span>` with `parlour-pagination__step--disabled`, which the muted colour targets. A `currentPage` outside `1`–`totalPages` is clamped into range. The component renders nothing when `totalPages` is below 2.
 
 ## Design tokens
 
@@ -124,6 +125,6 @@ The page boxes' `2.75em` minimum size, the `1px` borders, the `2px` focus outlin
 - The current page has `aria-current="page"` and isn't a link, so it's announced as the current page and isn't in the tab order.
 - Each page number reads as "Page 2" and so on: the word "Page" is in the link but visually hidden, using the global `sr-only` class.
 - The arrows are hidden from screen readers, so Prev and Next are read as their words. The links have `rel="prev"` and `rel="next"`.
-- A disabled Prev or Next is a `<span>` with `aria-disabled="true"` rather than a link, so it can't be focused or followed.
+- A disabled Prev or Next is plain text in a `<span>` rather than a link, so it can't be focused or followed, and screen readers read it as text rather than as a control.
 - The ellipsis is hidden from screen readers, since it carries no link.
 - The muted colours, `neutral-600` on light backgrounds and `neutral-300` on dark, meet WCAG AA for text. The page borders are decoration: each page's number identifies it.

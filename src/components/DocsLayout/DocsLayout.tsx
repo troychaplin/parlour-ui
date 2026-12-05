@@ -6,6 +6,7 @@ import { DocsLayoutFooter } from './DocsLayoutFooter';
 import { DocsLayoutToc } from './DocsLayoutToc';
 import { DocsLayoutMenuButton } from './DocsLayoutMenuButton';
 import { DocsLayoutTocDropdown } from './DocsLayoutTocDropdown';
+import { stickyStyle } from './DocsLayoutSticky';
 import './styles.scss';
 
 type columnWidth = 'small' | 'medium' | 'large';
@@ -14,13 +15,16 @@ export interface DocsLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
     children: React.ReactNode;
     sidebarWidth?: columnWidth;
     tocWidth?: columnWidth;
+    topSpace?: number;
 }
 
 export const DocsLayoutWrapper = ({
     children,
     sidebarWidth = 'medium',
     tocWidth = 'small',
+    topSpace,
     className,
+    style,
     ...rest
 }: DocsLayoutProps) => {
     const rootClasses = [
@@ -33,7 +37,7 @@ export const DocsLayoutWrapper = ({
         .join(' ');
 
     return (
-        <div className={rootClasses} {...rest}>
+        <div className={rootClasses} style={stickyStyle(topSpace, style)} {...rest}>
             {children}
         </div>
     );

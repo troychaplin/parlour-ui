@@ -17,7 +17,7 @@ type PlaygroundArgs = ButtonGroupProps & {
     buttonDisabled?: boolean;
 };
 
-const buttonColors = [undefined, 'medium', 'light'] as const;
+const buttonColors = ['dark', 'medium', 'light'] as const;
 
 const meta: Meta<PlaygroundArgs> = {
     title: 'Components/Elements/Button Group',
@@ -83,7 +83,7 @@ export const Playground: Story = {
     },
     render: (args) => (
         <ButtonGroup align={args.align}>
-            {['Dark', 'Neutral', 'Light'].map((text, i) => (
+            {['Dark', 'Medium', 'Light'].map((text, i) => (
                 <Button
                     key={text}
                     text={text}
@@ -101,8 +101,8 @@ export const Playground: Story = {
 export const Default: Story = {
     render: (args) => (
         <ButtonGroup {...args}>
-            <Button text="Dark" />
-            <Button text="Neutral" color="medium" />
+            <Button text="Dark" color="dark" />
+            <Button text="Medium" color="medium" />
             <Button text="Light" color="light" />
         </ButtonGroup>
     ),
@@ -114,8 +114,8 @@ export const Centered: Story = {
     },
     render: (args) => (
         <ButtonGroup {...args}>
-            <Button text="Dark" />
-            <Button text="Neutral" color="medium" />
+            <Button text="Dark" color="dark" />
+            <Button text="Medium" color="medium" />
             <Button text="Light" color="light" />
         </ButtonGroup>
     ),
@@ -127,8 +127,8 @@ export const End: Story = {
     },
     render: (args) => (
         <ButtonGroup {...args}>
-            <Button text="Dark" />
-            <Button text="Neutral" color="medium" />
+            <Button text="Dark" color="dark" />
+            <Button text="Medium" color="medium" />
             <Button text="Light" color="light" />
         </ButtonGroup>
     ),

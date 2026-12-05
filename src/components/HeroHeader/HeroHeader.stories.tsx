@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HeroHeader } from './HeroHeader';
 import { Main } from '../Main/Main';
@@ -83,9 +84,8 @@ export const PrefixStyles: Story = {
     render: () => (
         <>
             {prefixStyleOptions.map((prefixStyle) => (
-                <>
+                <Fragment key={prefixStyle}>
                     <HeroHeader
-                        key={prefixStyle}
                         prefixStyle={prefixStyle}
                         size="medium"
                         level={2}
@@ -94,7 +94,7 @@ export const PrefixStyles: Story = {
                         titleAccent="Highlight"
                     />
                     <br />
-                </>
+                </Fragment>
             ))}
         </>
     ),
@@ -104,9 +104,8 @@ export const Sizes: Story = {
     render: () => (
         <>
             {sizeOptions.map((size) => (
-                <>
+                <Fragment key={size}>
                     <HeroHeader
-                        key={size}
                         size={size}
                         level={2}
                         prefix={`size="${size}"`}
@@ -114,7 +113,7 @@ export const Sizes: Story = {
                         titleAccent="Highlight"
                     />
                     <br />
-                </>
+                </Fragment>
             ))}
         </>
     ),

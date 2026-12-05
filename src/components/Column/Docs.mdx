@@ -106,7 +106,7 @@ The `isFirst` prop on `Column.Content` controls visual order independently of DO
 | `"1"`   | 1 column    | 1 column    | 1 column    |
 | `"2"`   | 1 column    | 2 columns   | 2 columns   |
 | `"3"`   | 1 column    | 1 column    | 3 columns   |
-| `"4"`   | 1 column    | 2 columns   | 2 columns   |
+| `"4"`   | 1 column    | 2 columns   | 4 columns   |
 | `"1/3"` | 1 column    | 1 column    | 33% / auto  |
 | `"2/3"` | 1 column    | 1 column    | 66% / auto  |
 
@@ -118,7 +118,7 @@ The `isFirst` prop on `Column.Content` controls visual order independently of DO
 | --------- | ------- | --------------------------------------------------------------- |
 | `isFirst` | `false` | Moves this child to the front once the columns sit side by side |
 
-Every other child keeps its DOM order, whether it's a `Column.Content` or another element such as an [`Aside`](?path=/docs/components-layout-aside--docs). `isFirst` only takes effect at the widths where the columns sit side by side — above 600px for `cols="2"` and `"4"`, above 768px for `"3"`, `"1/3"` and `"2/3"`, and never for `"1"` — so stacked columns on small screens always follow the DOM.
+Every other child keeps its DOM order, whether it's a `Column.Content` or another element such as an [`Aside`](?path=/docs/components-template-parts-aside--docs). `isFirst` only takes effect at the widths where the columns sit side by side — above 600px for `cols="2"` and `"4"`, above 768px for `"3"`, `"1/3"` and `"2/3"`, and never for `"1"` — so stacked columns on small screens always follow the DOM.
 
 ## CSS classes
 

@@ -5,7 +5,7 @@ import * as CardStories from './Card.stories';
 
 # Card
 
-A surface for grouping related content: a `white`, `light`, `medium` or `dark` background with a matching text colour, an optional border, square or rounded corners, and padding. Renders a `<div>` by default, or the element set by `as`.
+A surface for grouping related content: a `white`, `pale`, `light`, `medium` or `dark` background with a matching text colour, an optional border, square or rounded corners, and padding. Renders a `<div>` by default, or the element set by `as`.
 
 ## When to use
 
@@ -51,7 +51,7 @@ import { Card, CardLink } from '@troychaplin/parlour-ui';
 
 ### Default
 
-The defaults match the project cards: a `light` background (`neutral-50`), a 1px `light` border (`neutral-300`), square corners and `large` padding on every side.
+The defaults match the project cards: a `light` background (`neutral-50`), a 1px `light` border (`neutral-300`), square corners, `x-large` padding on the left and right and `large` padding on the top and bottom.
 
 <Canvas of={CardStories.Default} />
 <Controls of={CardStories.Default} />
@@ -64,7 +64,7 @@ The defaults match the project cards: a `light` background (`neutral-50`), a 1px
 
 ### Padding
 
-`paddingInline` sets the left and right padding and `paddingBlock` the top and bottom. Each takes any step of the spacing scale, or `none`, and both default to `large`.
+`paddingInline` sets the left and right padding and `paddingBlock` the top and bottom. Each takes any step of the spacing scale, or `none`. `paddingInline` defaults to `x-large` and `paddingBlock` to `large`.
 
 <Canvas of={CardStories.Padding} />
 
@@ -76,7 +76,7 @@ The defaults match the project cards: a `light` background (`neutral-50`), a 1px
 
 ### Colours
 
-`backgroundColor` takes `white`, `light`, `medium` or `dark`, and the text colour follows it: black on `white` and `light`, white on `medium` and `dark`. `borderColor` takes the same four names.
+`backgroundColor` takes `white`, `pale`, `light`, `medium` or `dark`, and the text colour follows it: black on `white`, `pale` and `light`, white on `medium` and `dark`. `pale` matches `Container`'s pale surface (`neutral-50`, the same as the card's `light`). `borderColor` takes the same five names.
 
 <Canvas of={CardStories.Colors} />
 
@@ -88,13 +88,13 @@ The card keeps its own text colour, so a light card inside a dark `Container` st
 
 ### With a link
 
-Put a `CardLink` inside the card — usually around the text of its heading — and the whole card becomes clickable. The link wraps only its own text; a `::after` overlay stretches it over the card, so a click anywhere on the card follows it. `CardLink` takes `href` and any other `<a>` attribute, such as `target` or `rel`, and a `className` is appended after `parlour-card__link`. The link comes from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so it's your router's link component. [`ProjectCard`](?path=/docs/components-cards-project-card--docs) puts one in its title when `href` is set.
+Put a `CardLink` inside the card — usually around the text of its heading — and the whole card becomes clickable. The link wraps only its own text; a `::after` overlay stretches it over the card, so a click anywhere on the card follows it. `CardLink` takes `href` and any other `<a>` attribute, such as `target` or `rel`, and a `className` is appended after `parlour-card__link`. The link comes from [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs), so it's your router's link component. [`ProjectCard`](?path=/docs/components-cards-project-card--docs) puts one in its title when `href` is set.
 
 <Canvas of={CardStories.WithLink} />
 
 ### Background on hover
 
-`backgroundHover` lays a translucent overlay over a linked card's background while the pointer is over it: `light` is white at 5% opacity, for `medium` and `dark` cards, and `dark` is black at 7%, for `white` and `light` cards. The overlay tints whatever surface sits under it, so the text colour stays the same. It only applies to a card holding a `CardLink`: hover feedback on a card that does nothing when clicked would suggest that it does. Here the cards sit flush in a [`GridGroup`](?path=/docs/components-layout-grid-group--docs) with `dividers="all"`.
+`backgroundHover` lays a translucent overlay over a linked card's background while the pointer is over it: `light` is white at 20% opacity, for `medium` and `dark` cards, and `dark` is near-black at 25%, for `white`, `pale` and `light` cards. The overlay tints whatever surface sits under it, so the text colour stays the same. It only applies to a card holding a `CardLink`: hover feedback on a card that does nothing when clicked would suggest that it does. Here the cards sit flush in a [`GridGroup`](?path=/docs/components-layout-grid-group--docs) with `dividers="all"`.
 
 <Canvas of={CardStories.BackgroundHover} />
 
@@ -108,7 +108,7 @@ Put a `CardLink` inside the card — usually around the text of its heading — 
 | `parlour-card--border`                | `border` is true (default) — a 1px solid border                                                                         |
 | `parlour-card--border-{name}`         | `border` is true — the `borderColor` value, e.g. `parlour-card--border-light` (default)                                 |
 | `parlour-card--radius-{size}`         | Always — the `borderRadius` value, e.g. `parlour-card--radius-none` (default)                                           |
-| `parlour-card--padding-inline-{step}` | Always — the `paddingInline` value, e.g. `parlour-card--padding-inline-large` (default)                                 |
+| `parlour-card--padding-inline-{step}` | Always — the `paddingInline` value, e.g. `parlour-card--padding-inline-x-large` (default)                               |
 | `parlour-card--padding-block-{step}`  | Always — the `paddingBlock` value, e.g. `parlour-card--padding-block-large` (default)                                   |
 | `parlour-card__link`                  | On `CardLink` — its `::after` covers the card; the card's border darkens on hover while it holds one                    |
 
@@ -118,22 +118,23 @@ The first child's top margin and the last child's bottom margin are removed, so 
 
 ## Design tokens
 
-| Token                                   | Used for                                                                      |
-| --------------------------------------- | ----------------------------------------------------------------------------- |
-| `--parlour--color-white`                | `white` background; text on `medium` and `dark` cards; `white` border         |
-| `--parlour--color-neutral-50`           | `light` background (default)                                                  |
-| `--parlour--color-neutral-900`          | `medium` background; `dark` border                                            |
-| `--parlour--color-neutral-950`          | `dark` background                                                             |
-| `--parlour--color-black`                | Text on `white` and `light` cards                                             |
-| `--parlour--color-neutral-300`          | `light` border (default)                                                      |
-| `--parlour--color-neutral-500`          | `medium` border; border of a card holding a `CardLink` while hovered          |
-| `--parlour--spacing-*`                  | `paddingInline` and `paddingBlock` — any step of the spacing scale, or `none` |
-| `--parlour--radius-*`                   | `borderRadius` — `sm`, `md`, `lg`, `xl` or `full`                             |
-| `--parlour--color-overlay-light`        | `backgroundHover="light"` — white at 5%, layered over the card's background   |
-| `--parlour--color-overlay-dark`         | `backgroundHover="dark"` — black at 7%, layered over the card's background    |
-| `--parlour--color-accent-primary`       | Focus outline around a card whose `CardLink` has focus                        |
-| `--parlour--color-accent-primary-light` | The same outline on a `medium` or `dark` card                                 |
-| `--parlour--transition-fast`            | Border colour change on a card holding a `CardLink`                           |
+| Token                                   | Used for                                                                         |
+| --------------------------------------- | -------------------------------------------------------------------------------- |
+| `--parlour--color-white`                | `white` background; text on `medium` and `dark` cards; `white` border            |
+| `--parlour--color-neutral-50`           | `light` (default) and `pale` backgrounds                                         |
+| `--parlour--color-neutral-900`          | `medium` background; `dark` border                                               |
+| `--parlour--color-neutral-950`          | `dark` background                                                                |
+| `--parlour--color-black`                | Text on `white`, `pale` and `light` cards                                        |
+| `--parlour--color-neutral-300`          | `light` (default) and `pale` borders                                             |
+| `--parlour--color-neutral-500`          | `medium` border; border of a card holding a `CardLink` while hovered             |
+| `--parlour--spacing-*`                  | `paddingInline` and `paddingBlock` — any step of the spacing scale, or `none`    |
+| `--parlour--radius-*`                   | `borderRadius` — `sm`, `md`, `lg`, `xl` or `full`                                |
+| `--parlour--color-overlay-light`        | `backgroundHover="light"` — white at 20%, layered over the card's background     |
+| `--parlour--color-overlay-dark`         | `backgroundHover="dark"` — near-black at 25%, layered over the card's background |
+| `--parlour--color-accent-primary`       | Focus outline around a card whose `CardLink` has focus                           |
+| `--parlour--color-accent-primary-light` | The same outline on a `medium` or `dark` card                                    |
+| `--parlour--spacing-2-x-small`          | Offset of that focus outline                                                     |
+| `--parlour--transition-fast`            | Border colour change on a card holding a `CardLink`                              |
 
 A `light` card (`neutral-50`) is a step lighter than a `light` [`Container`](?path=/docs/components-layout-container--docs) (`neutral-200`), so it stands out on a light section. The border's `1px` width and the `2px` focus outline are raw values rather than design tokens.
 

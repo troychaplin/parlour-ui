@@ -21,6 +21,5 @@ type Story = StoryObj<typeof Body>;
 export const Default: Story = {
     args: {
         children: 'Body component',
-        className: 'parlour-utils--alignfull',
     },
 };

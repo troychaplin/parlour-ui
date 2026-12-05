@@ -86,6 +86,11 @@
         color: var(--parlour--color-neutral-300);
     }
 
+    // Container only whitens h2–h6, so an h1 title (level={1}) needs it here
+    .parlour-section-header__title {
+        color: var(--parlour--color-white);
+    }
+
     .parlour-section-header__description {
         color: var(--parlour--color-neutral-200);
 

@@ -5,11 +5,11 @@ import * as InfoBarStories from './InfoBar.stories';
 
 # InfoBar
 
-A thin strip of site-wide details across the top of the page: a fixed "Building since 2005" line, and today's day of the year with the full date. Renders a `<div>` holding a row of paragraphs, with the date in a `<time>` element.
+A thin strip of site-wide details just below the site header: a fixed "Building since 2005" line, and today's day of the year with the full date. Renders a `<div>` holding a row of paragraphs, with the date in a `<time>` element.
 
 ## When to use
 
-- Run it across the very top of every page, above the [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs).
+- Run it across every page, directly below the [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs), as the page templates do.
 - Pass `children` to add one more item to the row, such as a link to a feed.
 - Don't use it for announcements or alerts that need attention. It's small print, outside the page's landmarks, with no live region.
 
@@ -63,7 +63,8 @@ Pass `date` to show a particular day. 26 September 2026 is day 269.
 
 - The day count works from calendar dates, so a daylight saving change can't knock it off by one.
 - The date is always written in US English ("September 26, 2026"), whatever the visitor's language, and in the time zone of whatever renders it — the browser, or your server.
-- Without `date`, the bar reads the clock when it renders. A statically built page shows the day it was built, and a server-rendered page shows the server's date, which can differ from the visitor's. Pass `date` to control which day appears.
+- Without `date`, the bar reads the clock when it renders. A statically built page shows the day it was built, and a server-rendered page shows the server's date, which can differ from the visitor's. Pass `date` to control which day appears. Without it, the date nodes carry `suppressHydrationWarning`, so a server and browser that disagree on the day don't raise a hydration error.
+- Any other attribute you pass, such as `id` or `aria-label`, is spread onto the root `<div>`.
 
 ## Layout
 

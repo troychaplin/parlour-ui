@@ -63,7 +63,9 @@ export const usePopoverPanel = (
         };
 
         const closeOnLink = (event: MouseEvent) => {
-            if (event.target instanceof Element && event.target.closest('a')) {
+            // A modified click opens the link elsewhere, so the page and the panel stay
+            const isModified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+            if (!isModified && event.target instanceof Element && event.target.closest('a')) {
                 hideIfOpen(panel);
             }
         };

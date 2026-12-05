@@ -1,10 +1,9 @@
-import React from 'react';
-
-export interface BodyProps {
+export interface BodyProps extends React.HTMLAttributes<HTMLBodyElement> {
     children: React.ReactNode;
-    className?: string;
 }
 
-export const Body = ({ children, className }: BodyProps) => {
-    return <body className={className ? className : ''}>{children}</body>;
-};
+export const Body = ({ children, className, ...rest }: BodyProps) => (
+    <body className={className || undefined} {...rest}>
+        {children}
+    </body>
+);

@@ -1,25 +1,37 @@
-import React from 'react';
 import { ColumnContent } from './ColumnContent';
-import { gridColumnClasses } from '../../utils/propClasses';
+import { gridColumnClasses, maxWidthClasses } from '../../utils/propClasses';
 import './styles.scss';
 
 type gridColumnKeys = keyof typeof gridColumnClasses;
 
-export interface ColumnProps {
+export interface ColumnProps extends React.HTMLAttributes<HTMLDivElement> {
     children: React.ReactNode;
     cols?: gridColumnKeys;
-    maxWidth?: 'aligncontent' | 'alignwide' | 'alignfull';
+    maxWidth?: Exclude<keyof typeof maxWidthClasses, 'alignsmall'>;
 }
 
-export const ColumnWrapper = ({ children, cols = '2', maxWidth = 'aligncontent' }: ColumnProps) => {
+export const ColumnWrapper = ({
+    children,
+    cols = '2',
+    maxWidth = 'aligncontent',
+    className,
+    ...rest
+}: ColumnProps) => {
     const rootClasses = [
-        `parlour-layout parlour-column parlour-column--${gridColumnClasses[cols]}`,
+        'parlour-layout',
+        'parlour-column',
+        `parlour-column--${gridColumnClasses[cols]}`,
         maxWidth,
+        className,
     ]
         .filter(Boolean)
         .join(' ');
 
-    return <div className={rootClasses}>{children}</div>;
+    return (
+        <div className={rootClasses} {...rest}>
+            {children}
+        </div>
+    );
 };
 
 export const Column = Object.assign(ColumnWrapper, {

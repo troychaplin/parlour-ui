@@ -24,19 +24,19 @@ import { ButtonGroup } from '@troychaplin/parlour-ui';
 ```tsx
 // Left-aligned (default)
 <ButtonGroup>
-  <Button text="Primary" color="primary" />
-  <Button text="Secondary" color="dark" />
+  <Button text="Primary" color="dark" />
+  <Button text="Secondary" color="light" />
 </ButtonGroup>
 
 // Centered
 <ButtonGroup align="center">
-  <Button text="Learn more" color="neutral" />
+  <Button text="Learn more" color="light" />
 </ButtonGroup>
 
 // Right-aligned — confirm / cancel
 <ButtonGroup align="end">
-  <Button text="Cancel" color="neutral" />
-  <Button text="Submit" color="primary" />
+  <Button text="Cancel" color="light" />
+  <Button text="Submit" color="dark" />
 </ButtonGroup>
 ```
 
@@ -80,7 +80,7 @@ Right-aligned — the natural layout for a form footer or dialog action row wher
 | `parlour-buttongroup--justify-center` | `align="center"`          |
 | `parlour-buttongroup--justify-end`    | `align="end"`             |
 
-The same contextual margin rule that applies to `Button` also applies here: a top margin (`2rem` mobile, `2.5rem` desktop) is automatically added when `ButtonGroup` directly follows a `Column` or `StackedList` element.
+A `className` you pass is appended, and any other attribute (such as `role` or `aria-label`) is spread onto the `<div>`.
 
 ## Design tokens
 
@@ -90,6 +90,6 @@ The same contextual margin rule that applies to `Button` also applies here: a to
 
 ## Accessibility
 
-- `ButtonGroup` renders a plain `<div>` — it carries no ARIA role and adds no semantics of its own. Each child `Button` retains its individual accessible name and `role="button"`.
-- For a group of related actions (e.g. a toolbar), consider wrapping in a `<div role="group" aria-label="...">` at the application level if the grouping relationship needs to be surfaced to screen readers.
+- `ButtonGroup` renders a plain `<div>` — it carries no ARIA role and adds no semantics of its own. Each child `Button` keeps its own accessible name and role: a button, or a link when it has an `href`.
+- For a group of related actions (e.g. a toolbar), pass `role="group"` and an `aria-label` to `ButtonGroup` if the grouping relationship needs to be surfaced to screen readers.
 - Order buttons so the primary action comes last in an `align="end"` layout — this matches the reading order users with assistive technology follow and places the most important action at the trailing focus stop.

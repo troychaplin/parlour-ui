@@ -8,9 +8,11 @@ const meta: Meta<typeof Button> = {
     argTypes: {
         color: {
             control: 'select',
+            options: ['light', 'medium', 'dark', 'white', 'link'],
         },
         rounded: {
             control: 'select',
+            options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
         },
         type: {
             control: 'inline-radio',
