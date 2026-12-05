@@ -140,7 +140,7 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "remark-gfm": "^4.0.1",
-        "rollup": "^4.69.3",
+        "rollup": "^4.70.0",
         "rollup-plugin-dts": "^6.5.1",
         "sass": "^1.108.2",
         "size-limit": "^14.3.0",
