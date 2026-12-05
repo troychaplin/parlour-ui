@@ -9,7 +9,7 @@ export interface DocsLayoutContentProps extends React.HTMLAttributes<HTMLDivElem
 
 export const DocsLayoutContent = ({
     children,
-    contentWidth = 'aligncontent',
+    contentWidth = 'alignwide',
     className,
     ...rest
 }: DocsLayoutContentProps) => {

@@ -258,11 +258,12 @@ $docs-collapse-breakpoint: 1024px;
     }
 }
 
-// Bar, content and footer share the gutter so their left edges line up
+// Bar, content and footer share the gutter on both sides, so their edges line up and the article
+// sits evenly in its column
 .parlour-docs-layout__bar,
 .parlour-docs-layout__content,
 .parlour-docs-layout__footer {
-    padding-inline: var(--parlour-docs-gutter) var(--parlour--root-padding-x);
+    padding-inline: var(--parlour-docs-gutter);
 }
 
 // A row: a breadcrumb on the left, and anything after it (an "Edit this page" link or

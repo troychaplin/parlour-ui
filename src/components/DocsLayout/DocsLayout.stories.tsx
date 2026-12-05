@@ -134,7 +134,7 @@ export const Playground: Story = {
         sidebarTopSpace: 0,
         sidebarCollapse: 'dropdown',
         showBar: true,
-        contentWidth: 'aligncontent',
+        contentWidth: 'alignwide',
         showFooter: true,
         showToc: true,
     },
@@ -250,14 +250,14 @@ export const StickySidebar: Story = {
     ),
 };
 
-export const WideContent: Story = {
+export const NarrowContent: Story = {
     render: () => (
         <DocsLayout sidebarWidth="small">
             <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
-                <DocsLayout.Content contentWidth="alignwide">
-                    <h1>Wide content</h1>
+                <DocsLayout.Content contentWidth="aligncontent">
+                    <h1>Narrow content</h1>
                     <MultiParagraph count={2} />
                     <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
                 </DocsLayout.Content>

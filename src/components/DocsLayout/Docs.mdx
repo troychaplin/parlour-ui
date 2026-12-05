@@ -52,11 +52,11 @@ import { DocsLayoutSidebar, DocsLayoutMain } from '@troychaplin/parlour-ui';
     </DocsLayout.Main>
 </DocsLayout>
 
-// Narrow sticky sidebar under a 64px header, with wide content
+// Narrow sticky sidebar under a 64px header, with the article at reading width
 <DocsLayout sidebarWidth="small">
     <DocsLayout.Sidebar isSticky topSpace={64}>…</DocsLayout.Sidebar>
     <DocsLayout.Main>
-        <DocsLayout.Content contentWidth="alignwide">…</DocsLayout.Content>
+        <DocsLayout.Content contentWidth="aligncontent">…</DocsLayout.Content>
     </DocsLayout.Main>
 </DocsLayout>
 ```
@@ -103,11 +103,11 @@ With `isSticky`, the sidebar stays in view while the article scrolls, keeping th
 
 <Canvas of={DocsLayoutStories.StickySidebar} />
 
-### Wide content
+### Content width
 
-`contentWidth="alignwide"` widens the article for code-heavy or reference pages. Here it is paired with `sidebarWidth="small"`.
+The article is `alignwide` by default, room for code and reference tables. Pass `contentWidth="aligncontent"` to hold prose pages to a comfortable line length. Here it is paired with `sidebarWidth="small"`.
 
-<Canvas of={DocsLayoutStories.WideContent} />
+<Canvas of={DocsLayoutStories.NarrowContent} />
 
 ### Bar with an action
 
@@ -200,7 +200,7 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `parlour-docs-layout__bar--sticky`         | `isSticky` on `DocsLayout.Bar`                                                                           |
 | `parlour-docs-layout__content`             | Always, on `DocsLayout.Content`'s outer element                                                          |
 | `parlour-docs-layout__flow`                | Always, on `DocsLayout.Content`'s inner column                                                           |
-| `aligncontent` / `alignwide` / …           | The active `contentWidth` on the inner column; `aligncontent` by default                                 |
+| `aligncontent` / `alignwide` / …           | The active `contentWidth` on the inner column; `alignwide` by default                                    |
 | `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                               |
 | `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                           |
 
