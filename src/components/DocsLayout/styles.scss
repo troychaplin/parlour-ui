@@ -278,6 +278,14 @@ $docs-collapse-breakpoint: 1024px;
     }
 }
 
+// A bar that holds only the TocDropdown is empty once the Toc is a column, so it steps aside
+// rather than leave a bare strip and divider above the article
+.parlour-docs-layout__bar:not(:has(> :not(.parlour-docs-layout__toc-dropdown))) {
+    @media (width > #{$docs-toc-breakpoint}) {
+        display: none;
+    }
+}
+
 // So a heading a link jumps to lands below the stuck bar rather than under it: the bar's padding
 // and one line of its text, plus a gap
 @media (width <= #{$docs-toc-breakpoint}) {

@@ -29,7 +29,7 @@ import { CodeDataThemeJson } from '../data/CodeData';
 // import { BlogPostData } from '../data/PostData';
 
 const meta: Meta = {
-    title: 'Overview/Templates',
+    title: 'Overview/Templates/Pages',
     parameters: {
         layout: 'fullscreen',
     },

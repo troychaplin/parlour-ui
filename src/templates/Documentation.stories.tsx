@@ -18,7 +18,7 @@ import { DocsNavData } from '../data/DocsNavData';
 import { DocsTocData } from '../data/DocsTocData';
 
 const meta: Meta = {
-    title: 'Overview/Templates',
+    title: 'Overview/Templates/Documentation',
     parameters: {
         layout: 'fullscreen',
     },
@@ -28,7 +28,7 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Documentation: Story = {
+export const FullFeature: Story = {
     render: () => (
         <>
             <SkipLink />

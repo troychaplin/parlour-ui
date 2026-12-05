@@ -18,7 +18,7 @@ import { CodeDataReact } from '../data/CodeData';
 import { ProjectData } from '../data/ProjectData';
 
 const meta: Meta = {
-    title: 'Overview/Templates',
+    title: 'Overview/Templates/Pages',
     parameters: {
         layout: 'fullscreen',
     },

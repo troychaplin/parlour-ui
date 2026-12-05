@@ -16,7 +16,7 @@ import { ProjectCard } from '../components/ProjectCard/ProjectCard';
 import { ProjectData } from '../data/ProjectData';
 
 const meta: Meta = {
-    title: 'Overview/Templates',
+    title: 'Overview/Templates/Pages',
     parameters: {
         layout: 'fullscreen',
     },

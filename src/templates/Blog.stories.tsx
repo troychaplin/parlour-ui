@@ -24,7 +24,7 @@ import { Pagination } from '../components/Pagination/Pagination';
 import { BlogPostData } from '../data/PostData';
 
 const meta: Meta = {
-    title: 'Overview/Templates',
+    title: 'Overview/Templates/Pages',
     parameters: {
         layout: 'fullscreen',
     },
