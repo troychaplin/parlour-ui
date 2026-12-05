@@ -29,6 +29,8 @@ export default defineConfig({
         useClientDirective(),
         dts({
             include: ['src'],
+            // Story fixtures, docs pages and templates are not part of the public API.
+            exclude: ['src/data/**', 'src/docs/**', 'src/templates/**', 'src/**/*.stories.tsx'],
             tsconfigPath: './tsconfig.build.json',
             rollupTypes: true,
             entryRoot: 'src',

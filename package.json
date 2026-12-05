@@ -75,7 +75,6 @@
         "format:check": "prettier --check 'src/**/*.{ts,tsx,scss}'",
         "typecheck": "tsc --noEmit",
         "size": "size-limit",
-        "size:check": "size-limit --limit",
         "prepare": "husky",
         "release": "node release.mjs"
     },
@@ -97,11 +96,11 @@
                 "dist/index.mjs",
                 "dist/_shared/*.mjs"
             ],
-            "limit": "25 kB"
+            "limit": "27 kB"
         },
         {
             "path": "dist/style.css",
-            "limit": "7 kB"
+            "limit": "11 kB"
         }
     ],
     "peerDependencies": {

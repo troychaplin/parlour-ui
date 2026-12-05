@@ -51,13 +51,13 @@ Parlour ends that. You define your design once, as tokens, and Parlour serves it
 
 **Accessibility isn't a topping, it's the base.** Every Storybook story is tested with [axe](https://github.com/dequelabs/axe-core) at the `error` threshold, on every pull request and before every push. An accessibility violation blocks the merge. It's never a warning someone gets to later.
 
-**A light dessert.** Budgeted at 25 kB for the JavaScript and 7 kB for the stylesheet, brotli-compressed, and checked on every build with `pnpm size`.
+**A light dessert.** Budgeted at 27 kB for the JavaScript and 11 kB for the full stylesheet, brotli-compressed, and checked by `pnpm size` on every pull request.
 
-**Server Components welcome.** Most components render on the server in the Next.js App Router. Only the few that need React context are client components.
+**Server Components welcome.** Layout and content components render on the server in the Next.js App Router. Only the components that render links through `LinkProvider` or hold interactive state are client components.
 
-**Fresh ingredients.** Built with React 18 and 19, TypeScript 6, Vite 8, Storybook 10, and SCSS.
+**Fresh ingredients.** Built for React 18 and 19 with TypeScript 6, Vite 8, Storybook 11, Vitest, and SCSS.
 
-> **Fresh out of the churn.** Parlour is early-stage and moving quickly. The token pipeline, build, and accessibility tooling are solid; the component catalogue is small and growing every release. See the [changelog](CHANGELOG.mdx) for what's landed.
+> **Fresh out of the churn.** Parlour is early-stage and moving quickly. The token pipeline, build, and accessibility tooling are solid; the component catalogue grows every release and APIs may still change before 1.0. See the [changelog](CHANGELOG.mdx) for what's landed.
 
 ## Coming soon to the counter
 
@@ -106,7 +106,7 @@ export function Page() {
 
 #### Router links
 
-`Button` with an `href`, and `SiteHeader`, render plain `<a>` links unless you wrap your app in `LinkProvider` with your router's link component. That component receives standard anchor props, including `href`:
+Every component that renders a link (`Button` with an `href`, `SiteHeader`, `SiteFooter`, `Breadcrumb`, `Pagination`, `PrevNext`, `CardLink`, `ContentListTitle`, `DocsNav`, and others) renders plain `<a>` links unless you wrap your app in `LinkProvider` with your router's link component. That component receives standard anchor props, including `href`:
 
 ```tsx
 import { LinkProvider } from '@troychaplin/parlour-ui';
@@ -120,7 +120,7 @@ Next.js's `Link` takes `href` as-is. React Router's `Link` expects `to`, so pass
 
 ### Serve it in Next.js
 
-Parlour works in Server Components. `Button`, `SiteHeader`, and `LinkProvider` use React context, so they're marked `'use client'`; everything else renders on the server. Since a Server Component can't pass a function like Next.js's `Link` to a Client Component, set up `LinkProvider` in a client providers file:
+Parlour works in Server Components. Components that read `LinkProvider` context or hold state are marked `'use client'`: `Article`, `Breadcrumb`, `Button`, `CardLink`, `ContentListTitle`, `DocsLayoutSidebar`, `DocsNav`, `DocsSearch`, `DocsToc`, `Dropdown`, `LinkProvider`, `Pagination`, `PrevNext`, `SiteFooter`, and `SiteHeader`. Everything else renders on the server, and you can still render the client components from a Server Component. Since a Server Component can't pass a function like Next.js's `Link` to a Client Component, set up `LinkProvider` in a client providers file:
 
 ```tsx
 // app/providers.tsx
@@ -219,13 +219,13 @@ The WordPress theme files (`integrate.php` and `theme-parlour.json`) are in `dis
 
 Every CSS variable uses the `--parlour--` prefix (double dash).
 
-| Category       | What's in it                                                                                                                                                                                           |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Colours**    | `accent-primary` and `accent-secondary`, an 11-step neutral ramp (`neutral-50` → `neutral-950`), semantic states (`info`, `success`, `warning`, `error`), and brand colours for seven social platforms |
-| **Typography** | Three families (Inter Tight, Source Serif 4, JetBrains Mono), 16 fluid size steps, nine weights, three line heights                                                                                    |
-| **Spacing**    | A 12-step scale from `3-x-small` to `5-x-large`, fluid from `small` upward                                                                                                                             |
-| **Effects**    | Five shadow presets (natural, deep, sharp, outlined, crisp), five border radii, and a gradient                                                                                                         |
-| **Layout**     | Content width (768px), wide width (1152px), small (600px), and full-bleed                                                                                                                              |
+| Category       | What's in it                                                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Colours**    | `black`, `white`, `accent-primary` and `accent-secondary` with `-light` variants, an 11-step neutral ramp (`neutral-50` → `neutral-950`), light and dark overlays, semantic states (`info`, `success`, `warning`, `error`), and brand colours for eight social platforms |
+| **Typography** | Three families (Inter Tight, Source Serif 4, JetBrains Mono), 16 fluid size steps, nine weights, three line heights                                                                                                                                                      |
+| **Spacing**    | A 12-step scale from `3-x-small` to `5-x-large`, fluid from `small` upward                                                                                                                                                                                               |
+| **Effects**    | Five shadow presets (natural, deep, sharp, outlined, crisp), five border radii, a gradient, two transitions, and three z-index levels                                                                                                                                    |
+| **Layout**     | Content width (768px), wide width (1152px), small (600px), full-bleed, and three sidebar widths                                                                                                                                                                          |
 
 Taste them all live in the Storybook under **Stylebook**.
 
@@ -237,7 +237,7 @@ The [live Storybook](https://troychaplin.github.io/parlour-ui/) is the full menu
 
 ## Behind the counter
 
-Want to help make Parlour? Contributor conventions (how to build a component's TSX, styles, stories, and docs) are in [`AGENTS.md`](AGENTS.md) and the [`build-component` skill](.claude/skills/build-component/SKILL.md).
+Want to help make Parlour? Start with [`CONTRIBUTING.md`](CONTRIBUTING.md). Component conventions (how to build a component's TSX, styles, stories, and docs) are in [`AGENTS.md`](AGENTS.md) and the [`build-component` skill](.claude/skills/build-component/SKILL.md).
 
 ```bash
 # Requires Node 24+ (see .nvmrc)
@@ -264,11 +264,11 @@ pnpm run dev           # Storybook at http://localhost:6006
 | `pnpm run lint:fix`          | ESLint with auto-fix                                                                                |
 | `pnpm run format`            | Prettier write across `src/` (TS, TSX, SCSS)                                                        |
 | `pnpm run format:check`      | Prettier check across `src/` (no write)                                                             |
-| `pnpm run test`              | Vitest: unit tests plus every story with axe checks (requires Playwright)                           |
+| `pnpm run test`              | Vitest: every Vitest project, which today means every story with axe checks (requires Playwright)   |
 | `pnpm run test:watch`        | Vitest in watch mode                                                                                |
 | `pnpm run test:storybook`    | Every story with axe checks only (requires Playwright)                                              |
 | `pnpm run test:coverage`     | Vitest with coverage report                                                                         |
-| `pnpm run size`              | Check the JS bundle and stylesheet against their size budgets                                       |
+| `pnpm run size`              | Check the built JS bundle and stylesheet against their size budgets (run `pnpm build` first)        |
 | `pnpm run release <version>` | Changelog, version bump, commit and tag on main. Push the tag to publish to npm                     |
 
 ### Keeping the kitchen clean
@@ -280,6 +280,7 @@ Formatting is enforced automatically, so nobody's diffs are about personal edito
 - **ESLint** (`eslint.config.mjs`) lints `src/` for code quality (React, hooks, jsx-a11y, and Storybook rules), with `eslint-config-prettier` turning off any formatting rules that could conflict with Prettier.
 - **VS Code workspace settings** (`.vscode/settings.json`) set Prettier as the default formatter with format-on-save and ESLint auto-fix-on-save. `.vscode/extensions.json` recommends the Prettier, ESLint, and EditorConfig extensions to new contributors.
 - **`.gitattributes`** normalizes line endings to LF across operating systems.
+- **CI** (`.github/workflows/ci.yml`) runs lint, `format:check`, typecheck, the build, `size`, the Storybook build, and every story with axe on each pull request.
 - **Husky and lint-staged** run on every commit: `lint-staged` formats and auto-fixes only the staged files, then the full `pnpm lint` and `pnpm typecheck` run as a final check. `.husky/pre-push` runs `pnpm test:storybook`.
 
 Run `pnpm format` to format everything in `src/`, or `pnpm format:check` to check formatting without writing changes.
@@ -295,6 +296,9 @@ src/
   docs/                        # Storybook documentation pages
     getting-started/           # Install and framework integration guides
     stylebook/                 # Live token demos (colours, typography, spacing, effects)
+  data/                        # Sample content for stories (not published)
+  templates/                   # Full-page template stories (not published)
+  utils/                       # Shared prop-class maps, hooks, and helpers
   styles/
     main.scss                  # Consumer-facing stylesheet entry
     base/                      # Hand-authored globals (focus, selection, utilities)
@@ -305,6 +309,7 @@ src/
       parlour-typography.css   # Heading flow spacing
       _parlour-variables.scss  # SCSS variables + breakpoint mixins
     wordpress/                 # Block-theme and hybrid-theme SCSS entry points
+scripts/                       # Build steps run by pnpm build
 dist/
   wordpress/                   # integrate.php, theme-parlour.json, block- and hybrid-theme CSS
   fonts/                       # Font files used by styles.css and theme-parlour.json

@@ -18,7 +18,8 @@ const config: StorybookConfig = {
       },
     },
   }, '@storybook/addon-a11y', '@storybook/addon-vitest', '@storybook/addon-mcp'],
-  staticDirs: ['../public'],
+  // public/ ships in the npm package (fonts); static/ holds story-only assets that must not.
+  staticDirs: ['../public', './static'],
   // Sidebar order. Storybook 11 sorts the index on the server from this field and no longer reads
   // `parameters.options.storySort` in preview.ts. The first entry is also the page Storybook opens
   // on, so Overview/About Parlour comes first.
