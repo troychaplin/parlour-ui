@@ -40,7 +40,7 @@ export const Homepage: Story = {
         <>
             <SkipLink />
             <SiteHeader
-                siteTitle="troychaplin.work"
+                siteTitle="troychaplin.ca"
                 siteTitleAccent="troychaplin"
                 navItems={[
                     { href: '/about', label: 'About' },

@@ -14,19 +14,6 @@ import { Figure } from '../components/Figure/Figure';
 import { CodeBlock } from '../components/CodeBlock/CodeBlock';
 import { Quote } from '../components/Quote/Quote';
 import { CodeDataThemeJson } from '../data/CodeData';
-// import {
-//     ContentList,
-//     ContentListItem,
-//     ContentListIndex,
-//     ContentListLabel,
-//     ContentListBody,
-//     ContentListTitle,
-//     ContentListExcerpt,
-//     ContentListMeta,
-// } from '../components/ContentList';
-// import { FlexGroup } from '../components/FlexGroup/FlexGroup';
-// import { Pagination } from '../components/Pagination/Pagination';
-// import { BlogPostData } from '../data/PostData';
 
 const meta: Meta = {
     title: 'Overview/Templates/Pages',
@@ -44,7 +31,7 @@ export const Post: Story = {
         <>
             <SkipLink />
             <SiteHeader
-                siteTitle="troychaplin.work"
+                siteTitle="troychaplin.ca"
                 siteTitleAccent="troychaplin"
                 navItems={[
                     { href: '/about', label: 'About' },
