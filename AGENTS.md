@@ -20,7 +20,7 @@ disagree, the skill wins.
 
 - **Build:** Vite library mode (ESM + CJS), TypeScript 6, pnpm
 - **Runtime:** React 18+, SCSS + CSS custom properties (no Tailwind)
-- **Testing:** Storybook 10 + Vitest + Playwright; axe a11y at `"error"` threshold
+- **Testing:** Storybook 11 + Vitest + Playwright; axe a11y at `"error"` threshold
 - **Tokens:** `@troychaplin/component2block` generates `src/styles/c2b/parlour-tokens.*` and `_parlour-variables.scss` from `c2b.config.json` — **never edit these files by hand**
 
 ---
@@ -28,17 +28,21 @@ disagree, the skill wins.
 ## Common commands
 
 ```sh
-pnpm start              # start Storybook dev server
+pnpm dev                # regenerate tokens, then start Storybook on :6006
 pnpm typecheck          # tsc --noEmit
 pnpm lint               # ESLint over src/
 pnpm lint:fix           # ESLint with --fix
-pnpm test               # Vitest unit tests
+pnpm test               # every Vitest project (today: all stories + axe; no unit tests yet)
 pnpm test:storybook     # all stories + axe a11y (requires Node 24+)
 pnpm build              # Vite library build
 pnpm c2b                # regenerate tokens + variables
+pnpm size               # size budgets for the built JS and CSS (run after build)
+pnpm format:check       # Prettier check over src/
 ```
 
-**Before committing:** `pnpm typecheck && pnpm lint && pnpm test:storybook` must all pass.
+**Before committing:** `pnpm typecheck && pnpm lint && pnpm test:storybook` must all pass. The
+pre-commit hook runs lint-staged, `pnpm lint` and `pnpm typecheck`; the pre-push hook runs
+`pnpm test:storybook`. CI runs all of these plus `format:check`, `build` and `size`.
 
 ---
 
@@ -46,11 +50,11 @@ pnpm c2b                # regenerate tokens + variables
 
 Follow the `build-component` skill. In short:
 
-1. Create `src/components/Foo/` with `Foo.tsx`, `styles.scss`, `index.ts`, `Foo.stories.tsx`, `Docs.mdx`
+1. Create `src/components/Foo/` with `Foo.tsx`, `styles.scss`, `index.ts` (or `index.tsx`), `Foo.stories.tsx`, `Docs.mdx`
 2. Add `export { Foo } from './components/Foo';` to `src/index.ts`
 3. Add a `## [Unreleased]` entry to `CHANGELOG.mdx` with the `_Added_` prefix
 
-`vite.config.components.ts` auto-discovers component directories that have an `index.ts` — no
+`vite.config.components.ts` auto-discovers component directories that have an `index.ts` or `index.tsx` — no
 config update needed, but a missing barrel file silently drops the component from the build.
 
 ---
@@ -79,7 +83,8 @@ config update needed, but a missing barrel file silently drops the component fro
 @include above-tablet { ... }
 ```
 
-Available: `above-mobile` / `below-mobile` (600px) and `above-tablet` / `below-tablet` (768px).
+Available: `above-mobile` / `below-mobile` (600px), `above-tablet` / `below-tablet` (768px), and
+`only-tablet` (between the two).
 `below-*` includes the breakpoint and `above-*` starts just past it, so a pair never overlaps.
 The raw values are `$parlour-viewport-mobile` and `$parlour-viewport-tablet`.
 
@@ -142,7 +147,8 @@ _Changed_ Brief description of what changed.
 _Fixed_ Brief description of what was fixed.
 ```
 
-Prefixes: `_Added_`, `_Changed_`, `_Fixed_`, `_Removed_`, `_Deprecated_`, `_Breaking_`, `_Security_`. Use `_Breaking_` alongside a major version bump.
+Prefixes: `_Added_`, `_Changed_`, `_Fixed_`, `_Removed_`, `_Deprecated_`, `_Breaking_`, `_Security_`. Use `_Breaking_` for any change that makes consumers change their code. Before 1.0 that ships in a
+minor release; from 1.0 on it needs a major version bump.
 
 ---
 

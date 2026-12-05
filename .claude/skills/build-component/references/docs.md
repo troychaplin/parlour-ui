@@ -21,8 +21,8 @@ import * as ComponentStories from './Component.stories';
 One sentence: what the component is and what it renders. Name the element it produces and any
 conditional swap.
 
-> A small inline label used to categorize content, indicate status, or tag items with metadata.
-> Renders as a `<span>` by default, or as a link when an `href` is provided.
+> A short label for a status or category, such as "Released" or "Beta", with an optional coloured
+> dot before the text for a status. Renders a `<span>`.
 
 ### 2. `## When to use`
 
@@ -43,11 +43,11 @@ Representative snippets as plain code blocks — no `<Canvas>` here. Cover the c
 short comment above each:
 
 ```tsx
-// Static label
-<Badge text="Research" />
+// Category label
+<Badge>Research</Badge>
 
-// Link badge
-<Badge text="Events" href="/events" />
+// Status with a dot
+<Badge status="success">Released</Badge>
 ```
 
 ### 5. `## Examples`
@@ -61,11 +61,11 @@ story under its own `###` heading with a sentence of prose introducing it.
 <Canvas of={ComponentStories.Default} />
 <Controls of={ComponentStories.Default} />
 
-### With link
+### Statuses
 
-When `href` is provided the badge renders as a link using the `LinkProvider` context.
+Each status adds a coloured dot before the text. The text still carries the meaning.
 
-<Canvas of={ComponentStories.WithLink} />
+<Canvas of={ComponentStories.Statuses} />
 ```
 
 `<Controls>` appears once, on the primary story only.
@@ -74,13 +74,14 @@ When `href` is provided the badge renders as a link using the `LinkProvider` con
 
 A table of every BEM class the component applies and the condition that triggers it. Cover the
 base class as "Always", and note any selector-level behaviour that isn't a class the component
-adds (e.g. what `a.parlour-badge` does differently from `span.parlour-badge`) in a sentence below the table.
+adds (e.g. what `a.parlour-button` does differently from `button.parlour-button`) in a sentence below the table.
 
-| Class                      | When applied                                                 |
-| -------------------------- | ------------------------------------------------------------ |
-| `parlour-badge`            | Always — base class                                          |
-| `parlour-badge--{color}`   | The active `color` prop value, e.g. `parlour-badge--success` |
-| `parlour-badge--radius-md` | `rounded="md"` (default)                                     |
+| Class                     | When applied                                              |
+| ------------------------- | --------------------------------------------------------- |
+| `parlour-badge`           | Always — base class                                       |
+| `parlour-badge--{color}`  | The active `color` prop value, e.g. `parlour-badge--dark` |
+| `parlour-badge--{status}` | When `status` is set, e.g. `parlour-badge--success`       |
+| `parlour-badge__dot`      | The dot rendered when `status` is set                     |
 
 ### 7. `## Design tokens`
 
@@ -104,4 +105,6 @@ Bullets covering:
 
 `src/components/Badge/Docs.mdx` follows all eight sections faithfully and is the closest thing
 to a canonical reference — including the cross-link syntax for pointing at another component's
-story (`?path=/story/components-elements-badge-group--on-card`).
+docs page (`?path=/docs/components-layout-container--docs`). A single story is
+`?path=/story/<category>-<component>--<story>`, such as `?path=/story/components-elements-badge--statuses`.
+Check the id against `storybook-static/index.json` after a build; a wrong id fails silently.

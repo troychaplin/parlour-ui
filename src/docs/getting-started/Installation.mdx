@@ -57,3 +57,5 @@ import '@troychaplin/parlour-ui/Button.css';
 ```
 
 These files leave out Parlour's global styles, such as the focus outline, the text selection color and the alignment widths, which only ship in `styles.css` and `hybrid-theme.css`. Use them where something else already provides that base, such as a WordPress block on a site whose theme loads Parlour. Component CSS reads the `--parlour--*` custom properties, so load `tokens.css` wherever you load a component's CSS.
+
+Each component is also published as `@troychaplin/parlour-ui/Button.scss`. That file is the same compiled CSS under a `.scss` name, for build setups that only import SCSS. It has no SCSS variables or mixins to `@use`.

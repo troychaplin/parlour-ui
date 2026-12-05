@@ -27,16 +27,18 @@ export type { ComponentNameProps } from './ComponentName';
 - Use typed keys from `src/utils/propClasses.tsx` for shared prop options rather than redeclaring
   a union that already exists there
 
-`propClasses.tsx` currently exports `maxWidthClasses`, `gridColumnClasses`, `borderRadiusClasses`,
-and `justifyClasses`. Derive the prop type from the map so the two can't drift:
+`propClasses.tsx` exports `maxWidthClasses`, `elementClasses`, `gridColumnClasses`, `colorClasses`,
+`fontSizeClasses`, `spacingClasses`, `borderRadiusClasses`, `justifyClasses`, `flexJustifyClasses`,
+`flexAlignClasses` and `backgroundColorClasses`. Derive the prop type from the map so the two can't
+drift:
 
 ```tsx
-import { borderRadiusClasses } from '../../utils/propClasses';
+import { backgroundColorClasses } from '../../utils/propClasses';
 
-type borderRadiusKeys = keyof typeof borderRadiusClasses;
+type colorKeys = keyof typeof backgroundColorClasses;
 
-export interface BadgeProps {
-    rounded?: borderRadiusKeys;
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+    color?: colorKeys;
 }
 ```
 
@@ -52,9 +54,16 @@ Build the string from the props, and use `undefined` rather than `''` for anythi
 no empty `class=""` reaches the DOM:
 
 ```tsx
-const classes = `parlour-badge parlour-badge--${color} parlour-badge--radius-${rounded}`;
+const rootClasses = [
+    'parlour-badge',
+    `parlour-badge--${backgroundColorClasses[color]}`,
+    status && `parlour-badge--${status}`,
+    className,
+]
+    .filter(Boolean)
+    .join(' ');
 
-// conditional modifier
+// conditional modifier on its own
 className={reverse ? 'is-first' : undefined}
 ```
 
@@ -147,6 +156,11 @@ Note the early return rather than a ternary — that is the house style for bran
 
 ## Worked example
 
-`src/components/Badge/Badge.tsx` exercises most of this in one short file: a props interface
-extending `AnchorHTMLAttributes`, a `propClasses`-derived key type, BEM string construction,
-the LinkProvider early-return branch, and `...rest` spreading on both branches.
+Two short files cover most of this between them:
+
+- `src/components/Badge/Badge.tsx`: a props interface extending `HTMLAttributes<HTMLSpanElement>`, a
+  `propClasses`-derived key type, BEM classes built with `.filter(Boolean).join(' ')`, and `...rest`
+  spread onto the root.
+- `src/components/Card/CardLink.tsx`: `'use client'`, `useLinkContext()`, the
+  `react-hooks/static-components` disable on the line above the JSX tag, and `...rest` reaching the
+  link.

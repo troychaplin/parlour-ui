@@ -40,7 +40,7 @@ function fail(msg) {
 
 // --- 1. Node version must match .nvmrc --------------------------------------
 // A mismatched Node version is the single biggest source of half-finished
-// releases: pnpm install rewrites the lockfile differently on Node 18 vs 22,
+// releases: pnpm install rewrites the lockfile differently across Node majors,
 // tests may fail to start, and native bindings (rolldown) can break outright.
 // Fail fast before touching anything on disk.
 try {
@@ -123,7 +123,7 @@ writeFileSync(clPath, newChangelog, 'utf-8');
 
 // --- 8. Bump package.json ----------------------------------------------------
 pkgJson.version = version;
-writeFileSync(pkgPath, JSON.stringify(pkgJson, null, 2) + '\n', 'utf-8');
+writeFileSync(pkgPath, JSON.stringify(pkgJson, null, 4) + '\n', 'utf-8');
 
 // --- 9. Refresh lockfile, test, build ----------------------------------------
 console.log('release: Refreshing pnpm-lock.yaml...');

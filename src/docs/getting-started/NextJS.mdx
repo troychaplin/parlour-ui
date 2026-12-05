@@ -10,7 +10,7 @@ Using `@troychaplin/parlour-ui` in a Next.js app. Assumes you've completed [Inst
 
 ### Server and Client Components
 
-Parlour's components work in Server Components. `Button`, `SiteHeader` and `LinkProvider` use React context, so they're marked `'use client'` and render as Client Components; every other component renders on the server.
+Parlour's components work in Server Components. The components that read `LinkProvider` context or hold state are marked `'use client'` and render as Client Components: `Article`, `Breadcrumb`, `Button`, `CardLink`, `ContentListTitle`, `DocsLayoutSidebar`, `DocsNav`, `DocsSearch`, `DocsToc`, `Dropdown`, `LinkProvider`, `Pagination`, `PrevNext`, `SiteFooter` and `SiteHeader`. Every other component renders on the server, and you can render any of them from a Server Component.
 
 ### Import styles and wire up Next.js Link
 

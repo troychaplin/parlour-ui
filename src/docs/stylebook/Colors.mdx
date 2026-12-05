@@ -10,7 +10,7 @@ prefixed with `--parlour--color-*`. Use these tokens for all color references to
 maintain consistency across the design system.
 
 <ColorSwatches
-    names={['accent-primary', 'accent-secondary']}
+    names={['accent-primary', 'accent-primary-light', 'accent-secondary', 'accent-secondary-light']}
     title="Accent Colors"
     description="The brand accent colors."
 />
@@ -42,9 +42,30 @@ maintain consistency across the design system.
 />
 
 <ColorSwatches
-    names={['linkedin', 'facebook', 'bluesky', 'twitter', 'instagram', 'youtube', 'tiktok']}
+    names={[
+        'github',
+        'linkedin',
+        'facebook',
+        'bluesky',
+        'twitter',
+        'instagram',
+        'youtube',
+        'tiktok',
+    ]}
     title="Social Brands"
     description="Official brand colors for social media platforms."
+/>
+
+<ColorSwatches
+    names={['overlay-light', 'overlay-light-subtle', 'overlay-dark', 'overlay-dark-subtle']}
+    title="Overlays"
+    description="Translucent layers for hover states and scrims over images or colored backgrounds."
+/>
+
+<ColorSwatches
+    gradient
+    title="Gradient"
+    description="The one gradient, exposed as `--parlour--gradient-white-to-neutral-50`."
 />
 
 ## Usage

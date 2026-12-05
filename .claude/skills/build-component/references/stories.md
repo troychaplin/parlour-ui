@@ -33,25 +33,27 @@ suppresses Storybook's auto-generated docs page so the authored one is the only 
 
 ## Title taxonomy
 
-| Prefix                        | Usage                                                        |
-| ----------------------------- | ------------------------------------------------------------ |
-| `Components/Elements/*`       | Atomic UI (Badge, Button, BadgeGroup, ButtonGroup)           |
-| `Components/Content/*`        | Content display (Figure, Hero, SectionHeader)                |
-| `Components/Cards/*`          | `Card` and the design cards built on it (ProjectCard)        |
-| `Components/Media/*`          | Image/video-heavy (FullBanner, ImageGrid)                    |
-| `Components/Navigation/*`     | Wayfinding (Nav, PageHeader, Footer)                         |
-| `Components/Forms/*`          | Data entry (Input, Select)                                   |
-| `Components/Feedback/*`       | Overlays, loading, errors (Alert, Modal, Toast)              |
-| `Components/Layout/*`         | Structural wrappers (Section, Column)                        |
-| `Components/Template Parts/*` | Page frame (Body, Main, Article, Aside, SiteHeader, InfoBar) |
-| `Components/Utilities/*`      | Behavioural / non-visual (LinkProvider)                      |
-| `Overview/Templates/*`        | Full-page compositions                                       |
+| Prefix                        | Usage                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `Components/Template Parts/*` | Page frame (Article, Aside, Body, Info Bar, Main, Site Footer, Site Header)  |
+| `Components/Layout/*`         | Structural wrappers (Column, Container, Docs Layout, Flex Group, Grid Group) |
+| `Components/Elements/*`       | Atomic UI (Badge, Brand Icon, Button, Button Group, Dropdown, Icon)          |
+| `Components/Cards/*`          | `Card` and the design cards built on it (Card, Project Card)                 |
+| `Components/Content/*`        | Content display (Code Block, Content List, Figure, Post Meta, Quote)         |
+| `Components/Headers/*`        | Page and section headings (Hero Header, Section Header)                      |
+| `Components/Navigation/*`     | Wayfinding (Breadcrumb, Docs Nav, Docs Search, Docs Toc, Pagination)         |
+| `Components/Utilities/*`      | Behavioural / non-visual (Link Provider, Skip Link)                          |
+| `Overview/Templates/*`        | Full-page compositions                                                       |
+
+Add a new category only when none of these fits, and add it to `storySorts` in
+`.storybook/main.ts` and as a comment group in `src/index.ts` at the same time.
 
 A component that sits inside `Main` and changes from page to page is Content; one that frames
 every page, like `Main` itself or a site header, is a Template Part. The title's category must
 match the comment the component is exported under in `src/index.ts`.
 
-Multi-word component names are spaced in the title: `Components/Elements/Badge Group`.
+Multi-word component names are spaced in the title: `Components/Elements/Button Group`. The
+spacing changes the docs id (`components-elements-button-group--docs`), so update any links to it.
 
 **Design cards** are separate components, each in its own folder (`ProjectCard/`, not
 `Card.Project`), that render `<Card>` for the surface and add their own inner layout. That keeps
@@ -69,14 +71,14 @@ Inline `args` inside the story object. Never the external-assignment pattern:
 // Correct
 export const Default: Story = {
     args: {
-        text: 'Badge',
-        color: 'success',
+        children: 'Badge',
+        color: 'dark',
     },
 };
 
 // Wrong
 export const Default: Story = {};
-Default.args = { text: 'Badge' };
+Default.args = { children: 'Badge' };
 ```
 
 Omit `args: {}` entirely when a story doesn't need args. Omit args that just restate a default,
@@ -95,11 +97,11 @@ dropdown.
 argTypes: {
     color: {
         control: 'select',
-        options: ['neutral', 'info', 'success', 'warning', 'error'],
+        options: ['white', 'light', 'medium', 'dark', 'pale'],
     },
-    rounded: {
+    status: {
         control: 'inline-radio',
-        options: ['sm', 'md', 'lg', 'full'],
+        options: ['success', 'info', 'warning', 'error'],
     },
 },
 ```
@@ -168,9 +170,9 @@ breaks the transform** and the panel shows the raw story object.
 ```tsx
 // Correct — expression body
 render: (args) => (
-    <Section>
+    <Container>
         <Component {...args} />
-    </Section>
+    </Container>
 );
 
 // Wrong — block body
@@ -222,13 +224,14 @@ Use the helpers in `src/data/SampleContent.tsx` instead of inlining lorem ipsum.
 import { MultiParagraph } from '../../data/SampleContent';
 
 render: () => (
-    <Section>
+    <Container>
         <MultiParagraph count={2} />
-    </Section>
+    </Container>
 );
 ```
 
-Fixture data for richer stories lives alongside it: `ArticleData.ts`, `ImageData.ts`, `NewsData.ts`.
+Fixture data for richer stories lives alongside it in `src/data/` (`ArticleData.ts`, `ImageData.ts`,
+`NewsData.ts`, `PostData.ts`, `ProjectData.ts` and others). It is excluded from the published types.
 
 ## Accessibility
 
@@ -264,6 +267,5 @@ parameters: {
 
 ## Worked example
 
-`src/components/Badge/Badge.stories.tsx` shows the hoisted-options pattern, `!autodocs`,
-both control types, inline args, and two expression-bodied `render` stories that map over the
-option sets.
+`src/components/Badge/Badge.stories.tsx` shows the hoisted-options pattern, `!autodocs`, `select`
+controls, inline args, and expression-bodied `render` stories that map over the option sets.

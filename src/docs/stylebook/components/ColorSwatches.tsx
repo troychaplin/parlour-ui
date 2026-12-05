@@ -36,7 +36,7 @@ function parseGradients(): SwatchEntry[] {
     return Object.entries(gradients).map(([name, def]) => ({
         name,
         preview: def.value,
-        cssVar: `--${prefix}--gradient-${def.slug}`,
+        cssVar: `--${prefix}--gradient-${name}`,
     }));
 }
 

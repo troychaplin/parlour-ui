@@ -10,4 +10,4 @@
 
 - [ ] `CHANGELOG.mdx` entry under `[Unreleased]` — `_Breaking_` if consumers need to change code
 - [ ] Stories and `Docs.mdx` updated to match any prop or behavior changes
-- [ ] New component: has an `index.ts` barrel and is exported from `src/index.ts`
+- [ ] New component: has an `index.ts` (or `index.tsx`) barrel and is exported from `src/index.ts`

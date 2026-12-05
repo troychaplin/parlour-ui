@@ -31,7 +31,7 @@ This walks every story, mounts it in headless Chromium through Playwright, and r
 
 - **Focus styles** — global focus outline applied via `:focus-visible` (2px primary outline, 2px offset). Don't override this without a strong reason.
 - **Color contrast** — components with a background, such as `Card`, `CodeBlock` and the colored `Container` variants, set a text color that meets WCAG AA against it, and axe checks contrast in every story.
-- **Landmarks** — `Main`, `Aside` and `SiteHeader` render the `<main>`, `<aside>` and `<header>` landmarks, and `Article` renders an `<article>`.
+- **Landmarks** — `Main`, `Aside`, `SiteHeader` and `SiteFooter` render the `<main>`, `<aside>`, `<header>` and `<footer>` landmarks; `DocsLayout` renders its sidebar as an `<aside>` and its content column as `<main>`; `Article` renders an `<article>`, which is a document-structure element rather than a landmark.
 - **`...rest` passthrough** — interactive components extend their underlying element's HTMLAttributes, so any ARIA attribute you pass reaches the DOM.
 
 ## What you still have to do
@@ -67,7 +67,7 @@ If `pnpm test:storybook` fails with an axe error, the fix is almost always one o
 - WCAG 2.1 Level AA, with AAA where it doesn't compromise the design (e.g., enhanced contrast in body text)
 - Keyboard navigability for all interactive elements
 - No color-only signaling — color always comes with text that carries the same meaning
-- Respect for `prefers-reduced-motion` in components with motion (planned — flag any new motion-using component)
+- Respect for `prefers-reduced-motion`: global transitions and every component with motion (Dropdown, SiteHeader's menu, Card, ProjectCard, ContentList, Pagination, SkipLink) reduce or remove it. New motion must do the same.
 
 ## Reporting an issue
 
