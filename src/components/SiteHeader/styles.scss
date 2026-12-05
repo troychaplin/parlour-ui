@@ -62,6 +62,50 @@
     }
 }
 
+// Profile icons: a step larger and darker than the footer's, since they stand in for a nav. They
+// stay out of the menu panel, so they're always in reach.
+.parlour-site-header__social {
+    display: flex;
+    align-items: center;
+    gap: var(--parlour--spacing-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include above-mobile {
+        gap: var(--parlour--spacing-medium);
+    }
+}
+
+.parlour-site-header .parlour-site-header__social-link {
+    display: inline-flex;
+    font-size: var(--parlour--font-size-large);
+    color: var(--parlour--color-neutral-700);
+    text-decoration: none;
+    transition:
+        transform var(--parlour--transition-fast),
+        color var(--parlour--transition-fast);
+
+    &:hover {
+        color: var(--parlour--color-accent-secondary);
+        transform: translateY(calc(var(--parlour--spacing-2-x-small) * -1));
+    }
+
+    &:focus-visible {
+        color: var(--parlour--color-accent-secondary);
+        outline: 2px solid var(--parlour--color-accent-primary);
+        outline-offset: var(--parlour--spacing-2-x-small);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
 // The menu button only shows below tablet, where the nav folds behind it
 .parlour-site-header__menu-button {
     @include above-tablet {

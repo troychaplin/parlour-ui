@@ -53,6 +53,20 @@ export const Default: Story = {
     },
 };
 
+export const SocialLinks: Story = {
+    args: {
+        siteTitle: 'troychaplin.work',
+        siteTitleAccent: 'troychaplin',
+        maxWidth: 'alignfull',
+        github: 'https://github.com',
+        wordpress: 'https://profiles.wordpress.org',
+        npm: 'https://www.npmjs.com',
+        x: 'https://x.com',
+        bluesky: 'https://bsky.app',
+        linkedin: 'https://www.linkedin.com',
+    },
+};
+
 export const WithoutAccent: Story = {
     args: {
         navItems,

@@ -2,67 +2,34 @@
 
 import React from 'react';
 
-import { BrandIcon } from '../BrandIcon/BrandIcon';
-import { brandIcons } from '../BrandIcon/brandIcons';
 import { useLinkContext } from '../LinkProvider/useLinkContext';
+import { SocialLinkList, splitSocialLinks, type SocialLinkProps } from '../../utils/socialLinks';
 import './styles.scss';
 
-// Rendered in this order
-const socialNetworks = [
-    'github',
-    'wordpress',
-    'x',
-    'bluesky',
-    'linkedin',
-    'facebook',
-    'instagram',
-    'youtube',
-    'tiktok',
-] as const;
-
-type SocialNetwork = (typeof socialNetworks)[number];
-
-export interface SiteFooterProps
-    extends React.HTMLAttributes<HTMLElement>, Partial<Record<SocialNetwork, string>> {
+export interface SiteFooterProps extends React.HTMLAttributes<HTMLElement>, SocialLinkProps {
     name: string;
     nameHref?: string;
     year?: number;
     text?: React.ReactNode;
+    maxWidth?: 'aligncontent' | 'alignwide' | 'alignfull';
     className?: string;
 }
 
-export const SiteFooter = ({
-    name,
-    nameHref,
-    year = new Date().getFullYear(),
-    text,
-    className,
-    github,
-    wordpress,
-    x,
-    bluesky,
-    linkedin,
-    facebook,
-    instagram,
-    youtube,
-    tiktok,
-    ...rest
-}: SiteFooterProps) => {
+export const SiteFooter = (props: SiteFooterProps) => {
+    const { urls, rest: footerProps } = splitSocialLinks(props);
+    const {
+        name,
+        nameHref,
+        year = new Date().getFullYear(),
+        text,
+        maxWidth = 'alignwide',
+        className,
+        ...rest
+    } = footerProps;
     const LinkComponent = useLinkContext();
-    const rootClasses = ['parlour-site-footer', className].filter(Boolean).join(' ');
-
-    const urls: Record<SocialNetwork, string | undefined> = {
-        github,
-        wordpress,
-        x,
-        bluesky,
-        linkedin,
-        facebook,
-        instagram,
-        youtube,
-        tiktok,
-    };
-    const socials = socialNetworks.filter((network) => urls[network]);
+    const rootClasses = ['parlour-site-footer', `parlour-site-footer--${maxWidth}`, className]
+        .filter(Boolean)
+        .join(' ');
 
     return (
         <footer className={rootClasses} {...rest}>
@@ -79,22 +46,11 @@ export const SiteFooter = ({
 
                 {text && <p className="parlour-site-footer__text">{text}</p>}
 
-                {socials.length > 0 && (
-                    <ul className="parlour-site-footer__social">
-                        {socials.map((network) => (
-                            <li key={network}>
-                                <LinkComponent
-                                    className="parlour-site-footer__social-link"
-                                    href={urls[network]}
-                                    rel="me"
-                                    aria-label={brandIcons[network].title}
-                                >
-                                    <BrandIcon name={network} />
-                                </LinkComponent>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                <SocialLinkList
+                    urls={urls}
+                    className="parlour-site-footer__social"
+                    linkClassName="parlour-site-footer__social-link"
+                />
             </div>
         </footer>
     );

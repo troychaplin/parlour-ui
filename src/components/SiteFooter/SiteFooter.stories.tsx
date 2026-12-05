@@ -6,6 +6,10 @@ const meta: Meta<typeof SiteFooter> = {
     component: SiteFooter,
     tags: ['!autodocs'],
     argTypes: {
+        maxWidth: {
+            control: 'inline-radio',
+            options: ['aligncontent', 'alignwide', 'alignfull'],
+        },
         // JSX, which the object control can only show as a raw React element
         text: {
             control: false,
@@ -46,6 +50,7 @@ export const AllNetworks: Story = {
         nameHref: '/',
         github: 'https://github.com',
         wordpress: 'https://profiles.wordpress.org',
+        npm: 'https://www.npmjs.com',
         x: 'https://x.com',
         bluesky: 'https://bsky.app',
         linkedin: 'https://www.linkedin.com',
@@ -53,6 +58,17 @@ export const AllNetworks: Story = {
         instagram: 'https://www.instagram.com',
         youtube: 'https://www.youtube.com',
         tiktok: 'https://www.tiktok.com',
+    },
+};
+
+export const FullWidth: Story = {
+    args: {
+        name: 'Troy Chaplin',
+        nameHref: '/',
+        maxWidth: 'alignfull',
+        text: 'Spread to the edges, like a full-width SiteHeader',
+        github: 'https://github.com',
+        linkedin: 'https://www.linkedin.com',
     },
 };
 

@@ -25,6 +25,19 @@
     }
 }
 
+// `maxWidth` sets how wide the footer's content runs, matching SiteHeader's
+.parlour-site-footer--aligncontent {
+    --parlour-site-footer-width: var(--parlour--layout-content-size);
+}
+
+.parlour-site-footer--alignwide {
+    --parlour-site-footer-width: var(--parlour--layout-wide-size);
+}
+
+.parlour-site-footer--alignfull {
+    --parlour-site-footer-width: none;
+}
+
 // Stacked and centred up to tablet width. Wider than that, three columns: the outer two share the
 // leftover space equally, so the text stays centred whatever the name's length.
 .parlour-site-footer__inner {
@@ -32,7 +45,7 @@
     justify-items: center;
     align-items: center;
     gap: var(--parlour--spacing-medium);
-    max-width: var(--parlour--layout-wide-size);
+    max-width: var(--parlour-site-footer-width, var(--parlour--layout-wide-size));
     margin-inline: auto;
     text-align: center;
 

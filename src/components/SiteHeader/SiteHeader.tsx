@@ -7,6 +7,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { useLinkContext } from '../LinkProvider';
 import { maxWidthClasses } from '../../utils/propClasses';
 import { usePopoverPanel } from '../../utils/usePopoverPanel';
+import { SocialLinkList, splitSocialLinks, type SocialLinkProps } from '../../utils/socialLinks';
 
 import './styles.scss';
 
@@ -17,7 +18,7 @@ export interface SiteHeaderNavItem {
     label: string;
 }
 
-export interface SiteHeaderProps {
+export interface SiteHeaderProps extends SocialLinkProps {
     children?: React.ReactNode;
     start?: React.ReactNode;
     siteTitle?: string;
@@ -41,17 +42,19 @@ const splitTitle = (title: string, accent?: string): [string, string?, string?] 
     return [title.slice(0, start), accent, title.slice(start + accent.length)];
 };
 
-export const SiteHeader = ({
-    className = '',
-    children,
-    start,
-    siteTitle = 'Parlour',
-    siteTitleAccent,
-    navItems,
-    maxWidth = 'alignwide',
-    menuLabel = 'Menu',
-    navId = 'site-nav',
-}: SiteHeaderProps) => {
+export const SiteHeader = (props: SiteHeaderProps) => {
+    const { urls, rest: headerProps } = splitSocialLinks(props);
+    const {
+        className = '',
+        children,
+        start,
+        siteTitle = 'Parlour',
+        siteTitleAccent,
+        navItems,
+        maxWidth = 'alignwide',
+        menuLabel = 'Menu',
+        navId = 'site-nav',
+    } = headerProps;
     const rootClasses = ['parlour-site-header', className].filter(Boolean).join(' ');
     const LinkComponent = useLinkContext();
     const [titleStart, titleAccent, titleEnd] = splitTitle(siteTitle, siteTitleAccent);
@@ -98,6 +101,11 @@ export const SiteHeader = ({
                         </ul>
                     </nav>
                 )}
+                <SocialLinkList
+                    urls={urls}
+                    className="parlour-site-header__social"
+                    linkClassName="parlour-site-header__social-link"
+                />
                 {children && <div className="parlour-site-header__actions">{children}</div>}
                 {hasNav && (
                     <IconButton

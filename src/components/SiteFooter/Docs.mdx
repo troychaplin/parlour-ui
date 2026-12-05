@@ -40,9 +40,12 @@ import { SiteFooter } from '@troychaplin/parlour-ui';
 
 // Only the copyright line
 <SiteFooter name="Troy Chaplin" />
+
+// Spread to the page's edges, to match a full-width SiteHeader
+<SiteFooter name="Troy Chaplin" maxWidth="alignfull" />
 ```
 
-`name` is the only required prop. `year` defaults to the current year, and `nameHref` links the name through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs). `text` takes any `ReactNode`, so it can hold links.
+`name` is the only required prop. The social props are `github`, `wordpress`, `npm`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube` and `tiktok`, drawn in that order whatever order you pass them; `SiteHeader` takes the same ones. `maxWidth` sets how wide the content runs: `aligncontent`, `alignwide` (default) or `alignfull`, the same choices as `SiteHeader`'s. `year` defaults to the current year, and `nameHref` links the name through [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs). `text` takes any `ReactNode`, so it can hold links.
 
 ## Examples
 
@@ -59,6 +62,12 @@ Each network has its own prop, which takes the profile URL. A link renders only 
 
 <Canvas of={SiteFooterStories.AllNetworks} />
 
+### Full width
+
+`maxWidth="alignfull"` spreads the copyright, text and icons to the page's edges, inside the root padding, to line up with a `SiteHeader` that has `maxWidth="alignfull"`.
+
+<Canvas of={SiteFooterStories.FullWidth} />
+
 ### Name only
 
 With no `text` and no social props, only the copyright line renders. Without `nameHref`, the name is plain text.
@@ -67,14 +76,15 @@ With no `text` and no social props, only the copyright line renders. Without `na
 
 ## CSS classes
 
-| Class                              | When applied                                                               |
-| ---------------------------------- | -------------------------------------------------------------------------- |
-| `parlour-site-footer`              | Always — the `<footer>`                                                    |
-| `parlour-site-footer__inner`       | Always — the grid holding the three parts, capped at the wide layout width |
-| `parlour-site-footer__copyright`   | Always                                                                     |
-| `parlour-site-footer__text`        | `text` is set                                                              |
-| `parlour-site-footer__social`      | At least one social prop is set — the `<ul>` of links                      |
-| `parlour-site-footer__social-link` | On each social link                                                        |
+| Class                              | When applied                                                    |
+| ---------------------------------- | --------------------------------------------------------------- |
+| `parlour-site-footer`              | Always — the `<footer>`                                         |
+| `parlour-site-footer--{maxWidth}`  | Always — `aligncontent`, `alignwide` (default) or `alignfull`   |
+| `parlour-site-footer__inner`       | Always — the grid holding the three parts, capped by `maxWidth` |
+| `parlour-site-footer__copyright`   | Always                                                          |
+| `parlour-site-footer__text`        | `text` is set                                                   |
+| `parlour-site-footer__social`      | At least one social prop is set — the `<ul>` of links           |
+| `parlour-site-footer__social-link` | On each social link                                             |
 
 ## Design tokens
 
@@ -94,7 +104,8 @@ With no `text` and no social props, only the copyright line renders. Without `na
 | `--parlour--spacing-medium`             | Gap between the three parts                                      |
 | `--parlour--spacing-small`              | Gap between social links                                         |
 | `--parlour--spacing-2-x-small`          | Social link hover lift; focus outline offset                     |
-| `--parlour--layout-wide-size`           | Maximum width of the content                                     |
+| `--parlour--layout-wide-size`           | Maximum width of the content with `alignwide`                    |
+| `--parlour--layout-content-size`        | Maximum width of the content with `aligncontent`                 |
 | `--parlour--transition-fast`            | Social link hover lift and colour change                         |
 
 The text's `letter-spacing` (`-1px`) and the focus outline's `2px` are raw values rather than design tokens.

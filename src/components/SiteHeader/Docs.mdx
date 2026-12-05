@@ -45,6 +45,14 @@ import { Button, ButtonGroup, SiteHeader, type SiteHeaderNavItem } from '@troych
 // A control before the title, such as the docs sidebar's menu button
 <SiteHeader siteTitle="Glyph Blocks" start={<DocsLayout.MenuButton />} />
 
+// Profile icons in place of a nav
+<SiteHeader
+    siteTitle="troychaplin.work"
+    siteTitleAccent="troychaplin"
+    github="https://github.com/your-handle"
+    linkedin="https://www.linkedin.com/in/your-handle"
+/>
+
 // Two buttons
 <SiteHeader siteTitleAccent="Parlour">
     <ButtonGroup>
@@ -89,6 +97,12 @@ With no `navItems` and no `children`, the header holds just the title.
 
 <Canvas of={SiteHeaderStories.TwoButtons} />
 
+### Profile icons
+
+The same social props as [`SiteFooter`](?path=/docs/components-template-parts-site-footer--docs) — `github`, `wordpress`, `npm`, `x`, `bluesky`, `linkedin`, `facebook`, `instagram`, `youtube` and `tiktok` — add a row of icon links after the nav, in that order. They're a size larger and darker than the footer's, so they can stand in for a nav. They stay in the header on small screens rather than folding into the menu.
+
+<Canvas of={SiteHeaderStories.SocialLinks} />
+
 ### Control before the title
 
 `start` puts a control in front of the title. The usual one is [`DocsLayout.MenuButton`](?path=/docs/components-layout-docs-layout--docs), which opens a collapsed docs sidebar. That button hides itself once the sidebar has room to show, so the title moves back to the edge on wide screens. Narrow the canvas to see it.
@@ -115,6 +129,8 @@ The button finds the nav by `id`, `site-nav` by default. Pass `navId` if that cl
 | `parlour-site-header__title-accent` | `siteTitleAccent` is set and found in `siteTitle` — on the `<span>`                                                                            |
 | `parlour-site-header__nav`          | `navItems` has at least one link — on the `<nav>`, a popover below tablet width                                                                |
 | `parlour-site-header__menu-button`  | `navItems` has at least one link — the [`IconButton`](?path=/docs/components-elements-icon-button--docs) that opens the nav below tablet width |
+| `parlour-site-header__social`       | At least one social prop is set — the `<ul>` of icon links                                                                                     |
+| `parlour-site-header__social-link`  | On each social link                                                                                                                            |
 | `parlour-site-header__actions`      | `children` are passed — on the `<div>` holding them                                                                                            |
 
 A `className` you pass is appended after `parlour-site-header`. The row is a `FlexGroup`, so its classes appear inside the header as well, along with those of whatever you pass as `children`.
@@ -129,7 +145,7 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | `--parlour--color-white`                | Background                                                      |
 | `--parlour--color-neutral-400`          | Bottom border color                                             |
 | `--parlour--font-family-source-serif-4` | Title font family                                               |
-| `--parlour--font-size-large`            | Title font size                                                 |
+| `--parlour--font-size-large`            | Title font size; social icon size                               |
 | `--parlour--font-weight-normal`         | Title and nav link font weight                                  |
 | `--parlour--color-neutral-900`          | Title color; accent color while the title is hovered or focused |
 | `--parlour--color-accent-secondary`     | Accent color; title color while it's hovered or focused         |
@@ -138,6 +154,8 @@ A `className` you pass is appended after `parlour-site-header`. The row is a `Fl
 | `--parlour--color-neutral-950`          | Nav link color                                                  |
 | `--parlour--font-size-medium`           | Nav link font size in the menu panel                            |
 | `--parlour--color-neutral-200`          | Lines between links in the menu panel                           |
+| `--parlour--color-neutral-700`          | Social icons                                                    |
+| `--parlour--color-accent-primary`       | Social link focus outline                                       |
 
 The bottom border's `1px` width is a raw value rather than a design token.
 
@@ -147,6 +165,7 @@ The bottom border's `1px` width is a raw value rather than a design token.
 - The title is a paragraph holding a link home (`rel="home"`), not a heading, so the page's main heading — usually a `HeroHeader` — stays its only `<h1>`.
 - `siteTitleAccent` wraps part of the link text in a `<span>` without changing the text, so screen readers announce the title as written.
 - With `navItems`, the navigation is a `<nav aria-label="Primary">`, announced as the "Primary" navigation landmark. Give any other `<nav>` on the page, such as a footer menu, a different label.
+- Each social link is named by its network ("GitHub") with its icon hidden, and carries `rel="me"`. They're a list, so screen readers announce how many there are. The `neutral-700` icons are well above the 3:1 needed for graphics on white.
 - The links don't mark the current page with `aria-current`, because the component doesn't know which page is showing.
 - Below tablet width, the menu button is announced with its hidden label ("Menu", or your `menuLabel`) and as expanded or collapsed. Tab moves from it into the open panel, and Esc closes the panel and returns focus to the button. It works without JavaScript; the script only places the panel under the header and closes it on a link click or resize.
 - Hovering or focusing the title swaps its two colors. Keyboard focus also gets the global `:focus-visible` outline, so focus doesn't rely on color alone.
