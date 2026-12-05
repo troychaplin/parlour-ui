@@ -1,0 +1,70 @@
+// Prose rhythm for an article's direct children: Markdown or CMS HTML, or JSX laid out the same
+// way. The flow rules in parlour-layout and parlour-typography only reach a layout's direct
+// children, and an article puts one more element in between, so it sets its own.
+//
+// - Paragraphs, lists and the like are a flow gap apart.
+// - Block components (code, tables, figures, quotes) stand a little further from body copy.
+// - A heading has more space above it than below, so it reads as the start of what follows.
+//
+// Every selector ties at (0,1,1) or below, with block components in :where() so they add nothing,
+// and source order settles the rest: a heading's spacing beats a block's on either side of it.
+
+$article-blocks: '.parlour-code-block, .parlour-table, .parlour-container, .parlour-figure:not(.parlour-figure--left, .parlour-figure--right), .parlour-content-list, .parlour-quote';
+
+.parlour-article {
+    // A smaller heading scale than the global one, for reading rather than display: about 1.6×,
+    // 1.2× and 1× the body text. Hero and section headings outside an article keep theirs.
+    > h2 {
+        font-size: var(--parlour--font-size-x-large);
+    }
+
+    // font-size-large bottoms out at the body size on phones; 1.2em (of the article's body text)
+    // keeps an h3 a step above it
+    > h3 {
+        font-size: max(var(--parlour--font-size-large), 1.2em);
+    }
+
+    > :is(h4, h5, h6) {
+        font-size: var(--parlour--font-size-medium);
+    }
+
+    > * {
+        margin-block: 0;
+    }
+
+    > * + * {
+        margin-block-start: var(--parlour--spacing-medium);
+    }
+
+    > * + :where(#{$article-blocks}),
+    > :where(#{$article-blocks}) + * {
+        margin-block-start: var(--parlour--spacing-large);
+    }
+
+    // Space above a heading, by level
+    > * + h2 {
+        margin-block-start: var(--parlour--spacing-3-x-large);
+    }
+
+    > * + h3 {
+        margin-block-start: var(--parlour--spacing-x-large);
+    }
+
+    > * + :is(h4, h5, h6) {
+        margin-block-start: var(--parlour--spacing-large);
+    }
+
+    // Space below a heading: tight, whatever follows, a table or code block included
+    > :is(h2, h3) + * {
+        margin-block-start: var(--parlour--spacing-small);
+    }
+
+    > :is(h4, h5, h6) + * {
+        margin-block-start: var(--parlour--spacing-x-small);
+    }
+
+    // A heading straight after another, such as an h3 opening its h2's section
+    > :is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+        margin-block-start: var(--parlour--spacing-medium);
+    }
+}

@@ -11,8 +11,10 @@ import { PrevNext, type PrevNextLink } from '../components/PrevNext/PrevNext';
 import { Breadcrumb, type BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb';
 import { SectionHeader } from '../components/SectionHeader/SectionHeader';
 import { HeroHeader } from '../components/HeroHeader/HeroHeader';
+import { Article } from '../components/Article/Article';
 import { CodeBlock } from '../components/CodeBlock/CodeBlock';
 import { Badge } from '../components/Badge/Badge';
+import { Figure } from '../components/Figure/Figure';
 import { GridGroup } from '../components/GridGroup/GridGroup';
 import { ProjectCard } from '../components/ProjectCard/ProjectCard';
 import {
@@ -24,6 +26,7 @@ import {
     ContentListMeta,
     ContentListTitle,
 } from '../components/ContentList';
+import { BlockFinderDocs } from '../data/BlockFinderDocs';
 import { MultiParagraph, UnorderedList } from '../data/SampleContent';
 import { CodeDataPhp, CodeDataThemeJson } from '../data/CodeData';
 import { DocsNavData } from '../data/DocsNavData';
@@ -228,22 +231,14 @@ const SiteFrame = ({
     </>
 );
 
-// Status, version and links under a project's title
+// Status, version and links, for HeroHeader's meta row under a project's title
 const ProjectSummary = () => (
-    <p
-        style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: 'var(--parlour--spacing-small) var(--parlour--spacing-medium)',
-            fontSize: 'var(--parlour--font-size-small)',
-        }}
-    >
+    <>
         <Badge status="success">Released</Badge>
-        <span>Version 1.1.1</span>
+        <span>Version 2.0.1</span>
         <a href="https://wordpress.org/plugins/">WordPress.org</a>
         <a href="https://github.com/">GitHub</a>
-    </p>
+    </>
 );
 
 // The top of a multi-page project's sidebar: back to its section, its name and status
@@ -459,9 +454,12 @@ export const SinglePageProject: Story = {
             prev={{ href: '#block-accessibility-checks', label: 'Block Accessibility Checks' }}
             next={{ href: '#comma-sense', label: 'Comma Sense — Sync CSV to Table' }}
         >
-            <HeroHeader prefix="WordPress Plugin" title="Block Finder" />
-            <p>A dashboard widget that searches your entire site for any core or custom block.</p>
-            <ProjectSummary />
+            <HeroHeader
+                prefix="WordPress Plugin"
+                title="Block Finder"
+                description="A dashboard widget that searches your entire site for any core or custom block."
+                meta={<ProjectSummary />}
+            />
             <h2 id="what-it-does">What it does</h2>
             <MultiParagraph count={2} />
             <h2 id="installation">Installation</h2>
@@ -470,6 +468,39 @@ export const SinglePageProject: Story = {
             <MultiParagraph count={2} />
             <h3 id="filters">Filters</h3>
             <CodeBlock code={CodeDataPhp} color="light" borderRadius="sm" />
+        </SiteFrame>
+    ),
+};
+
+// The site's Block Finder docs: a long reference page rendered from markdown, so every heading,
+// paragraph, list, code block and table sits inside one Article. Use it to judge prose spacing.
+export const BlockFinderDocsPage: Story = {
+    name: 'Block Finder Docs',
+    render: () => (
+        <SiteFrame
+            nav={<SimpleNav chapters={siteNav} current="#block-finder" label="Site" />}
+            breadcrumb={[{ href: '#wordpress', label: 'WordPress' }, { label: 'Block Finder' }]}
+            hasToc
+            prev={{ href: '#block-accessibility-checks', label: 'Block Accessibility Checks' }}
+            next={{ href: '#comma-sense', label: 'Comma Sense — Sync CSV to Table' }}
+        >
+            <HeroHeader
+                prefix="WordPress Plugin"
+                title="Block Finder"
+                description="Block Finder adds a dashboard widget that searches your entire site for any core or custom block."
+                meta={<ProjectSummary />}
+            />
+            <Figure align="none" size="full">
+                <img
+                    alt="The Block Finder dashboard widget with a search for the Paragraph block"
+                    height="600"
+                    src="https://picsum.photos/id/180/1200/600"
+                    width="1200"
+                />
+            </Figure>
+            <Article>
+                <BlockFinderDocs />
+            </Article>
         </SiteFrame>
     ),
 };

@@ -1,24 +1,28 @@
 // Each size sets the title scale and the space below the prefix as custom properties, so the
 // element rules below read one value whichever size applies.
 .parlour-hero-header--x-large {
+    --parlour-hero-header-description-size: var(--parlour--font-size-large);
     --parlour-hero-header-title-size: var(--parlour--font-size-5-x-large);
     --parlour-hero-header-tracking: -2.5px;
     --parlour-hero-header-prefix-gap: var(--parlour--spacing-4-x-large);
 }
 
 .parlour-hero-header--large {
+    --parlour-hero-header-description-size: var(--parlour--font-size-large);
     --parlour-hero-header-title-size: var(--parlour--font-size-4-x-large);
     --parlour-hero-header-tracking: -2px;
     --parlour-hero-header-prefix-gap: var(--parlour--spacing-3-x-large);
 }
 
 .parlour-hero-header--medium {
+    --parlour-hero-header-description-size: var(--parlour--font-size-medium);
     --parlour-hero-header-title-size: var(--parlour--font-size-3-x-large);
     --parlour-hero-header-tracking: -1.5px;
     --parlour-hero-header-prefix-gap: var(--parlour--spacing-2-x-large);
 }
 
 .parlour-hero-header--small {
+    --parlour-hero-header-description-size: var(--parlour--font-size-small);
     --parlour-hero-header-title-size: var(--parlour--font-size-2-x-large);
     --parlour-hero-header-tracking: -1px;
     --parlour-hero-header-prefix-gap: var(--parlour--spacing-x-large);
@@ -31,6 +35,37 @@
     line-height: 1.1;
     letter-spacing: var(--parlour-hero-header-tracking);
     margin-top: 0;
+}
+
+// The same intro as SectionHeader's description, so a docs page and a post open alike
+.parlour-hero-header__description {
+    max-inline-size: var(--parlour--layout-content-size);
+    margin: var(--parlour--spacing-x-large) 0 0;
+    font-family: var(--parlour--font-family-source-serif-4);
+    font-size: var(--parlour-hero-header-description-size);
+    font-weight: var(--parlour--font-weight-normal);
+    line-height: var(--parlour--line-height-normal);
+    color: var(--parlour--color-neutral-800);
+
+    code {
+        padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-2-x-small);
+        font-family: var(--parlour--font-family-jetbrains-mono);
+        font-size: 0.85em;
+        background-color: var(--parlour--color-overlay-dark-subtle);
+    }
+}
+
+// The same rule and spacing as PostMeta's divider. Its children sit in a wrapping row.
+.parlour-hero-header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--parlour--spacing-small) var(--parlour--spacing-medium);
+    align-items: center;
+    margin-block-start: var(--parlour--spacing-2-x-large);
+    padding-block-start: var(--parlour--spacing-large);
+    border-top: 1px solid var(--parlour--color-neutral-300);
+    font-family: var(--parlour--font-family-inter-tight);
+    font-size: var(--parlour--font-size-small);
 }
 
 .parlour-hero-header__title-accent {
@@ -77,6 +112,14 @@
 .parlour-container--medium {
     .parlour-hero-header__title {
         color: var(--parlour--color-white);
+    }
+
+    .parlour-hero-header__description {
+        color: var(--parlour--color-neutral-200);
+    }
+
+    .parlour-hero-header__meta {
+        border-color: var(--parlour--color-neutral-700);
     }
 
     .parlour-hero-header__prefix--mono {

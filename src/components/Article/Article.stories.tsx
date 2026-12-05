@@ -38,6 +38,25 @@ export const WithMainAndContainer: Story = {
     ),
 };
 
+// Straight in Main, as a post body: paragraphs keep the content width and the alignfull
+// Container still runs edge to edge
+export const ConstrainedInMain: Story = {
+    name: 'Constrained in Main',
+    render: () => (
+        <Main>
+            <Article isConstrained>
+                <MultiParagraph count={2} />
+                <h2>A heading in the post</h2>
+                <MultiParagraph count={1} />
+                <Container color="white" maxWidth="alignfull" contentWidth="aligncontent">
+                    <MultiParagraph count={1} />
+                </Container>
+                <MultiParagraph count={1} />
+            </Article>
+        </Main>
+    ),
+};
+
 export const ContentProp: Story = {
     name: 'Content as a Prop',
     args: {

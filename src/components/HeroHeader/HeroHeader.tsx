@@ -11,6 +11,10 @@ export interface HeroHeaderProps extends Omit<
     titleAccent?: string;
     level?: 1 | 2 | 3;
     size?: 'small' | 'medium' | 'large' | 'x-large';
+    // An intro paragraph under the title, styled like SectionHeader's description
+    description?: React.ReactNode;
+    // A row under a dividing line, like PostMeta under a post's header: status, version, links
+    meta?: React.ReactNode;
     children?: React.ReactNode;
 }
 
@@ -22,10 +26,17 @@ export const HeroHeader = ({
     titleAccent,
     level = 1,
     size = 'large',
+    description,
+    meta,
     children,
     ...rest
 }: HeroHeaderProps) => {
-    const rootClasses = ['parlour-hero-header', `parlour-hero-header--${size}`, className]
+    const rootClasses = [
+        'parlour-hero-header',
+        `parlour-hero-header--${size}`,
+        meta && 'parlour-hero-header--has-meta',
+        className,
+    ]
         .filter(Boolean)
         .join(' ');
     const Heading = `h${level}` as const;
@@ -47,6 +58,8 @@ export const HeroHeader = ({
                     )}
                 </Heading>
             )}
+            {description && <p className="parlour-hero-header__description">{description}</p>}
+            {meta && <div className="parlour-hero-header__meta">{meta}</div>}
             {children}
         </header>
     );

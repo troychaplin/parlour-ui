@@ -33,6 +33,9 @@ const meta: Meta<typeof HeroHeader> = {
         children: {
             control: false,
         },
+        meta: {
+            control: false,
+        },
         level: {
             control: 'inline-radio',
             options: [1, 2, 3],
@@ -77,6 +80,24 @@ export const WithParagraph: Story = {
         prefix: 'Section Prefix',
         title: 'Section Title',
         children: <SingleParagraph />,
+    },
+};
+
+// A docs page's opening: the same intro and divided meta row as a post's SectionHeader and PostMeta
+export const WithDescriptionAndMeta: Story = {
+    name: 'With Description and Meta',
+    args: {
+        prefix: 'WordPress Plugin',
+        title: 'Block Finder',
+        description:
+            'Block Finder adds a dashboard widget that searches your entire site for any core or custom block.',
+        meta: (
+            <>
+                <span>Version 2.0.1</span>
+                <a href="https://wordpress.org/plugins/">WordPress.org</a>
+                <a href="https://github.com/">GitHub</a>
+            </>
+        ),
     },
 };
 

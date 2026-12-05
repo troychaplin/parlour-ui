@@ -2,10 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 import { useLinkNavigate } from '../LinkProvider/useLinkContext';
+import './styles.scss';
 
 export interface ArticleProps extends Omit<React.HTMLAttributes<HTMLElement>, 'content'> {
     children?: React.ReactNode;
     content?: string;
+    // Lay the article out like Main's content: full width, with each child held to the content
+    // width and alignwide or alignfull children breaking out. Use it when the article sits
+    // directly in Main, so a post body keeps its wide figures and full-width containers.
+    isConstrained?: boolean;
 }
 
 // The site-relative path a click on this link should navigate to, or undefined when the browser
@@ -33,7 +38,13 @@ const internalPath = (event: MouseEvent, anchor: HTMLAnchorElement) => {
     return href;
 };
 
-export const Article = ({ children, content, className, ...rest }: ArticleProps) => {
+export const Article = ({
+    children,
+    content,
+    isConstrained = false,
+    className,
+    ...rest
+}: ArticleProps) => {
     const ref = useRef<HTMLElement>(null);
     const navigate = useLinkNavigate();
 
@@ -61,11 +72,19 @@ export const Article = ({ children, content, className, ...rest }: ArticleProps)
         return () => article.removeEventListener('click', onClick);
     }, [navigate]);
 
+    const classes = [
+        'parlour-article',
+        isConstrained && 'alignfull has-global-padding is-layout-constrained',
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ');
+
     if (content) {
         return (
             <article
                 ref={ref}
-                className={className}
+                className={classes}
                 dangerouslySetInnerHTML={{ __html: content }}
                 {...rest}
             />
@@ -73,7 +92,7 @@ export const Article = ({ children, content, className, ...rest }: ArticleProps)
     }
 
     return (
-        <article ref={ref} className={className} {...rest}>
+        <article ref={ref} className={classes} {...rest}>
             {children}
         </article>
     );

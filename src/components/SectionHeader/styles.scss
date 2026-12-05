@@ -59,7 +59,8 @@
     font-weight: var(--parlour--font-weight-normal);
     line-height: 1.1;
     letter-spacing: var(--parlour-section-header-tracking);
-    color: var(--parlour--color-neutral-950);
+    // The same colour as HeroHeader's title, so a post's header and a docs page's match
+    color: var(--parlour--color-neutral-900);
 }
 
 .parlour-section-header__description {

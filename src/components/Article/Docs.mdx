@@ -47,6 +47,12 @@ The typical page layout context — `Article` sits inside a `Container` inside `
 
 <Canvas of={ArticleStories.WithMainAndContainer} />
 
+### Constrained in Main
+
+For a post body placed straight in `Main`, set `isConstrained`. The article takes the full width and lays out its own children the way `Main` does: each held to the content width, with `alignwide` and `alignfull` children (a wide `Figure`, a full-width `Container`) breaking out. The prose spacing stays the same as in a docs page.
+
+<Canvas of={ArticleStories.ConstrainedInMain} />
+
 ### Content as a prop
 
 When `content` is provided, the component renders via `dangerouslySetInnerHTML`. This bypasses React's escaping — only use it with content from a trusted source.
@@ -80,11 +86,43 @@ If both `children` and `content` are passed, `content` wins — the component ch
 
 ## CSS classes
 
-`Article` applies no classes of its own — it renders a plain `<article>` element. Prose styling (headings, links, lists, spacing) comes from the global base styles applied to the layout context. A `className` you pass, and any other attribute such as `id` or `aria-labelledby`, goes onto the `<article>`.
+| Class                                                | Applied to                        | Purpose                                                   |
+| ---------------------------------------------------- | --------------------------------- | --------------------------------------------------------- |
+| `parlour-article`                                    | `<article>`                       | Spaces the article's direct children as prose (see below) |
+| `alignfull has-global-padding is-layout-constrained` | `<article>`, with `isConstrained` | Lays the children out like `Main`'s content               |
+
+A `className` you pass, and any other attribute such as `id` or `aria-labelledby`, goes onto the `<article>`.
+
+The layout's flow rules only reach its own direct children, so `Article` spaces its children itself:
+
+| Between                                                              | Gap                 |
+| -------------------------------------------------------------------- | ------------------- |
+| Paragraphs, lists and other elements                                 | `spacing-medium`    |
+| Body copy and a block (CodeBlock, Table, Figure, Quote, ContentList) | `spacing-large`     |
+| Anything and the `h2` after it                                       | `spacing-3-x-large` |
+| Anything and the `h3` after it                                       | `spacing-x-large`   |
+| Anything and the `h4`–`h6` after it                                  | `spacing-large`     |
+| An `h2` or `h3` and whatever follows it, a block included            | `spacing-small`     |
+| An `h4`–`h6` and whatever follows it                                 | `spacing-x-small`   |
+| A heading and the heading straight after it                          | `spacing-medium`    |
+
+Headings sit closer to what they introduce than to what comes before them.
+
+Headings directly inside an article also use a smaller scale than the global one, sized for reading rather than display. Headings outside an article, such as a `HeroHeader` or `SectionHeader`, keep the global sizes.
+
+| Heading   | Size                                       | At 1440px / 375px |
+| --------- | ------------------------------------------ | ----------------- |
+| `h2`      | `font-size-x-large`                        | 32px / 24px       |
+| `h3`      | `font-size-large`, at least 1.2× body text | 24px / 20px       |
+| `h4`–`h6` | `font-size-medium`                         | 20px / 16px       |
+
+Use `className` to override any of these.
 
 ## Design tokens
 
-None. `Article` has no stylesheet of its own.
+| Token                                                                                 | Use                   |
+| ------------------------------------------------------------------------------------- | --------------------- |
+| `--parlour--spacing-x-small`, `-small`, `-medium`, `-large`, `-x-large`, `-3-x-large` | Gaps between children |
 
 ## Accessibility
 

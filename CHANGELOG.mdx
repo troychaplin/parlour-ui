@@ -17,6 +17,22 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Changed_ `Article` now has a `parlour-article` class and spaces its direct children as prose: a flow gap between paragraphs and lists, more space around code blocks, tables, figures, quotes and content lists, and headings with more space above than below. Before, an article's children got only browser default margins, so a table or code block straight after a heading sat right against it.
+
+_Changed_ Headings directly inside an `Article` use a smaller, reading-sized scale: `h2` at `font-size-x-large`, `h3` at `font-size-large` (at least 1.2× the body text), and `h4`–`h6` at `font-size-medium`. Headings outside an article keep the global sizes.
+
+_Added_ `isConstrained` on `Article`, for an article placed straight in `Main`: it lays out its children like `Main`'s content, so a post body gets the prose spacing and keeps its wide figures and full-width containers. The Post template now puts its body in one, so posts and docs pages share the same body spacing and heading sizes.
+
+_Fixed_ `Table` gets the same block spacing as `CodeBlock` and `Figure` in a Main or Container flow.
+
+_Added_ `description` and `meta` on `HeroHeader`. The description is the same intro as `SectionHeader`'s, and `meta` puts a row under a dividing line like `PostMeta`, so a docs page opens the same way a post does.
+
+_Changed_ `SectionHeader`'s title is `neutral-900` instead of `neutral-950`, the same as `HeroHeader`'s, so post and docs page headers match.
+
+_Changed_ The Block Finder Docs and Single Page Project templates use `HeroHeader`'s `description` and `meta`, and Block Finder Docs has an image after the header, as a post does.
+
+_Added_ Block Finder Docs template, a long reference page in an `Article`, for checking prose spacing.
+
 ## [0.6.3] - 2026-12-05
 
 _Added_ `Table` component, built from `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableHeader` and `TableCell` parts. It has a caption (which can be visually hidden), the same five colours as `Container`, `striped`, `bordered` and `compact` variants, a sticky header, and a keyboard-scrollable wrapper for wide or tall tables.
