@@ -9,7 +9,7 @@ An "On this page" list of links to the headings of the current article. Renders 
 
 ## When to use
 
-- In `DocsLayout.Toc`, the on-this-page column beside a documentation article.
+- In `DocsLayout.Toc`, the on-this-page column beside a documentation article, under the breadcrumb bar.
 - At the top of the article with `isCollapsible`, so readers on smaller screens still get the links when the column is hidden.
 - Not for navigating between pages. Use [`DocsNav`](?path=/docs/components-navigation-docs-nav--docs) for the chapters of a project, and [`PrevNext`](?path=/docs/components-navigation-prev-next--docs) for the pages either side.
 
@@ -29,9 +29,12 @@ const items: DocsTocItem[] = [
 ];
 
 // In the on-this-page column
-<DocsLayout.Toc isSticky>
-    <DocsToc items={items} />
-</DocsLayout.Toc>
+<DocsLayout.Main>
+    …
+    <DocsLayout.Toc isSticky>
+        <DocsToc items={items} />
+    </DocsLayout.Toc>
+</DocsLayout.Main>
 
 // The same links at the top of the article, for screens without the column
 <DocsLayout.Content>

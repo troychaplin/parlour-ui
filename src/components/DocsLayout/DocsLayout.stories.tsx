@@ -205,8 +205,8 @@ export const Playground: Story = {
                         {sampleArticle}
                     </DocsLayout.Content>
                     {args.showFooter ? <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer> : null}
+                    {args.showToc ? <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc> : null}
                 </DocsLayout.Main>
-                {args.showToc ? <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc> : null}
             </DocsLayout>
         </>
     ),
@@ -282,8 +282,8 @@ export const WithToc: Story = {
             <DocsLayout.Main>
                 <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
                 <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
             </DocsLayout.Main>
-            <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
         </DocsLayout>
     ),
 };
@@ -368,8 +368,8 @@ export const FullPage: Story = {
                     <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
                     <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
                     <DocsLayout.Footer>{sampleFooter}</DocsLayout.Footer>
+                    <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
                 </DocsLayout.Main>
-                <DocsLayout.Toc isSticky>{sampleToc}</DocsLayout.Toc>
             </DocsLayout>
             <SiteFooter name="Troy Chaplin" nameHref="/" />
         </>

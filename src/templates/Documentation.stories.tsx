@@ -111,11 +111,11 @@ export const Documentation: Story = {
                             next={{ href: '#aside', label: 'Aside' }}
                         />
                     </DocsLayout.Footer>
-                </DocsLayout.Main>
 
-                <DocsLayout.Toc isSticky>
-                    <DocsToc items={DocsTocData} />
-                </DocsLayout.Toc>
+                    <DocsLayout.Toc isSticky>
+                        <DocsToc items={DocsTocData} />
+                    </DocsLayout.Toc>
+                </DocsLayout.Main>
             </DocsLayout>
             <SiteFooter name="Troy Chaplin" nameHref="/" />
         </>

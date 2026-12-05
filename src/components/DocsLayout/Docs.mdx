@@ -45,9 +45,10 @@ import { DocsLayoutSidebar, DocsLayoutMain } from '@troychaplin/parlour-ui';
             <PrevNext prev={…} next={…} />
         </DocsLayout.Footer>
     </DocsLayout.Main>
-    <DocsLayout.Toc isSticky>
-        <DocsToc items={…} />
-    </DocsLayout.Toc>
+        <DocsLayout.Toc isSticky>
+            <DocsToc items={…} />
+        </DocsLayout.Toc>
+    </DocsLayout.Main>
 </DocsLayout>
 
 // Narrow sticky sidebar under a 64px header, with wide content
@@ -59,17 +60,17 @@ import { DocsLayoutSidebar, DocsLayoutMain } from '@troychaplin/parlour-ui';
 </DocsLayout>
 ```
 
-Only `DocsLayout.Main` is needed. The grid adds a column for the sidebar and the Toc only when they're there. Keep the parts in the order above: sidebar, main, Toc.
+Only `DocsLayout.Main` is needed. The grid adds a column for the sidebar only when it's there, and `DocsLayout.Main` adds one for the Toc the same way, under the bar. Keep the parts in the order above.
 
-| Part                    | Renders                              | Holds                                                                         |
-| ----------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
-| `DocsLayout.Sidebar`    | `<aside aria-label="Documentation">` | Search and chapter nav, stacked with a gap                                    |
-| `DocsLayout.Main`       | `<main id="main">`                   | The bar, content and footer                                                   |
-| `DocsLayout.Bar`        | `<div>`                              | A row above the article: a breadcrumb on the left, anything else right        |
-| `DocsLayout.Content`    | `<div>` around a left-aligned column | The article                                                                   |
-| `DocsLayout.Footer`     | `<footer>`                           | A row under the article: prev/next links, "Edit this page"                    |
-| `DocsLayout.Toc`        | `<aside aria-label="On this page">`  | On-this-page links. Shown only on wide screens                                |
-| `DocsLayout.MenuButton` | `<button>`                           | Opens a collapsed sidebar. Goes in `SiteHeader`'s `start`, outside the layout |
+| Part                    | Renders                              | Holds                                                                            |
+| ----------------------- | ------------------------------------ | -------------------------------------------------------------------------------- |
+| `DocsLayout.Sidebar`    | `<aside aria-label="Documentation">` | Search and chapter nav, stacked with a gap                                       |
+| `DocsLayout.Main`       | `<main id="main">`                   | The bar, content, footer and Toc                                                 |
+| `DocsLayout.Bar`        | `<div>`                              | A row above the article: a breadcrumb on the left, anything else right           |
+| `DocsLayout.Content`    | `<div>` around a left-aligned column | The article                                                                      |
+| `DocsLayout.Footer`     | `<footer>`                           | A row under the article: prev/next links, "Edit this page"                       |
+| `DocsLayout.Toc`        | `<div>`                              | On-this-page links, beside the content under the bar. Shown only on wide screens |
+| `DocsLayout.MenuButton` | `<button>`                           | Opens a collapsed sidebar. Goes in `SiteHeader`'s `start`, outside the layout    |
 
 ## Examples
 
@@ -114,7 +115,7 @@ The bar is a row with its children spread to either end, so a second child, like
 
 ### On this page
 
-`DocsLayout.Toc` adds a third column once the screen is wide enough for the sidebar, the article and the Toc side by side. Below that it's hidden. Fill it with [`DocsToc`](?path=/docs/components-navigation-docs-toc--docs), and put a second `DocsToc` with `isCollapsible` at the top of `DocsLayout.Content`: it shows the same links in a box on narrower screens and hides itself once the column appears. Widen the canvas to see the switch.
+`DocsLayout.Toc` goes inside `DocsLayout.Main`, after the footer. Once the screen is wide enough for the sidebar, the article and the Toc side by side, Main splits into two columns under the bar: the bar keeps the full width, and the content and footer sit beside the Toc. Below that it's hidden. Fill it with [`DocsToc`](?path=/docs/components-navigation-docs-toc--docs), and put a second `DocsToc` with `isCollapsible` at the top of `DocsLayout.Content`: it shows the same links in a box on narrower screens and hides itself once the column appears. Widen the canvas to see the switch.
 
 <Canvas of={DocsLayoutStories.WithToc} />
 
@@ -174,7 +175,7 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `parlour-docs-layout--sidebar-{width}`     | The active `sidebarWidth`, e.g. `parlour-docs-layout--sidebar-medium` (default)                          |
 | `parlour-docs-layout--toc-{width}`         | The active `tocWidth`, e.g. `parlour-docs-layout--toc-small` (default)                                   |
 | `parlour-docs-layout__sidebar`             | Always, on `DocsLayout.Sidebar`'s `<aside>`                                                              |
-| `parlour-docs-layout__toc`                 | Always, on `DocsLayout.Toc`'s `<aside>`                                                                  |
+| `parlour-docs-layout__toc`                 | Always, on `DocsLayout.Toc`'s `<div>`                                                                    |
 | `parlour-docs-layout__stack`               | Always, around the children of the sidebar and Toc                                                       |
 | `parlour-docs-layout__sticky`              | With `isSticky`, on the wrapper inside the sidebar or Toc                                                |
 | `parlour-docs-layout__sidebar--{collapse}` | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`        |
@@ -187,7 +188,7 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                               |
 | `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                           |
 
-The grid picks its columns with `:has()`, from which of the sidebar and Toc are present. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
+The grid picks its columns with `:has()`, from whether the sidebar is present, and `DocsLayout.Main` does the same for the Toc. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
 
 ## Design tokens
 
@@ -218,7 +219,8 @@ The collapsed sidebar has no drop shadow: the token shadows are offset to one si
 ## Accessibility
 
 - `DocsLayout.Main` renders the page's `<main>` with `id="main"` and `tabIndex={-1}`, so [`SkipLink`](?path=/docs/components-utilities-skip-link--docs) moves focus straight to the article. Don't also use `Main` on the page: a page should have one `<main>`.
-- `DocsLayout.Sidebar` is an `<aside>` labelled "Documentation" and `DocsLayout.Toc` one labelled "On this page". Pass `aria-label` to rename either, and put a `<nav>` with its own label inside for the links.
+- `DocsLayout.Sidebar` is an `<aside>` labelled "Documentation". Pass `aria-label` to rename it, and put a `<nav>` with its own label inside for the links.
+- `DocsLayout.Toc` is a plain `<div>`, since it sits inside `<main>`. Its landmark comes from what you put in it: `DocsToc` is a `<nav>` labelled "On this page".
 - `DocsLayout.Footer` is a `<footer>` inside `<main>`, so it isn't announced as the page's footer landmark.
 - With `collapse="none"`, the sidebar comes before the article in reading order on small screens, the same as its visual order.
 - A collapsed sidebar is a popover opened by `DocsLayout.MenuButton`. It works without JavaScript. The button is announced as expanded or collapsed, Tab moves from it straight into the open panel, and Esc closes the panel and puts focus back on the button. The button's label is visually hidden ("Documentation menu", or your `label`), and the same button closes the panel: only its icon changes, and it's announced as expanded.

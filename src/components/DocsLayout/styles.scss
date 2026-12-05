@@ -54,19 +54,6 @@ $docs-collapse-breakpoint: 1024px;
         }
     }
 
-    @media (width > #{$docs-toc-breakpoint}) {
-        &:has(> .parlour-docs-layout__toc) {
-            grid-template-columns: minmax(0, 1fr) var(--parlour-docs-toc-width);
-        }
-
-        &:has(> .parlour-docs-layout__sidebar):has(> .parlour-docs-layout__toc) {
-            grid-template-columns:
-                var(--parlour-docs-sidebar-width)
-                minmax(0, 1fr)
-                var(--parlour-docs-toc-width);
-        }
-    }
-
     &--sidebar-small {
         --parlour-docs-sidebar-width: var(--parlour--layout-sidebar-small);
     }
@@ -102,19 +89,47 @@ $docs-collapse-breakpoint: 1024px;
     display: none;
     padding: var(--parlour-docs-sidebar-padding);
     font-size: var(--parlour--font-size-small);
-
-    @media (width > #{$docs-toc-breakpoint}) {
-        display: block;
-        align-self: stretch;
-        border-left: var(--parlour-docs-divider);
-    }
 }
 
-// A collapsible DocsToc at the top of the article repeats the Toc column's links, so it steps aside
-// once the column shows
+// Once there's room, a Toc inside Main turns Main into a grid of its own: the bar spans the full
+// width, with the content and footer in a column beside the Toc underneath. Main stretches to the
+// row's height so the Toc's divider runs the length of the page, and the content row takes up any
+// extra so the footer stays at the bottom.
 @media (width > #{$docs-toc-breakpoint}) {
-    .parlour-docs-layout:has(> .parlour-docs-layout__toc) .parlour-docs-toc--collapsible {
-        display: none;
+    .parlour-docs-layout__main:has(> .parlour-docs-layout__toc) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--parlour-docs-toc-width);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            'bar bar'
+            'content toc'
+            'footer toc';
+        align-self: stretch;
+
+        > .parlour-docs-layout__bar {
+            grid-area: bar;
+        }
+
+        > .parlour-docs-layout__content {
+            grid-area: content;
+        }
+
+        > .parlour-docs-layout__footer {
+            grid-area: footer;
+        }
+
+        > .parlour-docs-layout__toc {
+            grid-area: toc;
+            display: block;
+            align-self: stretch;
+            border-left: var(--parlour-docs-divider);
+        }
+
+        // A collapsible DocsToc at the top of the article repeats the Toc column's links, so it
+        // steps aside once the column shows
+        .parlour-docs-toc--collapsible {
+            display: none;
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 import { DocsLayoutSticky, stickyStyle, type DocsLayoutStickyProps } from './DocsLayoutSticky';
 
 export interface DocsLayoutTocProps
-    extends React.HTMLAttributes<HTMLElement>, DocsLayoutStickyProps {
+    extends React.HTMLAttributes<HTMLDivElement>, DocsLayoutStickyProps {
     children: React.ReactNode;
 }
 
@@ -11,22 +11,18 @@ export const DocsLayoutToc = ({
     topSpace,
     className,
     style,
-    'aria-label': ariaLabel = 'On this page',
     ...rest
 }: DocsLayoutTocProps) => {
     const rootClasses = ['parlour-docs-layout__toc', className].filter(Boolean).join(' ');
 
+    // A plain <div>: it sits inside <main>, where an <aside> would be a nested landmark. The
+    // DocsToc inside is the "On this page" navigation landmark.
     return (
-        <aside
-            className={rootClasses}
-            aria-label={ariaLabel}
-            style={stickyStyle(topSpace, style)}
-            {...rest}
-        >
+        <div className={rootClasses} style={stickyStyle(topSpace, style)} {...rest}>
             <DocsLayoutSticky isSticky={isSticky}>
                 <div className="parlour-docs-layout__stack">{children}</div>
             </DocsLayoutSticky>
-        </aside>
+        </div>
     );
 };
 
