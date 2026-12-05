@@ -49,6 +49,27 @@ A chapter works out its state from its items:
 
 This reads the `DocsNav.Item` children directly. Items wrapped in your own component can't be read, so pass the props instead.
 
+### Simple variant
+
+Pass `variant="simple"` when your site doesn't track what's been read. The current page gets a filled accent circle, every other page the dashed circle, and `status="read"` is drawn as unread. Chapters still open on the current page.
+
+### External links
+
+`external` on `DocsNav.Item` links to another site. It renders a plain `<a>` rather than your router's link, adds a ↗ after the title, and tells screen readers the host, as in "Writing (example.com)". An external item is never current, and `progress="auto"` doesn't count it.
+
+```tsx
+<DocsNav variant="simple">
+    <DocsNav.Chapter title="Start here">
+        <DocsNav.Item href="/" status="current">
+            Overview
+        </DocsNav.Item>
+        <DocsNav.Item href="https://example.com" external>
+            Writing
+        </DocsNav.Item>
+    </DocsNav.Chapter>
+</DocsNav>
+```
+
 `DocsNav` also brings the current page's link into view in a long nav: when the sidebar or a collapsed panel scrolls on its own and the link is outside it, that box scrolls to centre it. The page itself never moves. Pass `scrollToCurrent={false}` to turn this off.
 
 ## Examples
@@ -59,7 +80,7 @@ This reads the `DocsNav.Item` children directly. Items wrapped in your own compo
 <ControlTabs
     of={DocsNavStories.Playground}
     tabs={[
-        { label: 'DocsNav', include: ['label', 'showToggleAll'] },
+        { label: 'DocsNav', include: ['label', 'showToggleAll', 'variant'] },
         {
             label: 'DocsNav.Chapter',
             include: ['isOpen', 'isCurrent', 'showPrefix', 'showProgress'],
@@ -73,6 +94,12 @@ This reads the `DocsNav.Item` children directly. Items wrapped in your own compo
 Chapters with only a title. With no `prefix` or `progress`, the title starts at the left edge and nothing is reserved for them.
 
 <Canvas of={DocsNavStories.Minimal} />
+
+### Simple
+
+`variant="simple"` with an external link and a title long enough to wrap. The icon stays on the first line.
+
+<Canvas of={DocsNavStories.Simple} />
 
 ### Reading progress
 
@@ -93,6 +120,7 @@ The nav under a `DocsSearch` in `DocsLayout.Sidebar`.
 | Class                                | When applied                                                      |
 | ------------------------------------ | ----------------------------------------------------------------- |
 | `parlour-docs-nav`                   | Always — on the `<nav>`                                           |
+| `parlour-docs-nav--{variant}`        | Always — `progress` (default) or `simple`                         |
 | `parlour-docs-nav__toggle-all`       | Unless `showToggleAll={false}` — the expand / collapse all button |
 | `parlour-docs-nav__chapters`         | Always — the list of chapters                                     |
 | `parlour-docs-nav__chapter`          | Always — each chapter's `<details>`                               |
@@ -105,6 +133,8 @@ The nav under a `DocsSearch` in `DocsLayout.Sidebar`.
 | `parlour-docs-nav__items`            | Always — the chapter's list of pages                              |
 | `parlour-docs-nav__item`             | Always — each page link                                           |
 | `parlour-docs-nav__item--{status}`   | The item's `status`: `read`, `current` or `unread` (default)      |
+| `parlour-docs-nav__item--external`   | `external` on `DocsNav.Item`                                      |
+| `parlour-docs-nav__external`         | `external` — the ↗ after the title                                |
 | `parlour-docs-nav__icon`             | Always — the status icon, sized to the text                       |
 | `sr-only`                            | `status="read"`; the progress label alongside `progress`          |
 
@@ -117,7 +147,7 @@ The item rules are scoped under `.parlour-docs-nav` so they win over the bold, u
 | `--parlour--color-neutral-200`          | Lines between chapters; current and hovered item background                    |
 | `--parlour--color-neutral-300`          | Rule beside a chapter's pages                                                  |
 | `--parlour--color-neutral-500`          | Dashed ring for unread pages                                                   |
-| `--parlour--color-neutral-600`          | Prefix and chevron                                                             |
+| `--parlour--color-neutral-600`          | Prefix, chevron and the external link arrow                                    |
 | `--parlour--color-neutral-700`          | Progress text; expand / collapse all button                                    |
 | `--parlour--color-accent-primary`       | Prefix of the current chapter; read icon; hovered expand / collapse all button |
 | `--parlour--color-black`                | Item text, current icon, focus outlines                                        |
@@ -145,6 +175,7 @@ Line and outline widths (`1px`, `2px`) and the icons' SVG stroke widths are raw 
 - Each chapter is a native `<details>`/`<summary>`. Tab reaches the summary, and Enter or Space opens or closes the chapter. Screen readers announce whether it's expanded.
 - The expand / collapse all button is a plain `<button>` whose text says what it will do. It needs JavaScript, which is why `DocsNav` renders it as its own client component; the chapters themselves work without it.
 - The current page's link has `aria-current="page"`.
+- External items add visually hidden text naming the host, and their ↗ is `aria-hidden`.
 - Read pages add visually hidden "(read)" text, so the state isn't carried by the icon's colour or shape alone. Current pages are announced through `aria-current`. Every status icon is `aria-hidden`.
 - With `progress="auto"`, screen readers hear "2 of 11 read" rather than "2/11". Other visible progress is read as written unless you pass `progressLabel`, which screen readers hear instead.
 - Item links come from [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs), so they use your router's link component. That makes `DocsNav.Item` a client component.

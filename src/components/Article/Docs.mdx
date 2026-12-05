@@ -53,6 +53,22 @@ When `content` is provided, the component renders via `dangerouslySetInnerHTML`.
 
 <Canvas of={ArticleStories.ContentProp} />
 
+### Links in an HTML string
+
+Links in a `content` string are plain anchors, so clicking one reloads the page in an app with a client-side router. Give [`LinkProvider`](?path=/docs/components-utilities-linkprovider--docs) a `navigate` function and `Article` passes it the path of any site-relative link (`/docs/install`) that's clicked, instead of letting the browser load it. Links to other sites, `#` links, links with a `target` or `download`, and clicks with a modifier key or the middle button behave as normal.
+
+```tsx
+const navigate = useNavigate();
+
+<LinkProvider component={RouterLink} navigate={navigate}>
+    <Article content={html} />
+</LinkProvider>;
+```
+
+Click the internal link below: the story's `navigate` shows the path rather than leaving the page.
+
+<Canvas of={ArticleStories.InternalLinks} />
+
 ## Content modes
 
 | Mode         | How                                | When                           |
@@ -74,4 +90,5 @@ None. `Article` has no stylesheet of its own.
 
 - `<article>` is a landmark element. Screen readers expose it as a distinct region users can navigate to directly.
 - A page should only contain one primary `<article>` for the main content. Multiple articles (e.g. a news feed) are valid but each should have a discernible heading so screen reader landmark navigation is meaningful.
+- Links handed to `navigate` are still real `<a href>` elements, so they can be focused, opened in a new tab and read as links. Only the primary click is taken over.
 - When using the `content` prop, ensure the HTML string comes from a trusted, sanitised source — `dangerouslySetInnerHTML` bypasses React's XSS protections entirely.

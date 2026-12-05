@@ -17,6 +17,26 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `Badge`, a short mono uppercase status label in a pill, with `color` (`neutral`, `info`, `success`, `warning`, `error`) and an outlined style with `isOutline`.
+
+_Added_ `variant="simple"` on `DocsNav`, for sites that don't track what's been read: the current page gets a filled accent circle and every other page a dashed one.
+
+_Added_ `external` on `DocsNav.Item`, for links to another site. It renders a plain `<a>` with a ↗ and the host for screen readers, is never current, and isn't counted by `progress="auto"`.
+
+_Added_ `auto` and `selector` on `DocsToc`, to build the list from the `h2[id]` and `h3[id]` headings in the article beside it, kept up to date as the content changes. Below two headings it hides, and `DocsLayout` closes up the Toc column, the dropdown and an otherwise empty bar.
+
+_Added_ `headingId` on `SectionHeader`, to put an `id` on the heading itself rather than the `<header>`.
+
+_Added_ `navigate` on `LinkProvider`, and `useLinkNavigate`. With it, site-relative links inside an `Article`'s HTML string change page through your router instead of reloading.
+
+_Added_ `onSearch` and `value` on `DocsSearch`, to handle a search in your app instead of loading the `action` URL, and to keep the field's text in step with the current query.
+
+_Changed_ `Article` is now a client component, so it can hand links to `LinkProvider`'s `navigate`.
+
+_Fixed_ `DocsNav` status icons now line up with the first line of a title that wraps, instead of its middle.
+
+_Fixed_ `DocsLayout.TocDropdown` stays at the end of `DocsLayout.Bar` when it's the bar's only child, so there's no need for a placeholder before it.
+
 ## [0.5.0] - 2026-12-05
 
 _Added_ `Icon`, a set of interface icons (`sidebar`, `menu`, `close`, `chevron-down`, `expand`, `collapse`, `search`, `arrow-left`, `arrow-right`) drawn in the text colour at the text size. DocsLayout, DocsNav and DocsSearch use it in place of their own inline SVGs.

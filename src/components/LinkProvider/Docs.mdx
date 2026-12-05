@@ -11,7 +11,7 @@ Replaces the plain `<a>` that Parlour's link-rendering components use with your 
 
 - Wrap your app once, near the root, when it uses a router with its own link component — Next.js, React Router or similar — so Parlour's links get client-side navigation and prefetching.
 - Leave it out on sites without a client-side router. Without a provider, every link is a standard `<a>`.
-- It only changes the links Parlour renders — `Button` with an `href`, and `SiteHeader` — plus your own components that read it with `useLinkContext`. Other links on the page are untouched.
+- It only changes the links Parlour renders — `Button` with an `href`, `SiteHeader`, and with `navigate` the links in an `Article`'s HTML — plus your own components that read it with `useLinkContext`. Other links on the page are untouched.
 
 ## Import
 
@@ -58,6 +58,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 Then wrap the root layout's children in `<Providers>`. The [Next.js guide](?path=/docs/overview-getting-started-next-js--docs) has the full setup, including the Pages Router.
 
+### Links in HTML strings
+
+Some links aren't rendered by React, such as those inside an [`Article`](?path=/docs/components-layout-article--docs)'s `content` string. Pass `navigate` too, and `Article` calls it with the path of a clicked site-relative link instead of letting the page reload:
+
+```tsx
+import { useNavigate } from 'react-router-dom';
+
+function Providers({ children }: { children: React.ReactNode }) {
+    const navigate = useNavigate();
+
+    return (
+        <LinkProvider component={RouterLink} navigate={navigate}>
+            {children}
+        </LinkProvider>
+    );
+}
+```
+
+In Next.js, pass `router.push` from `useRouter()`. Read it in your own components with `useLinkNavigate`, from the same entry point as `useLinkContext`.
+
 ### Your own components
 
 To give a component of your own the same behaviour, read the link component with `useLinkContext` instead of hardcoding `<a>`. It's exported from the `LinkProvider` entry point, not the package root. The hook reads React context, so in the Next.js App Router the file needs a `'use client'` directive, as Parlour's own link components have:
@@ -99,9 +119,10 @@ The `MockRouterLink` in this story adds a `data-mock-router` attribute. Inspect 
 | Prop        | Type            | Description                                         |
 | ----------- | --------------- | --------------------------------------------------- |
 | `component` | `LinkComponent` | Required — the component to render instead of `<a>` |
+| `navigate`  | `LinkNavigate`  | Optional — navigates to a path without a page load  |
 | `children`  | `ReactNode`     | Required — the part of the tree that uses it        |
 
-`LinkComponent` is `ComponentType<ComponentProps<'a'>>`: any component that takes the props of an `<a>`.
+`LinkComponent` is `ComponentType<ComponentProps<'a'>>`: any component that takes the props of an `<a>`. `LinkNavigate` is `(href: string) => void`.
 
 ## CSS classes
 

@@ -45,6 +45,9 @@ import { SectionHeader } from '@troychaplin/parlour-ui';
     description={<>A folder structure for <code>theme.json</code> that survives core updates.</>}
 />
 
+// An id on the heading itself, for links and DocsToc
+<SectionHeader title="Shipped and maintained." headingId="released" />
+
 // A heavier rule, or none
 <SectionHeader title="Things I ship." divider={2} />
 <SectionHeader title="Things I ship." divider={0} />
@@ -79,6 +82,12 @@ The paragraph stops at the content width (768px), so it stays a comfortable line
 Without `prefix`, the header renders just the title and the divider.
 
 <Canvas of={SectionHeaderStories.TitleOnly} />
+
+### Heading id
+
+`headingId` puts an `id` on the heading element. Use it for `#released` links and for [`DocsToc`](?path=/docs/components-navigation-docs-toc--docs), which lists headings with an `id`. An `id` passed as `id` lands on the `<header>` instead, like any other attribute.
+
+<Canvas of={SectionHeaderStories.WithHeadingId} />
 
 ### Sizes
 
@@ -167,4 +176,5 @@ The eyebrow's `letter-spacing` (`0.1em`), the title's `letter-spacing` (`-2px`, 
 - The description is a plain paragraph after the heading, so it's read in order after the title and isn't part of the heading's name. Its colour, `--parlour--color-neutral-800`, and `--parlour--color-neutral-200` in dark and medium Containers, both pass WCAG AA.
 - Some screen readers read the `·` separator aloud, as "dot" or "middle dot".
 - The divider is a border rather than an element, so it isn't announced.
+- With `headingId`, a link to `#id` lands on the heading itself, so screen readers start reading at the title.
 - The eyebrow color, `--parlour--color-neutral-600`, has a contrast of about 4.9:1 on the light `Container` background (`--parlour--color-neutral-200`) and more on white, which passes WCAG AA for small text. In dark and medium Containers it switches to `--parlour--color-neutral-300`.

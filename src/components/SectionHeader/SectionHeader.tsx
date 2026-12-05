@@ -12,6 +12,7 @@ export interface SectionHeaderProps extends Omit<
     className?: string;
     prefix?: string;
     title?: string;
+    headingId?: string;
     description?: React.ReactNode;
     level?: 1 | 2 | 3 | 4;
     size?: 'small' | 'medium' | 'large' | 'x-large';
@@ -23,6 +24,7 @@ export const SectionHeader = ({
     className,
     prefix,
     title,
+    headingId,
     description,
     level = 2,
     size = 'medium',
@@ -44,7 +46,11 @@ export const SectionHeader = ({
     return (
         <header className={rootClasses} {...rest}>
             {prefix && <p className="parlour-section-header__prefix">{prefix}</p>}
-            {title && <Heading className="parlour-section-header__title">{title}</Heading>}
+            {title && (
+                <Heading id={headingId} className="parlour-section-header__title">
+                    {title}
+                </Heading>
+            )}
             {description && <p className="parlour-section-header__description">{description}</p>}
         </header>
     );

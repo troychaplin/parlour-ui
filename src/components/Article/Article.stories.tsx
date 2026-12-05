@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Article } from './Article';
 import { Main } from '../Main/Main';
 import { Container } from '../Container/Container';
+import { LinkProvider, type LinkComponent } from '../LinkProvider';
 import { ArticleData as data } from '../../data/ArticleData';
 import { MultiParagraph } from '../../data/SampleContent';
 
@@ -48,5 +49,24 @@ export const ContentProp: Story = {
                 <Article {...args} />
             </Container>
         </Main>
+    ),
+};
+
+// eslint-disable-next-line jsx-a11y/anchor-has-content -- children flows through {...props}
+const PlainLink: LinkComponent = (props) => <a {...props} />;
+
+// Shows the path it was given instead of leaving the story
+const showPath = (href: string) => window.alert(`navigate("${href}")`);
+
+const internalLinks = `
+<h2 id="links">Links in an HTML string</h2>
+<p>Read the <a href="/docs/install">install guide</a>, jump to <a href="#links">this section</a>, or visit <a href="https://example.com">another site</a>.</p>
+`;
+
+export const InternalLinks: Story = {
+    render: () => (
+        <LinkProvider component={PlainLink} navigate={showPath}>
+            <Article content={internalLinks} />
+        </LinkProvider>
     ),
 };

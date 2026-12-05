@@ -1,14 +1,69 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { useLinkNavigate } from '../LinkProvider/useLinkContext';
 
 export interface ArticleProps {
     children?: React.ReactNode;
     content?: string;
 }
 
-export const Article = ({ children, content }: ArticleProps) => {
-    if (content) {
-        return <article dangerouslySetInnerHTML={{ __html: content }} />;
+// The site-relative path a click on this link should navigate to, or undefined when the browser
+// should handle it: a modified or non-primary click, a link opening elsewhere or downloading, or
+// one to another site
+const internalPath = (event: MouseEvent, anchor: HTMLAnchorElement) => {
+    const href = anchor.getAttribute('href');
+
+    if (
+        !href ||
+        !href.startsWith('/') ||
+        href.startsWith('//') ||
+        (anchor.target && anchor.target !== '_self') ||
+        anchor.hasAttribute('download') ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return undefined;
     }
 
-    return <article>{children}</article>;
+    return href;
+};
+
+export const Article = ({ children, content }: ArticleProps) => {
+    const ref = useRef<HTMLElement>(null);
+    const navigate = useLinkNavigate();
+
+    // With a navigate function from LinkProvider, site-relative links inside the article, such as
+    // those in a Markdown or CMS string, change page without a reload
+    useEffect(() => {
+        const article = ref.current;
+
+        if (!article || !navigate) {
+            return undefined;
+        }
+
+        const onClick = (event: MouseEvent) => {
+            const anchor = (event.target as Element | null)?.closest('a');
+            const path = anchor && article.contains(anchor) && internalPath(event, anchor);
+
+            if (path) {
+                event.preventDefault();
+                navigate(path);
+            }
+        };
+
+        article.addEventListener('click', onClick);
+
+        return () => article.removeEventListener('click', onClick);
+    }, [navigate]);
+
+    if (content) {
+        return <article ref={ref} dangerouslySetInnerHTML={{ __html: content }} />;
+    }
+
+    return <article ref={ref}>{children}</article>;
 };

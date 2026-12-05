@@ -30,6 +30,14 @@ import { DocsSearch } from '@troychaplin/parlour-ui';
 
 // On the results page, showing the current query
 <DocsSearch action="/docs/search" defaultValue={query} />
+
+// In a client-side app: route to the results yourself, and keep the field in step with the URL
+<DocsSearch
+    action="/search"
+    name="q"
+    value={searchParams.get('q') ?? ''}
+    onSearch={(query) => navigate(`/search?q=${encodeURIComponent(query)}`)}
+/>
 ```
 
 ## Examples
@@ -50,6 +58,14 @@ import { DocsSearch } from '@troychaplin/parlour-ui';
 `defaultValue` fills in the field, for example with the current query on a results page. `label` names the field for screen readers.
 
 <Canvas of={DocsSearchStories.Prefilled} />
+
+### Searching in your app
+
+`onSearch` receives the trimmed query when the reader presses Enter, and stops the browser loading the `action` URL. Use it to route to your results page without a reload. Keep `action`, so the form still works before JavaScript loads. If you also pass `onSubmit`, it runs first, and calling `preventDefault` there stops `onSearch` too.
+
+`value` sets the field's text and replaces it whenever `value` changes, such as when the reader moves to another results page or back. Between changes they can type freely, so you don't need an `onChange`.
+
+<Canvas of={DocsSearchStories.WithOnSearch} />
 
 ## CSS classes
 
@@ -95,4 +111,4 @@ The border and outline widths (`1px`, `2px`) and the hint's `line-height: 1` are
 - The label wraps the whole field, so clicking anywhere in the box focuses the input.
 - There's no submit button: pressing Enter in the field submits the form, which is standard for a single search field.
 - The magnifier icon and the shortcut hint are `aria-hidden`. With `shortcutKey`, the shortcut is an extra way in, not the only one: the field stays in the Tab order. Pick a key the browser and screen readers don't already use with ⌘ or Ctrl; `k` is the common choice.
-- `shortcutKey` needs JavaScript, so `DocsSearch` is a client component.
+- `shortcutKey` and `onSearch` need JavaScript, so `DocsSearch` is a client component. Without it, the form still submits to `action`.

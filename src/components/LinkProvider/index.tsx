@@ -1,17 +1,20 @@
 'use client';
 
 import { FC, ReactNode } from 'react';
-import { LinkContext, LinkComponent } from './LinkContext';
+import { LinkContext, LinkNavigateContext, LinkComponent, LinkNavigate } from './LinkContext';
 
 export interface LinkProviderProps {
     component: LinkComponent;
+    navigate?: LinkNavigate;
     children: ReactNode;
 }
 
-export const LinkProvider: FC<LinkProviderProps> = ({ component, children }) => (
-    <LinkContext.Provider value={component}>{children}</LinkContext.Provider>
+export const LinkProvider: FC<LinkProviderProps> = ({ component, navigate, children }) => (
+    <LinkContext.Provider value={component}>
+        <LinkNavigateContext.Provider value={navigate}>{children}</LinkNavigateContext.Provider>
+    </LinkContext.Provider>
 );
 
-export { useLinkContext } from './useLinkContext';
+export { useLinkContext, useLinkNavigate } from './useLinkContext';
 export { LinkContext } from './LinkContext';
-export type { LinkComponent } from './LinkContext';
+export type { LinkComponent, LinkNavigate } from './LinkContext';

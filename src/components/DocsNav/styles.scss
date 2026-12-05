@@ -115,7 +115,8 @@
 // stylesheets load in. They would otherwise make every item bold and underline it on hover.
 .parlour-docs-nav .parlour-docs-nav__item {
     display: flex;
-    align-items: center;
+    // Top-aligned, so the icon sits on the first line when a title wraps
+    align-items: flex-start;
     gap: var(--parlour--spacing-x-small);
     padding: var(--parlour--spacing-x-small) var(--parlour--spacing-x-small);
     border-radius: var(--parlour--radius-sm);
@@ -142,11 +143,17 @@
     font-weight: var(--parlour--font-weight-medium);
 }
 
-// Status icons, sized to the item's text
+// Status icons, sized to the item's text and centred on its first line
 .parlour-docs-nav__icon {
     flex: none;
     width: 1em;
     height: 1em;
+    margin-block-start: calc((1lh - 1em) / 2);
+}
+
+// The arrow after an external item's title
+.parlour-docs-nav__external {
+    color: var(--parlour--color-neutral-600);
 }
 
 .parlour-docs-nav__icon-fill {

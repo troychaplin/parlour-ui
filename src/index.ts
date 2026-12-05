@@ -41,6 +41,7 @@ export { GridGroup, type GridGroupProps } from './components/GridGroup/GridGroup
 export { Container, type ContainerProps } from './components/Container/Container';
 
 // Elements
+export { Badge, type BadgeProps } from './components/Badge';
 export { BrandIcon, type BrandIconProps } from './components/BrandIcon/BrandIcon';
 export { brandIcons, type BrandIconName } from './components/BrandIcon/brandIcons';
 export { Button, type ButtonProps } from './components/Button/Button';

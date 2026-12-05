@@ -52,6 +52,7 @@ export const Playground: Story = {
     args: {
         label: 'Chapters',
         showToggleAll: true,
+        variant: 'progress',
         chapterIsOpen: true,
         chapterIsCurrent: true,
         showPrefix: true,
@@ -59,6 +60,10 @@ export const Playground: Story = {
         itemStatus: 'unread',
     },
     argTypes: {
+        variant: {
+            control: 'inline-radio',
+            options: ['progress', 'simple'],
+        },
         chapterIsOpen: {
             name: 'isOpen',
             description: '`isOpen` on DocsNav.Chapter',
@@ -90,7 +95,7 @@ export const Playground: Story = {
         },
     },
     render: (args) => (
-        <DocsNav label={args.label} showToggleAll={args.showToggleAll}>
+        <DocsNav label={args.label} showToggleAll={args.showToggleAll} variant={args.variant}>
             <DocsNav.Chapter
                 title="Blocks"
                 prefix={args.showPrefix ? '01' : undefined}
@@ -124,6 +129,28 @@ export const Minimal: Story = {
             </DocsNav.Chapter>
             <DocsNav.Chapter title="Guides">
                 <DocsNav.Item href="#theming">Theming</DocsNav.Item>
+            </DocsNav.Chapter>
+        </DocsNav>
+    ),
+};
+
+export const Simple: Story = {
+    render: () => (
+        <DocsNav variant="simple" showToggleAll={false}>
+            <DocsNav.Chapter prefix="00" title="Start here">
+                <DocsNav.Item href="#overview" status="current">
+                    Overview
+                </DocsNav.Item>
+                <DocsNav.Item href="#about">About</DocsNav.Item>
+                <DocsNav.Item href="https://example.com/writing" external>
+                    Writing
+                </DocsNav.Item>
+            </DocsNav.Chapter>
+            <DocsNav.Chapter prefix="01" title="Projects">
+                <DocsNav.Item href="#checks">
+                    Block Accessibility Checks and the validation API
+                </DocsNav.Item>
+                <DocsNav.Item href="#finder">Block Finder</DocsNav.Item>
             </DocsNav.Chapter>
         </DocsNav>
     ),

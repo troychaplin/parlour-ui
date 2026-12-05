@@ -21,12 +21,16 @@ interface ItemSummary {
 }
 
 // Reads the status of each DocsNav.Item passed directly as a child (anything with an `href`).
-// Items wrapped in other components can't be seen here; pass isOpen, isCurrent and progress
-// yourself for those.
+// External items link off the site, so they're never current and aren't counted. Items wrapped in
+// other components can't be seen here; pass isOpen, isCurrent and progress yourself for those.
 const summarizeItems = (children: React.ReactNode): ItemSummary =>
     Children.toArray(children).reduce<ItemSummary>(
         (summary, child) => {
-            if (!isValidElement<{ href?: string; status?: string }>(child) || !child.props.href) {
+            if (
+                !isValidElement<{ href?: string; status?: string; external?: boolean }>(child) ||
+                !child.props.href ||
+                child.props.external
+            ) {
                 return summary;
             }
 

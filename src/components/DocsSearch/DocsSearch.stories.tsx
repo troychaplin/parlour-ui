@@ -46,3 +46,11 @@ export const Prefilled: Story = {
         label: 'Search Glyph Blocks',
     },
 };
+
+export const WithOnSearch: Story = {
+    args: {
+        action: '/docs/search',
+        placeholder: 'Type and press Enter',
+        onSearch: (query: string) => window.alert(`onSearch("${query}")`),
+    },
+};

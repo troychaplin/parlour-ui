@@ -1,0 +1,52 @@
+// A short status label: mono, uppercase, in a pill. `--parlour-badge-color` is the colour's fill,
+// and the text colour is picked per colour so it keeps its contrast.
+.parlour-badge {
+    --parlour-badge-color: var(--parlour--color-neutral-200);
+    --parlour-badge-text: var(--parlour--color-neutral-900);
+
+    display: inline-block;
+    padding: 0 var(--parlour--spacing-x-small);
+    border: 1px solid var(--parlour-badge-color);
+    border-radius: var(--parlour--radius-full);
+    background-color: var(--parlour-badge-color);
+    color: var(--parlour-badge-text);
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: var(--parlour--font-size-x-small);
+    font-weight: var(--parlour--font-weight-medium);
+    line-height: var(--parlour--line-height-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.parlour-badge--info {
+    --parlour-badge-color: var(--parlour--color-info);
+    --parlour-badge-text: var(--parlour--color-white);
+}
+
+.parlour-badge--success {
+    --parlour-badge-color: var(--parlour--color-success);
+    --parlour-badge-text: var(--parlour--color-black);
+}
+
+.parlour-badge--warning {
+    --parlour-badge-color: var(--parlour--color-warning);
+    --parlour-badge-text: var(--parlour--color-black);
+}
+
+.parlour-badge--error {
+    --parlour-badge-color: var(--parlour--color-error);
+    --parlour-badge-text: var(--parlour--color-white);
+}
+
+.parlour-badge--neutral.parlour-badge--outline {
+    --parlour-badge-color: var(--parlour--color-neutral-500);
+}
+
+// The colour moves to the border, a thicker one so it reads, and the text keeps the page's own
+// colour, since the lighter status colours are too pale for text
+.parlour-badge--outline {
+    border-width: 2px;
+    background-color: transparent;
+    color: inherit;
+}

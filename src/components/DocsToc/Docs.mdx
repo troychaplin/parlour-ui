@@ -45,6 +45,20 @@ const items: DocsTocItem[] = [
 
 Each `href` points at a heading's `id`. Build the list from the same data that renders the headings, so the two can't drift.
 
+### Building the list from the page
+
+When the headings come from content you don't hold as data, such as rendered Markdown, pass `auto` instead of `items`:
+
+```tsx
+<DocsLayout.Toc isSticky>
+    <DocsToc auto />
+</DocsLayout.Toc>
+```
+
+It collects every `h2[id]` and `h3[id]` in the `DocsLayout.Content` beside it (or the page's `<main>` outside a `DocsLayout`) and updates when that content changes, such as on a client-side route change. Pass `selector` to collect other elements. A heading's `data-toc-label` replaces its text in the list. Below two headings the list is hidden, and `DocsLayout` closes up the column and dropdown around it. [See it in DocsLayout](?path=/docs/components-layout-docs-layout--docs).
+
+The list is read in the browser, so a server-rendered page sends it hidden and fills it in on load. Pass `items` when the list must be in the HTML.
+
 ## Examples
 
 ### Default
@@ -62,7 +76,7 @@ Scroll the article: the link for the section that has passed the top quarter of 
 
 | Class                             | When applied                                                   |
 | --------------------------------- | -------------------------------------------------------------- |
-| `parlour-docs-toc`                | Always — on the `<nav>`                                        |
+| `parlour-docs-toc`                | Always — on the `<nav>`, which is `hidden` when empty          |
 | `parlour-docs-toc__title`         | Always — the `<p>` title                                       |
 | `parlour-docs-toc__list`          | Always — the list of links                                     |
 | `parlour-docs-toc__item`          | Always — each `<li>`                                           |

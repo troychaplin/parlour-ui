@@ -315,6 +315,26 @@ export const TocDropdown: Story = {
     ),
 };
 
+// No breadcrumb, so the dropdown is the bar's only child, and DocsToc builds its own list
+export const AutoToc: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar isSticky>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main>
+                <DocsLayout.Bar isSticky>
+                    <DocsLayout.TocDropdown>
+                        <DocsToc auto />
+                    </DocsLayout.TocDropdown>
+                </DocsLayout.Bar>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+                <DocsLayout.Toc isSticky>
+                    <DocsToc auto />
+                </DocsLayout.Toc>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
 export const WithFooter: Story = {
     render: () => (
         <DocsLayout>

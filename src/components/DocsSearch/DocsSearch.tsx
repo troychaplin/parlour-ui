@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon/Icon';
 import './styles.scss';
 
@@ -12,6 +12,8 @@ export interface DocsSearchProps extends Omit<React.FormHTMLAttributes<HTMLFormE
     shortcutHint?: string;
     shortcutKey?: string;
     defaultValue?: string;
+    value?: string;
+    onSearch?: (query: string) => void;
 }
 
 export const DocsSearch = ({
@@ -22,10 +24,36 @@ export const DocsSearch = ({
     shortcutHint,
     shortcutKey,
     defaultValue,
+    value,
+    onSearch,
+    onSubmit,
     className,
     ...rest
 }: DocsSearchProps) => {
     const inputRef = useRef<HTMLInputElement>(null);
+    const [text, setText] = useState(value ?? defaultValue ?? '');
+    const [lastValue, setLastValue] = useState(value);
+
+    // A new `value`, such as the query in the URL after a search, replaces whatever is in the
+    // field. Between changes the reader types freely.
+    if (value !== lastValue) {
+        setLastValue(value);
+
+        if (value !== undefined) {
+            setText(value);
+        }
+    }
+
+    // With onSearch, the query goes to your code, such as a client-side route change, instead of
+    // the browser loading the action URL. Your own onSubmit runs first and can still cancel it.
+    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+        onSubmit?.(event);
+
+        if (onSearch && !event.defaultPrevented) {
+            event.preventDefault();
+            onSearch(text.trim());
+        }
+    };
     const rootClasses = ['parlour-docs-search', className].filter(Boolean).join(' ');
 
     // ⌘ or Ctrl plus `shortcutKey` focuses the field from anywhere on the page. In a collapsed
@@ -64,7 +92,14 @@ export const DocsSearch = ({
     }, [shortcutKey]);
 
     return (
-        <form className={rootClasses} role="search" method="get" action={action} {...rest}>
+        <form
+            className={rootClasses}
+            role="search"
+            method="get"
+            action={action}
+            onSubmit={handleSubmit}
+            {...rest}
+        >
             <label className="parlour-docs-search__field">
                 <span className="sr-only">{label}</span>
                 <Icon name="search" className="parlour-docs-search__icon" />
@@ -74,7 +109,8 @@ export const DocsSearch = ({
                     type="search"
                     name={name}
                     placeholder={placeholder}
-                    defaultValue={defaultValue}
+                    value={text}
+                    onChange={(event) => setText(event.target.value)}
                 />
                 {shortcutHint ? (
                     <kbd className="parlour-docs-search__hint" aria-hidden="true">

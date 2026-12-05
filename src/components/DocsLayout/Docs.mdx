@@ -127,6 +127,12 @@ Give the bar `isSticky` so the dropdown stays in reach as the reader scrolls. Wh
 
 <Canvas of={DocsLayoutStories.TocDropdown} />
 
+#### Built from the article
+
+Give each `DocsToc` `auto` and it reads the article's `h2` and `h3` headings that have an `id`, so you don't keep a second list. With fewer than two headings it hides, and the Toc column, the dropdown and a bar holding nothing else close up around it. The dropdown keeps to the bar's end even with no breadcrumb before it.
+
+<Canvas of={DocsLayoutStories.AutoToc} />
+
 ### Footer
 
 `DocsLayout.Footer` closes the article with a divider and a row spread to either end, for [`PrevNext`](?path=/docs/components-navigation-prev-next--docs) links or [`Pagination`](?path=/docs/components-navigation-pagination--docs).
@@ -188,7 +194,7 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `parlour-docs-layout__sticky`              | With `isSticky`, on the wrapper inside the sidebar or Toc                                                |
 | `parlour-docs-layout__sidebar--{collapse}` | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`        |
 | `parlour-docs-layout__menu-button`         | Always, on `DocsLayout.MenuButton`, an [`IconButton`](?path=/docs/components-elements-icon-button--docs) |
-| `parlour-docs-layout__toc-dropdown`        | Always, on `DocsLayout.TocDropdown`'s `Dropdown`; hidden above 1348px                                    |
+| `parlour-docs-layout__toc-dropdown`        | Always, on `DocsLayout.TocDropdown`'s `Dropdown`; hidden above 1348px, or when its `DocsToc` is hidden   |
 | `parlour-docs-layout__main`                | Always, on `DocsLayout.Main`'s `<main>`                                                                  |
 | `parlour-docs-layout__bar`                 | Always, on `DocsLayout.Bar`                                                                              |
 | `parlour-docs-layout__bar--sticky`         | `isSticky` on `DocsLayout.Bar`                                                                           |
@@ -198,7 +204,7 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                               |
 | `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                           |
 
-The grid picks its columns with `:has()`, from whether the sidebar is present, and `DocsLayout.Main` does the same for the Toc. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
+The grid picks its columns with `:has()`, from whether the sidebar is present, and `DocsLayout.Main` does the same for the Toc, splitting only when the Toc holds a visible `DocsToc`. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
 
 ## Design tokens
 

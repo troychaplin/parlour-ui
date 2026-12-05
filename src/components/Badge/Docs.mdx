@@ -1,0 +1,93 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label for a status or category, such as "Released" or "Beta": mono uppercase text in a pill, filled with one of five colours or outlined in it. Renders a `<span>`.
+
+## When to use
+
+- Mark the state of a project, release or item where it's listed or described, such as a status beside a project's title.
+- Keep the text to a word or two. A badge is a label, not a sentence.
+- Don't use it for actions; use a [`Button`](?path=/docs/components-elements-button--docs). It isn't a link and has no hover state.
+
+## Import
+
+```tsx
+import { Badge } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Neutral, the default
+<Badge>Draft</Badge>
+
+// A status colour
+<Badge color="success">Released</Badge>
+<Badge color="info">Beta</Badge>
+<Badge color="warning">Experimental</Badge>
+
+// Outlined: the colour moves to the border
+<Badge color="success" isOutline>Released</Badge>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={BadgeStories.Default} />
+<Controls of={BadgeStories.Default} />
+
+### Colours
+
+`color` takes `neutral` (default), `info`, `success`, `warning` or `error`. Each filled badge picks its text colour for contrast: black on success and warning, white on info and error.
+
+<Canvas of={BadgeStories.Colors} />
+
+### Outline
+
+`isOutline` draws the colour as a 2px border on a transparent background. The text takes the colour of the text around it, since the lighter status colours, like warning's yellow, are too pale to read as text.
+
+<Canvas of={BadgeStories.Outline} />
+
+## CSS classes
+
+| Class                    | When applied                                                              |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `parlour-badge`          | Always                                                                    |
+| `parlour-badge--{color}` | The `color`: `neutral` (default), `info`, `success`, `warning` or `error` |
+| `parlour-badge--outline` | `isOutline`                                                               |
+
+Each colour class sets two custom properties, `--parlour-badge-color` (the fill, or the border when outlined) and `--parlour-badge-text`. Set them on a badge to give it a colour of your own.
+
+## Design tokens
+
+| Token                                   | Controls                    |
+| --------------------------------------- | --------------------------- |
+| `--parlour--color-neutral-200`          | Neutral fill                |
+| `--parlour--color-neutral-500`          | Neutral outline border      |
+| `--parlour--color-neutral-900`          | Neutral text                |
+| `--parlour--color-info`                 | Info fill or border         |
+| `--parlour--color-success`              | Success fill or border      |
+| `--parlour--color-warning`              | Warning fill or border      |
+| `--parlour--color-error`                | Error fill or border        |
+| `--parlour--color-black`                | Text on success and warning |
+| `--parlour--color-white`                | Text on info and error      |
+| `--parlour--font-family-jetbrains-mono` | Text                        |
+| `--parlour--font-size-x-small`          | Text                        |
+| `--parlour--font-weight-medium`         | Text                        |
+| `--parlour--line-height-normal`         | Height of the pill          |
+| `--parlour--spacing-x-small`            | Side padding                |
+| `--parlour--radius-full`                | Pill shape                  |
+
+The border widths (`1px`, `2px` outlined) and the letter spacing (`0.04em`) are raw values.
+
+## Accessibility
+
+- A badge is plain text in a `<span>`, read in place with the text around it. It has no role of its own.
+- The text carries the meaning; the colour only backs it up. Write the status out ("Released", not a colour alone), so it reads the same to people who can't tell the colours apart.
+- Filled badges pair each colour with black or white text that passes WCAG AA. Outlined badges use the surrounding text colour, so they pass wherever that text does.
+- The capitals come from CSS, so write the text in normal case. Text typed in capitals can be spelled out letter by letter.

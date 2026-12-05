@@ -78,6 +78,14 @@ export const TitleOnly: Story = {
     },
 };
 
+export const WithHeadingId: Story = {
+    args: {
+        prefix: 'Released · 4',
+        title: 'Shipped and maintained.',
+        headingId: 'released',
+    },
+};
+
 export const Sizes: Story = {
     render: () => (
         <div>
