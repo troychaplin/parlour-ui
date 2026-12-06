@@ -7,6 +7,8 @@ import { SiteHeader } from '../SiteHeader/SiteHeader';
 import { SiteFooter } from '../SiteFooter/SiteFooter';
 import { SectionHeader } from '../SectionHeader/SectionHeader';
 import { CodeBlock } from '../CodeBlock/CodeBlock';
+import { Figure } from '../Figure/Figure';
+import { Article } from '../Article/Article';
 import { Breadcrumb } from '../Breadcrumb/Breadcrumb';
 import { DocsNav } from '../DocsNav/DocsNav';
 import { DocsSearch } from '../DocsSearch/DocsSearch';
@@ -134,7 +136,7 @@ export const Playground: Story = {
         sidebarTopSpace: 0,
         sidebarCollapse: 'dropdown',
         showBar: true,
-        contentWidth: 'alignwide',
+        contentWidth: 'aligncontent',
         showFooter: true,
         showToc: true,
     },
@@ -250,16 +252,53 @@ export const StickySidebar: Story = {
     ),
 };
 
-export const NarrowContent: Story = {
+// Blocks for the width stories: prose at the content width, a wide code block, a full-width image
+const widthBlocks = (
+    <>
+        <MultiParagraph count={2} />
+        <h2 id="wide">A wide block</h2>
+        <MultiParagraph count={1} />
+        <CodeBlock className="alignwide" code={CodeDataThemeJson} color="light" borderRadius="sm" />
+        <h2 id="full">A full-width block</h2>
+        <MultiParagraph count={1} />
+        <Figure maxWidth="alignfull" caption="Full width runs through the gutter to the edge">
+            <img
+                alt="Red rock cliffs above a canyon floor of scrub and boulders"
+                height="500"
+                src="https://picsum.photos/id/1016/1600/500"
+                width="1600"
+            />
+        </Figure>
+        <MultiParagraph count={1} />
+    </>
+);
+
+export const WideAndFullContent: Story = {
     render: () => (
-        <DocsLayout sidebarWidth="small">
+        <DocsLayout>
             <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
             <DocsLayout.Main>
                 <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
-                <DocsLayout.Content contentWidth="aligncontent">
-                    <h1>Narrow content</h1>
-                    <MultiParagraph count={2} />
-                    <CodeBlock code={CodeDataThemeJson} color="light" borderRadius="sm" />
+                <DocsLayout.Content>
+                    <h1>Wide and full content</h1>
+                    {widthBlocks}
+                </DocsLayout.Content>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
+export const WideAndFullInArticle: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main>
+                <DocsLayout.Bar>{sampleBreadcrumb}</DocsLayout.Bar>
+                <DocsLayout.Content>
+                    <Article isConstrained>
+                        <h1>Wide and full in an article</h1>
+                        {widthBlocks}
+                    </Article>
                 </DocsLayout.Content>
             </DocsLayout.Main>
         </DocsLayout>

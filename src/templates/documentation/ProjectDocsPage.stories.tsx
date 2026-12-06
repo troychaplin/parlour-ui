@@ -44,7 +44,7 @@ export const ProjectDocsPage: Story = {
                 title="API overview"
                 description="How checks are registered, run and reported, and where your own code hooks in."
             />
-            <Article>
+            <Article isConstrained>
                 <MultiParagraph count={1} />
                 <h2 id="concepts">Concepts</h2>
                 <MultiParagraph count={2} />

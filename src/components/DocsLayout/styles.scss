@@ -323,8 +323,11 @@ $docs-collapse-breakpoint: 1024px;
     padding-block: var(--parlour-docs-content-padding-block);
 }
 
-// Left-aligned, not centred, so the column starts on the same line as the bar
+// The flow spans the column, and its children line up on its left edge, level with the bar.
+// `contentWidth` sets how wide they are by default.
 .parlour-docs-layout__flow {
+    --parlour-docs-content-width: var(--parlour--layout-content-size);
+
     margin-inline: 0;
 
     > :first-child {
@@ -333,6 +336,58 @@ $docs-collapse-breakpoint: 1024px;
 
     > :last-child {
         margin-bottom: 0;
+    }
+
+    &--alignsmall {
+        --parlour-docs-content-width: var(--parlour--layout-small-size);
+    }
+
+    &--alignwide {
+        --parlour-docs-content-width: var(--parlour--layout-wide-size);
+    }
+
+    &--alignfull {
+        --parlour-docs-content-width: 100%;
+    }
+}
+
+// The flow, and a constrained Article straight inside it (a page rendered from Markdown), lay out
+// their children the same way: at the content width by default, `alignwide` further right, and
+// `alignfull` through the right gutter to the column's edge (the Toc's divider, or the viewport).
+// Each rule outranks the matching one in layout.css and base/spacing.scss.
+$docs-width-layouts: '.parlour-docs-layout__flow, .parlour-docs-layout__flow > .parlour-article.is-layout-constrained';
+
+:is(#{$docs-width-layouts}).is-layout-constrained
+    > :where(:not(.alignleft, .alignright, .alignwide, .alignfull)) {
+    max-width: var(--parlour-docs-content-width);
+}
+
+:is(#{$docs-width-layouts}).is-layout-constrained > .alignwide {
+    max-width: max(var(--parlour-docs-content-width), var(--parlour--layout-wide-size));
+}
+
+:is(#{$docs-width-layouts}).is-layout-constrained > .alignfull {
+    width: auto;
+    max-width: none;
+    margin-inline: 0 calc(-1 * var(--parlour-docs-gutter));
+}
+
+// A constrained Article spans the column like the flow does, rather than taking Main's page
+// padding or bleeding as a full-width block itself. It's `alignfull`, so the selector repeats
+// the bleed rule's and adds to it, to outrank that rule whatever the order.
+:is(#{$docs-width-layouts}).is-layout-constrained
+    > .parlour-article.is-layout-constrained.alignfull {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+// ...and lines its children up on the left, as the flow's `is-content-justification-left` does
+.parlour-docs-layout__flow > .parlour-article.is-layout-constrained {
+    > :where(:not(.alignleft, .alignright, .alignfull)),
+    > .alignwide {
+        margin-left: 0 !important;
+        margin-right: auto !important;
     }
 }
 

@@ -49,7 +49,7 @@ The typical page layout context — `Article` sits inside a `Container` inside `
 
 ### Constrained in Main
 
-For a post body placed straight in `Main`, set `isConstrained`. The article takes the full width and lays out its own children the way `Main` does: each held to the content width, with `alignwide` and `alignfull` children (a wide `Figure`, a full-width `Container`) breaking out. The prose spacing stays the same as in a docs page.
+For a post body placed straight in `Main`, set `isConstrained`. The article takes the full width and lays out its own children the way `Main` does: each held to the content width, with `alignwide` and `alignfull` children (a wide `Figure`, a full-width `Container`) breaking out. The prose spacing stays the same as in a docs page. Inside `DocsLayout.Content`, `isConstrained` gives the same widths anchored to the left: prose on the column's left edge, and wide and full blocks extending to the right. [See it in DocsLayout](?path=/docs/components-layout-docs-layout--docs).
 
 <Canvas of={ArticleStories.ConstrainedInMain} />
 

@@ -24,7 +24,7 @@ export const BlockFinderDocsPage: Story = {
     render: () => (
         <SiteFrame
             nav={<SimpleNav chapters={siteNav} current="#block-finder" label="Site" />}
-            breadcrumb={[{ href: '#wordpress', label: 'WordPress' }, { label: 'Block Finder' }]}
+            // breadcrumb={[{ href: '#wordpress', label: 'WordPress' }, { label: 'Block Finder' }]}
             // hasToc
             prev={{ href: '#block-accessibility-checks', label: 'Block Accessibility Checks' }}
             next={{ href: '#comma-sense', label: 'Comma Sense — Sync CSV to Table' }}
@@ -35,7 +35,7 @@ export const BlockFinderDocsPage: Story = {
                 description="Block Finder adds a dashboard widget that searches your entire site for any core or custom block."
                 meta={<ProjectSummary />}
             />
-            <Figure align="none" size="full">
+            <Figure align="none" size="full" maxWidth="alignwide">
                 <img
                     alt="The Block Finder dashboard widget with a search for the Paragraph block"
                     height="600"
@@ -43,7 +43,7 @@ export const BlockFinderDocsPage: Story = {
                     width="1200"
                 />
             </Figure>
-            <Article>
+            <Article isConstrained>
                 <BlockFinderDocs />
             </Article>
         </SiteFrame>

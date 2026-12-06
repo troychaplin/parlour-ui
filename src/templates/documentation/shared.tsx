@@ -10,6 +10,7 @@ import { DocsToc } from '../../components/DocsToc/DocsToc';
 import { PrevNext, type PrevNextLink } from '../../components/PrevNext/PrevNext';
 import { Breadcrumb, type BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
 import { Badge } from '../../components/Badge/Badge';
+import { IconList } from '../../components/IconList/IconList';
 
 // Shared by the Documentation templates: the site frame most of them render in, the site and
 // project sidebars, and the project header and sidebar parts. Built the way troychaplin.work builds
@@ -146,11 +147,10 @@ export const SiteFrame = ({
             siteTitleAccent="troychaplin"
             maxWidth="alignfull"
             start={<DocsLayout.MenuButton label="Site menu" />}
-            navItems={[
-                { href: '#summary', label: 'Resume' },
-                { href: '#wordpress', label: 'WordPress' },
-                { href: '#labs', label: 'Labs' },
-            ]}
+            wordpress="https://profiles.wordpress.org/"
+            github="https://github.com/"
+            x="https://x.com/"
+            linkedin="https://www.linkedin.com/"
         />
         <DocsLayout>
             <DocsLayout.Sidebar isSticky collapse="dropdown">
@@ -193,17 +193,46 @@ export const SiteFrame = ({
                 ) : null}
             </DocsLayout.Main>
         </DocsLayout>
-        <SiteFooter name="Troy Chaplin" nameHref="#overview" />
+        <SiteFooter
+            name="Troy Chaplin"
+            nameHref="#overview"
+            maxWidth="alignfull"
+            text={
+                <>
+                    Powered by <a href="https://troychaplin.github.io/parlour-ui/">Parlour UI</a>, a
+                    React and WordPress framework
+                </>
+            }
+            github="https://github.com"
+            wordpress="https://profiles.wordpress.org/areziaal"
+            x="https://x.com"
+            bluesky="https://bsky.app"
+            linkedin="https://www.linkedin.com"
+        />
     </>
 );
 
-// Status, version and links, for HeroHeader's meta row under a project's title
+// Status, version and project links, for HeroHeader's meta row under a project's title. The links
+// are icons pushed to the row's right end.
 export const ProjectSummary = () => (
     <>
         <Badge status="success">Released</Badge>
         <span>Version 2.0.1</span>
-        <a href="https://wordpress.org/plugins/">WordPress.org</a>
-        <a href="https://github.com/">GitHub</a>
+        <IconList
+            aria-label="Project links"
+            variant="badge"
+            hasText
+            justify="end"
+            style={{ marginInlineStart: 'auto' }}
+            items={[
+                {
+                    icon: 'wordpress',
+                    href: 'https://wordpress.org/plugins/',
+                    label: 'WordPress.org',
+                },
+                { icon: 'github', href: 'https://github.com/', label: 'GitHub' },
+            ]}
+        />
     </>
 );
 

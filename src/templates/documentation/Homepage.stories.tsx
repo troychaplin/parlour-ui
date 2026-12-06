@@ -39,11 +39,10 @@ export const Homepage: Story = {
                 siteTitleAccent="projects"
                 maxWidth="alignfull"
                 start={<DocsLayout.MenuButton />}
-                navItems={[
-                    { href: '#guide', label: 'Guide' },
-                    { href: '#reference', label: 'Reference' },
-                    { href: '#changelog', label: 'Changelog' },
-                ]}
+                wordpress="https://profiles.wordpress.org/"
+                github="https://github.com/"
+                x="https://x.com/"
+                linkedin="https://www.linkedin.com/"
             />
             <DocsLayout>
                 <DocsLayout.Sidebar isSticky collapse="dropdown">
@@ -126,7 +125,23 @@ export const Homepage: Story = {
                     </DocsLayout.Toc>
                 </DocsLayout.Main>
             </DocsLayout>
-            <SiteFooter name="Troy Chaplin" nameHref="/" />
+            <SiteFooter
+                name="Troy Chaplin"
+                nameHref="/"
+                maxWidth="alignfull"
+                text={
+                    <>
+                        Powered by{' '}
+                        <a href="https://troychaplin.github.io/parlour-ui/">Parlour UI</a>, a React
+                        and WordPress framework
+                    </>
+                }
+                github="https://github.com"
+                wordpress="https://profiles.wordpress.org/areziaal"
+                x="https://x.com"
+                bluesky="https://bsky.app"
+                linkedin="https://www.linkedin.com"
+            />
         </>
     ),
 };

@@ -52,11 +52,11 @@ import { DocsLayoutSidebar, DocsLayoutMain } from '@troychaplin/parlour-ui';
     </DocsLayout.Main>
 </DocsLayout>
 
-// Narrow sticky sidebar under a 64px header, with the article at reading width
+// Narrow sticky sidebar under a 64px header, with everything in the article at the wide size
 <DocsLayout sidebarWidth="small">
     <DocsLayout.Sidebar isSticky topSpace={64}>…</DocsLayout.Sidebar>
     <DocsLayout.Main>
-        <DocsLayout.Content contentWidth="aligncontent">…</DocsLayout.Content>
+        <DocsLayout.Content contentWidth="alignwide">…</DocsLayout.Content>
     </DocsLayout.Main>
 </DocsLayout>
 ```
@@ -105,9 +105,21 @@ With `isSticky`, the sidebar stays in view while the article scrolls, keeping th
 
 ### Content width
 
-The article is `alignwide` by default, room for code and reference tables. Pass `contentWidth="aligncontent"` to hold prose pages to a comfortable line length. Here it is paired with `sidebarWidth="small"`.
+`DocsLayout.Content` works like `Main`'s widths, anchored to the left instead of centred. Every block sits on the column's left edge, level with the bar, at the content width (768px) by default, a comfortable line length for prose. Give a block `alignwide` (a component's `maxWidth="alignwide"`, or the class) and it extends further to the right, room for code and reference tables. `alignfull` runs on through the right gutter to the column's edge: the Toc's divider when there is one, otherwise the edge of the screen.
 
-<Canvas of={DocsLayoutStories.NarrowContent} />
+This suits pages without a Toc best. With a Toc, the column is usually narrower than the content width, so every block fills it.
+
+`contentWidth` sets the default width for every block: `alignsmall`, `aligncontent` (the default), `alignwide`, or `alignfull` to fill the column. A wide block is never narrower than that default.
+
+The flow uses WordPress's own classes for this layout, `is-layout-constrained is-content-justification-left`, the ones a Group block gets with its content justified left. So a WordPress theme that loads Parlour's styles lays out that markup the same way.
+
+<Canvas of={DocsLayoutStories.WideAndFullContent} />
+
+#### Inside an article
+
+A page rendered from Markdown puts everything inside one `Article`. Give it `isConstrained` and its blocks get the same widths: the article spans the column without adding padding, its prose sits at the content width, and its wide and full blocks extend to the right.
+
+<Canvas of={DocsLayoutStories.WideAndFullInArticle} />
 
 ### Bar with an action
 
@@ -179,30 +191,33 @@ Each value you might want to tune is a custom property on `.parlour-docs-layout`
 | `--parlour-docs-sidebar-gap`           | `--parlour--spacing-large`                               | Gap between pieces stacked in the sidebar and Toc                                                                                                                                                      |
 | `--parlour-docs-gutter`                | `--parlour--spacing-3-x-large`, `4-x-large` above tablet | Side padding of the bar, content and footer                                                                                                                                                            |
 | `--parlour-docs-content-padding-block` | `--parlour--spacing-5-x-large`                           | Space above and below the article                                                                                                                                                                      |
+| `--parlour-docs-content-width`         | Set by `contentWidth`                                    | Default width of the blocks in the article. Set on `.parlour-docs-layout__flow`, so override it there                                                                                                  |
 | `--parlour-docs-top-space`             | `0px`, or `topSpace`                                     | Offset of a sticky bar, sidebar or Toc; where a collapsed panel starts without a menu button. `topSpace` on `DocsLayout` sets it for every part; on `Sidebar` or `Toc` it overrides it for that column |
 
 ## CSS classes
 
-| Class                                      | When applied                                                                                             |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `parlour-docs-layout`                      | Always — base class on the grid                                                                          |
-| `parlour-docs-layout--sidebar-{width}`     | The active `sidebarWidth`, e.g. `parlour-docs-layout--sidebar-medium` (default)                          |
-| `parlour-docs-layout--toc-{width}`         | The active `tocWidth`, e.g. `parlour-docs-layout--toc-small` (default)                                   |
-| `parlour-docs-layout__sidebar`             | Always, on `DocsLayout.Sidebar`'s `<aside>`                                                              |
-| `parlour-docs-layout__toc`                 | Always, on `DocsLayout.Toc`'s `<div>`                                                                    |
-| `parlour-docs-layout__stack`               | Always, around the children of the sidebar and Toc                                                       |
-| `parlour-docs-layout__sticky`              | With `isSticky`, on the wrapper inside the sidebar or Toc                                                |
-| `parlour-docs-layout__sidebar--{collapse}` | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`        |
-| `parlour-docs-layout__menu-button`         | Always, on `DocsLayout.MenuButton`, an [`IconButton`](?path=/docs/components-elements-icon-button--docs) |
-| `parlour-docs-layout__toc-dropdown`        | Always, on `DocsLayout.TocDropdown`'s `Dropdown`; hidden above 1348px, or when its `DocsToc` is hidden   |
-| `parlour-docs-layout__main`                | Always, on `DocsLayout.Main`'s `<main>`                                                                  |
-| `parlour-docs-layout__bar`                 | Always, on `DocsLayout.Bar`                                                                              |
-| `parlour-docs-layout__bar--sticky`         | `isSticky` on `DocsLayout.Bar`                                                                           |
-| `parlour-docs-layout__content`             | Always, on `DocsLayout.Content`'s outer element                                                          |
-| `parlour-docs-layout__flow`                | Always, on `DocsLayout.Content`'s inner column                                                           |
-| `aligncontent` / `alignwide` / …           | The active `contentWidth` on the inner column; `alignwide` by default                                    |
-| `entry-content`                            | Always, on the inner column, for the usual spacing between text and blocks                               |
-| `parlour-docs-layout__footer`              | Always, on `DocsLayout.Footer`                                                                           |
+| Class                                       | When applied                                                                                             |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `parlour-docs-layout`                       | Always — base class on the grid                                                                          |
+| `parlour-docs-layout--sidebar-{width}`      | The active `sidebarWidth`, e.g. `parlour-docs-layout--sidebar-medium` (default)                          |
+| `parlour-docs-layout--toc-{width}`          | The active `tocWidth`, e.g. `parlour-docs-layout--toc-small` (default)                                   |
+| `parlour-docs-layout__sidebar`              | Always, on `DocsLayout.Sidebar`'s `<aside>`                                                              |
+| `parlour-docs-layout__toc`                  | Always, on `DocsLayout.Toc`'s `<div>`                                                                    |
+| `parlour-docs-layout__stack`                | Always, around the children of the sidebar and Toc                                                       |
+| `parlour-docs-layout__sticky`               | With `isSticky`, on the wrapper inside the sidebar or Toc                                                |
+| `parlour-docs-layout__sidebar--{collapse}`  | `collapse="dropdown"` or `"drawer"`, on the sidebar's `<aside>`, which also gets `popover="auto"`        |
+| `parlour-docs-layout__menu-button`          | Always, on `DocsLayout.MenuButton`, an [`IconButton`](?path=/docs/components-elements-icon-button--docs) |
+| `parlour-docs-layout__toc-dropdown`         | Always, on `DocsLayout.TocDropdown`'s `Dropdown`; hidden above 1348px, or when its `DocsToc` is hidden   |
+| `parlour-docs-layout__main`                 | Always, on `DocsLayout.Main`'s `<main>`                                                                  |
+| `parlour-docs-layout__bar`                  | Always, on `DocsLayout.Bar`                                                                              |
+| `parlour-docs-layout__bar--sticky`          | `isSticky` on `DocsLayout.Bar`                                                                           |
+| `parlour-docs-layout__content`              | Always, on `DocsLayout.Content`'s outer element                                                          |
+| `parlour-docs-layout__flow`                 | Always, on `DocsLayout.Content`'s inner column                                                           |
+| `parlour-docs-layout__flow--{contentWidth}` | The active `contentWidth`, e.g. `parlour-docs-layout__flow--aligncontent` (default)                      |
+| `is-layout-constrained`                     | Always, on the inner column, so its blocks take the layout widths                                        |
+| `is-content-justification-left`             | Always, on the inner column, so its blocks line up on the left and grow to the right                     |
+| `entry-content`                             | Always, on the inner column, for the usual spacing between text and blocks                               |
+| `parlour-docs-layout__footer`               | Always, on `DocsLayout.Footer`                                                                           |
 
 The grid picks its columns with `:has()`, from whether the sidebar is present, and `DocsLayout.Main` does the same for the Toc, splitting only when the Toc holds a visible `DocsToc`. Links inside `DocsLayout.Content` get the same bold, underline-on-hover treatment as links inside `Main`, with zero specificity so a component in the article keeps its own link styles. The bar and footer leave their links alone.
 

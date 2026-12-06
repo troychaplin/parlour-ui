@@ -9,12 +9,19 @@ export interface DocsLayoutContentProps extends React.HTMLAttributes<HTMLDivElem
 
 export const DocsLayoutContent = ({
     children,
-    contentWidth = 'alignwide',
+    contentWidth = 'aligncontent',
     className,
     ...rest
 }: DocsLayoutContentProps) => {
     const rootClasses = ['parlour-docs-layout__content', className].filter(Boolean).join(' ');
-    const flowClasses = `parlour-docs-layout__flow ${maxWidthClasses[contentWidth]} entry-content`;
+
+    // A left-justified constrained layout: children sit at `contentWidth` on the column's left
+    // edge, and `alignwide` or `alignfull` children extend to the right
+    const flowClasses = [
+        'parlour-docs-layout__flow',
+        `parlour-docs-layout__flow--${maxWidthClasses[contentWidth]}`,
+        'is-layout-constrained is-content-justification-left entry-content',
+    ].join(' ');
 
     return (
         <div className={rootClasses} {...rest}>

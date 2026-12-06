@@ -37,3 +37,14 @@ $parlour-flow-blocks: '.parlour-figure:not(.parlour-figure--left, .parlour-figur
     + * {
     margin-block-start: var(--parlour--spacing-2-x-large);
 }
+
+// Left-justified constrained layouts, as WordPress emits for a constrained layout with
+// `justifyContent: left`: children keep their widths but line up on the left, so `alignwide`
+// extends to the right only. layout.css centres children with `!important` at (0,1,0) and (0,2,0);
+// these sit one class higher, so they win in either stylesheet order.
+.is-layout-constrained.is-content-justification-left
+    > :where(:not(.alignleft):not(.alignright):not(.alignfull)),
+.is-layout-constrained.is-content-justification-left > .alignwide {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}

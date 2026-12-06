@@ -35,7 +35,7 @@ export const SinglePageProject: Story = {
                 description="A dashboard widget that searches your entire site for any core or custom block."
                 meta={<ProjectSummary />}
             />
-            <Figure align="none" size="full">
+            <Figure align="none" size="full" maxWidth="alignwide">
                 <img
                     alt="The Block Finder dashboard widget with a search for the Paragraph block"
                     height="600"
@@ -43,7 +43,7 @@ export const SinglePageProject: Story = {
                     width="1200"
                 />
             </Figure>
-            <Article>
+            <Article isConstrained>
                 <h2 id="what-it-does">What it does</h2>
                 <MultiParagraph count={2} />
                 <h2 id="installation">Installation</h2>

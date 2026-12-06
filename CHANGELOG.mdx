@@ -17,6 +17,14 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `IconList`, a row of brand icons, each a link when it has an `href`, with `size`, `color`, `hoverColor`, `gap` and `justify` set from design tokens. `hasText` shows each item's label beside its icon, and `variant="badge"` draws each item as a `Badge` chip on one of Badge's backgrounds, set by `background`; Badge and the chip share one Sass mixin. `SiteHeader` and `SiteFooter` now render their social links with it and look the same. Their `parlour-site-header__social-link` and `parlour-site-footer__social-link` classes are replaced by `parlour-icon-list__link`.
+
+_Breaking_ `DocsLayout.Content`'s `contentWidth` now sets the default width of the blocks in the article, rather than the width of the whole article, and defaults to `aligncontent` instead of `alignwide`. Prose sits at reading width by default; pass `contentWidth="alignwide"` to keep every block wide as before.
+
+_Added_ Left-aligned wide and full blocks in `DocsLayout.Content`. Blocks line up on the column's left edge at the content width, `alignwide` blocks extend to the right, and `alignfull` blocks run through the right gutter to the Toc's divider or the screen's edge. An `Article` with `isConstrained` inside it lays out its blocks the same way.
+
+_Added_ `is-content-justification-left` layout rules, matching what WordPress emits for a constrained layout justified left. Included in the full stylesheet and both WordPress stylesheets.
+
 _Fixed_ Captions use `neutral-800` instead of `warning`. The yellow caption colour from the base styles reached every bare `figcaption` and, through `theme-parlour.json`, every core Image, Gallery and Table caption in WordPress, where it was almost unreadable on the page background.
 
 _Changed_ Links hover to `accent-secondary` instead of `error`. As a palette colour it reaches `theme-parlour.json` as a preset variable rather than a hardcoded hex value.
