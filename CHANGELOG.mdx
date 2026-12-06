@@ -25,9 +25,11 @@ _Added_ `isConstrained` on `Article`, for an article placed straight in `Main`: 
 
 _Fixed_ `Table` gets the same block spacing as `CodeBlock` and `Figure` in a Main or Container flow.
 
-_Added_ `description` and `meta` on `HeroHeader`. The description is the same intro as `SectionHeader`'s, and `meta` puts a row under a dividing line like `PostMeta`, so a docs page opens the same way a post does.
+_Added_ `description` and `meta` on `HeroHeader`. The description is the same intro as `SectionHeader`'s, and `meta` puts a row under a dividing line like `PostMeta`, so a docs page opens the same way a post does. In a Main or docs flow, a header with either one stands as far from what follows as a block component does.
 
 _Changed_ `SectionHeader`'s title is `neutral-900` instead of `neutral-950`, the same as `HeroHeader`'s, so post and docs page headers match.
+
+_Changed_ The Single Page Project and Project Docs Page templates use the new header and put their body in an `Article`, and Single Page Project has an image after the header, matching Block Finder Docs.
 
 _Changed_ The Block Finder Docs and Single Page Project templates use `HeroHeader`'s `description` and `meta`, and Block Finder Docs has an image after the header, as a post does.
 

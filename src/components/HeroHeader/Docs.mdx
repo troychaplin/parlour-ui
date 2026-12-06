@@ -78,7 +78,7 @@ Children can be any content. Here an intro paragraph sits below the title instea
 
 ### With a description and meta
 
-`description` adds an intro paragraph under the title, and `meta` a row under a dividing line. They match a post's `SectionHeader` description and `PostMeta`, so a docs page opens the same way a post does. Put status, version and links in `meta`; its children sit in a wrapping row. In a Main or docs flow, a header with `meta` stands as far from the next element as a block component does.
+`description` adds an intro paragraph under the title, and `meta` a row under a dividing line. They match a post's `SectionHeader` description and `PostMeta`, so a docs page opens the same way a post does. Put status, version and links in `meta`; its children sit in a wrapping row. In a Main or docs flow, a header with a `description` or `meta` stands as far from the next element as a block component does.
 
 <Canvas of={HeroHeaderStories.WithDescriptionAndMeta} />
 
@@ -128,6 +128,7 @@ Inside a `Container` with `color="medium"`, the title turns white at any heading
 | `parlour-hero-header__prefix--{style}` | `prefix` is set — the `prefixStyle` value, e.g. `parlour-hero-header__prefix--italic` (default) |
 | `parlour-hero-header__title`           | `title` is set — on the heading                                                                 |
 | `parlour-hero-header__title-accent`    | `titleAccent` is set — on the `<span>` inside the heading                                       |
+| `parlour-hero-header--has-description` | `description` is set — spaces the header from what follows like a block                         |
 | `parlour-hero-header--has-meta`        | `meta` is set — spaces the header from what follows like a block                                |
 | `parlour-hero-header__description`     | `description` is set — on the intro `<p>` under the title                                       |
 | `parlour-hero-header__meta`            | `meta` is set — on the row under the dividing line                                              |

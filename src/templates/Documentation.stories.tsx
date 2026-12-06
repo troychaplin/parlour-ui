@@ -444,7 +444,7 @@ export const SectionOverview: Story = {
     ),
 };
 
-// A project documented on one page: summary, article and an automatic Toc
+// A project documented on one page: intro, meta row, image, article and an automatic Toc
 export const SinglePageProject: Story = {
     render: () => (
         <SiteFrame
@@ -460,14 +460,24 @@ export const SinglePageProject: Story = {
                 description="A dashboard widget that searches your entire site for any core or custom block."
                 meta={<ProjectSummary />}
             />
-            <h2 id="what-it-does">What it does</h2>
-            <MultiParagraph count={2} />
-            <h2 id="installation">Installation</h2>
-            <UnorderedList />
-            <h2 id="using-it">Using it</h2>
-            <MultiParagraph count={2} />
-            <h3 id="filters">Filters</h3>
-            <CodeBlock code={CodeDataPhp} color="light" borderRadius="sm" />
+            <Figure align="none" size="full">
+                <img
+                    alt="The Block Finder dashboard widget with a search for the Paragraph block"
+                    height="600"
+                    src="https://picsum.photos/id/180/1200/600"
+                    width="1200"
+                />
+            </Figure>
+            <Article>
+                <h2 id="what-it-does">What it does</h2>
+                <MultiParagraph count={2} />
+                <h2 id="installation">Installation</h2>
+                <UnorderedList />
+                <h2 id="using-it">Using it</h2>
+                <MultiParagraph count={2} />
+                <h3 id="filters">Filters</h3>
+                <CodeBlock code={CodeDataPhp} color="light" borderRadius="md" />
+            </Article>
         </SiteFrame>
     ),
 };
@@ -526,15 +536,21 @@ export const ProjectDocsPage: Story = {
             prev={{ href: '#settings', label: 'Settings' }}
             next={{ href: '#registering-checks', label: 'Registering checks' }}
         >
-            <HeroHeader prefix="Validation API" title="API overview" />
-            <MultiParagraph count={1} />
-            <h2 id="concepts">Concepts</h2>
-            <MultiParagraph count={2} />
-            <h2 id="lifecycle">Lifecycle</h2>
-            <MultiParagraph count={1} />
-            <CodeBlock code={CodeDataPhp} color="light" borderRadius="sm" />
-            <h2 id="next-steps">Next steps</h2>
-            <MultiParagraph count={1} />
+            <HeroHeader
+                prefix="Validation API"
+                title="API overview"
+                description="How checks are registered, run and reported, and where your own code hooks in."
+            />
+            <Article>
+                <MultiParagraph count={1} />
+                <h2 id="concepts">Concepts</h2>
+                <MultiParagraph count={2} />
+                <h2 id="lifecycle">Lifecycle</h2>
+                <MultiParagraph count={1} />
+                <CodeBlock code={CodeDataPhp} color="light" borderRadius="md" />
+                <h2 id="next-steps">Next steps</h2>
+                <MultiParagraph count={1} />
+            </Article>
         </SiteFrame>
     ),
 };

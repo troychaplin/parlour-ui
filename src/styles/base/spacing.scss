@@ -25,7 +25,7 @@
 // Block components stand apart from body copy, with a bigger gap above and below them than the
 // flow gap between paragraphs. Only in a flow (Main's content or a Container's), so a FlexGroup's
 // or GridGroup's own `gap` isn't doubled. Floated figures keep their own margins.
-$parlour-flow-blocks: '.parlour-figure:not(.parlour-figure--left, .parlour-figure--right), .parlour-code-block, .parlour-table, .parlour-content-list, .parlour-quote, .parlour-hero-header--has-meta';
+$parlour-flow-blocks: '.parlour-figure:not(.parlour-figure--left, .parlour-figure--right), .parlour-code-block, .parlour-table, .parlour-content-list, .parlour-quote, .parlour-hero-header--has-description, .parlour-hero-header--has-meta';
 
 // An Article spaces its own children (Article/styles.scss), so it's left out even when it's a
 // constrained layout itself.

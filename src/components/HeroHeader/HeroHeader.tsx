@@ -34,6 +34,7 @@ export const HeroHeader = ({
     const rootClasses = [
         'parlour-hero-header',
         `parlour-hero-header--${size}`,
+        description && 'parlour-hero-header--has-description',
         meta && 'parlour-hero-header--has-meta',
         className,
     ]
