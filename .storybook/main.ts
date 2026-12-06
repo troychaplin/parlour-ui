@@ -38,6 +38,23 @@ const config: StorybookConfig = {
                     'Getting Started',
                     ['Overview', 'Installation', 'Next.js', 'WordPress', 'Accessibility'],
                     'Stylebook',
+                    'Templates',
+                    [
+                        'Pages',
+                        'Documentation',
+                        // One file per template, so without this they'd sort by file name
+                        [
+                            'Homepage',
+                            'Site Overview',
+                            'Section Overview',
+                            'Single Page Project',
+                            'Block Finder Docs',
+                            'Project Docs Page',
+                            'Resume Page',
+                            'Search Results',
+                            'Not Found',
+                        ],
+                    ],
                 ],
                 'Components',
                 [
