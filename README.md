@@ -51,7 +51,7 @@ Parlour ends that. You define your design once, as tokens, and Parlour serves it
 
 **Accessibility isn't a topping, it's the base.** Every Storybook story is tested with [axe](https://github.com/dequelabs/axe-core) at the `error` threshold, on every pull request and before every push. An accessibility violation blocks the merge. It's never a warning someone gets to later.
 
-**A light dessert.** Budgeted at 27 kB for the JavaScript and 11 kB for the full stylesheet, brotli-compressed, and checked by `pnpm size` on every pull request.
+**A light dessert.** Budgeted at 27 kB for the JavaScript and 12 kB for the full stylesheet, brotli-compressed, and checked by `pnpm size` on every pull request.
 
 **Server Components welcome.** Layout and content components render on the server in the Next.js App Router. Only the components that render links through `LinkProvider` or hold interactive state are client components.
 
@@ -158,7 +158,7 @@ Using the Pages Router? Import the stylesheet and add `LinkProvider` in `pages/_
 
 - **`theme-parlour.json`** turns the tokens into `theme.json` presets: the colour palette and gradient, 16 fluid font sizes, the three font families with their font files, the spacing scale, shadows, and content and wide widths. It also sets default styles for text, headings, links, buttons, and captions.
 - **`integrate.php`** loads `theme-parlour.json` as WordPress's default `theme.json` layer, so your theme's own `theme.json` only needs to hold overrides.
-- **`block-theme.css`** is for block themes: the tokens, the `.sr-only` utility, and heading spacing.
+- **`block-theme.css`** is for block themes: the tokens, the `.sr-only` utility, heading spacing, and the `alignsmall` and `aligncontent` widths and block spacing the components use.
 - **`hybrid-theme.css`** is for hybrid themes with PHP templates, adding Parlour's element defaults, layout classes, and global styles.
 
 To set up a theme:

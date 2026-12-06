@@ -296,10 +296,10 @@
             "fontSize": "small",
             "fontStyle": "italic",
             "fontWeight": "light",
-            "color": "warning"
+            "color": "neutral-800"
         },
         "button": { "color": "white", "background": "black" },
-        "link": { "color": "accent-primary", "hoverColor": "error" },
+        "link": { "color": "accent-primary", "hoverColor": "accent-secondary" },
         "spacing": {
             "blockGap": "0",
             "afterHeading": "small",

@@ -55,7 +55,7 @@ body {
   font-size: var(--parlour--font-size-small);
   font-style: italic;
   font-weight: var(--parlour--font-weight-light);
-  color: var(--parlour--color-warning);
+  color: var(--parlour--color-neutral-800);
 }
 
 :where(button) {
@@ -68,5 +68,5 @@ body {
 }
 
 :where(a:hover) {
-  color: var(--parlour--color-error);
+  color: var(--parlour--color-accent-secondary);
 }
