@@ -1,0 +1,77 @@
+@use 'sass:map';
+
+// The badge chip, shared by Badge and IconList's badge variant so the two stay identical: small mono
+// capitals on one of Container's backgrounds. The surface reads its colours from custom properties,
+// which badge-background sets.
+
+// Each background's surface, border and text colours, and the hover colour IconList uses for a
+// linked chip. The pale and white backgrounds sit close to the page, so they get a visible border;
+// the dark ones hover to a light accent that stays readable on them.
+$badge-backgrounds: (
+    'pale': (
+        background: var(--parlour--color-neutral-50),
+        border: var(--parlour--color-neutral-300),
+        text: var(--parlour--color-neutral-900),
+        hover: var(--parlour--color-accent-secondary),
+    ),
+    'light': (
+        background: var(--parlour--color-neutral-200),
+        border: var(--parlour--color-neutral-200),
+        text: var(--parlour--color-neutral-900),
+        hover: var(--parlour--color-accent-secondary),
+    ),
+    'medium': (
+        background: var(--parlour--color-neutral-900),
+        border: var(--parlour--color-neutral-900),
+        text: var(--parlour--color-white),
+        hover: var(--parlour--color-accent-primary-light),
+    ),
+    'dark': (
+        background: var(--parlour--color-neutral-950),
+        border: var(--parlour--color-neutral-950),
+        text: var(--parlour--color-white),
+        hover: var(--parlour--color-accent-primary-light),
+    ),
+    'white': (
+        background: var(--parlour--color-white),
+        border: var(--parlour--color-neutral-300),
+        text: var(--parlour--color-neutral-900),
+        hover: var(--parlour--color-accent-secondary),
+    ),
+);
+
+// $with-hover adds the hover colour, for a chip that's a link
+@mixin badge-background($name, $with-hover: false) {
+    $colors: map.get($badge-backgrounds, $name);
+
+    --parlour-badge-background: #{map.get($colors, background)};
+    --parlour-badge-border: #{map.get($colors, border)};
+    --parlour-badge-text: #{map.get($colors, text)};
+
+    @if $with-hover {
+        --parlour-badge-hover: #{map.get($colors, hover)};
+    }
+}
+
+// IconList passes its own size and colour, so its `size` and `color` props reach the chip
+@mixin badge-surface(
+    $font-size: var(--parlour--font-size-2-x-small),
+    $color: var(--parlour-badge-text)
+) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--parlour--spacing-2-x-small);
+    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-x-small);
+    border: 1px solid var(--parlour-badge-border);
+    border-radius: var(--parlour--radius-sm);
+    background-color: var(--parlour-badge-background);
+    color: $color;
+    font-family: var(--parlour--font-family-jetbrains-mono);
+    font-size: $font-size;
+    font-weight: var(--parlour--font-weight-medium);
+    line-height: var(--parlour--line-height-tight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    vertical-align: middle;
+}

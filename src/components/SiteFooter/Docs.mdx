@@ -76,15 +76,16 @@ With no `text` and no social props, only the copyright line renders. Without `na
 
 ## CSS classes
 
-| Class                              | When applied                                                    |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `parlour-site-footer`              | Always — the `<footer>`                                         |
-| `parlour-site-footer--{maxWidth}`  | Always — `aligncontent`, `alignwide` (default) or `alignfull`   |
-| `parlour-site-footer__inner`       | Always — the grid holding the three parts, capped by `maxWidth` |
-| `parlour-site-footer__copyright`   | Always                                                          |
-| `parlour-site-footer__text`        | `text` is set                                                   |
-| `parlour-site-footer__social`      | At least one social prop is set — the `<ul>` of links           |
-| `parlour-site-footer__social-link` | On each social link                                             |
+| Class                             | When applied                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `parlour-site-footer`             | Always — the `<footer>`                                                                                      |
+| `parlour-site-footer--{maxWidth}` | Always — `aligncontent`, `alignwide` (default) or `alignfull`                                                |
+| `parlour-site-footer__inner`      | Always — the grid holding the three parts, capped by `maxWidth`                                              |
+| `parlour-site-footer__copyright`  | Always                                                                                                       |
+| `parlour-site-footer__text`       | `text` is set                                                                                                |
+| `parlour-site-footer__social`     | At least one social prop is set — the [`IconList`](?path=/docs/components-elements-icon-list--docs) of links |
+
+The social links are an [`IconList`](?path=/docs/components-elements-icon-list--docs), so each link carries `parlour-icon-list__link` and the classes on that page. The footer sets its size and colour.
 
 ## Design tokens
 

@@ -1,8 +1,4 @@
-'use client';
-
-import { BrandIcon } from '../components/BrandIcon/BrandIcon';
-import { brandIcons } from '../components/BrandIcon/brandIcons';
-import { useLinkContext } from '../components/LinkProvider/useLinkContext';
+import { IconList, type IconListProps } from '../components/IconList/IconList';
 
 // The profile links SiteHeader and SiteFooter can show as icons, rendered in this order
 export const socialNetworks = [
@@ -35,38 +31,16 @@ export const splitSocialLinks = <T extends SocialLinkProps>(props: T) => {
     return { urls, rest: rest as Omit<T, SocialNetwork> };
 };
 
-// A list of icon links, one per network with a URL, in the order above. Renders nothing without
-// any. Each link is named by its network for screen readers and marked rel="me".
+// An IconList of profile links, one per network with a URL, in the order above. Renders nothing
+// without any. Each link is named by its network for screen readers and marked rel="me".
 export const SocialLinkList = ({
     urls,
-    className,
-    linkClassName,
-}: {
-    urls: SocialLinkProps;
-    className: string;
-    linkClassName: string;
-}) => {
-    const LinkComponent = useLinkContext();
-    const networks = socialNetworks.filter((network) => urls[network]);
-
-    if (networks.length === 0) {
-        return null;
-    }
-
-    return (
-        <ul className={className}>
-            {networks.map((network) => (
-                <li key={network}>
-                    <LinkComponent
-                        className={linkClassName}
-                        href={urls[network]}
-                        rel="me"
-                        aria-label={brandIcons[network].title}
-                    >
-                        <BrandIcon name={network} />
-                    </LinkComponent>
-                </li>
-            ))}
-        </ul>
-    );
-};
+    ...iconListProps
+}: { urls: SocialLinkProps } & Omit<IconListProps, 'items'>) => (
+    <IconList
+        items={socialNetworks
+            .filter((network) => urls[network])
+            .map((network) => ({ icon: network, href: urls[network], rel: 'me' }))}
+        {...iconListProps}
+    />
+);

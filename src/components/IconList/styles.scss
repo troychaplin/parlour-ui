@@ -1,0 +1,120 @@
+@use '../../styles/mixins/badge' as *;
+
+// `size`, `color`, `hoverColor` and `gap` set these custom properties inline. Unset, each falls back
+// to its default here: the surrounding text colour, the medium size and gap, and accent-secondary on
+// hover. The badge variant changes the size, gap and colour defaults to Badge's.
+.parlour-icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--parlour-icon-list-gap, var(--parlour--spacing-medium));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--parlour-icon-list-size, var(--parlour--font-size-medium));
+    color: var(--parlour-icon-list-color, currentColor);
+}
+
+.parlour-icon-list--justify-center {
+    justify-content: center;
+}
+
+.parlour-icon-list--justify-end {
+    justify-content: flex-end;
+}
+
+.parlour-icon-list__item {
+    display: inline-flex;
+}
+
+.parlour-icon-list__static {
+    display: inline-flex;
+    align-items: center;
+}
+
+// The doubled class outranks link rules from the surrounding layout, such as `.parlour-main a` or a
+// footer's `a:hover`, so an icon keeps the list's colours wherever it sits
+.parlour-icon-list .parlour-icon-list__link {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    transition:
+        transform var(--parlour--transition-fast),
+        color var(--parlour--transition-fast);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--parlour-icon-list-hover-color, var(--parlour--color-accent-secondary));
+        text-decoration: none;
+    }
+
+    &:hover {
+        transform: translateY(calc(var(--parlour--spacing-2-x-small) * -1));
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--parlour--color-accent-primary);
+        outline-offset: var(--parlour--spacing-2-x-small);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+// With hasText, the label sits beside its icon, a step smaller so the logo leads, as in BrandIcon's
+// icon-and-text group
+.parlour-icon-list--has-text {
+    .parlour-icon-list__link,
+    .parlour-icon-list__static {
+        gap: var(--parlour--spacing-x-small);
+    }
+
+    .parlour-icon-list__text {
+        font-size: 0.8em;
+        text-box: trim-both cap alphabetic;
+    }
+}
+
+// Badge variant: each item is the Badge chip (styles/mixins/_badge.scss), at Badge's size, on one of
+// its backgrounds. `color` and `hoverColor` still override the chip's text and hover colours. The
+// doubled root class puts every rule here a class above the matching plain one, so the order the
+// stylesheets load in doesn't matter.
+.parlour-icon-list.parlour-icon-list--badge {
+    gap: var(--parlour-icon-list-gap, var(--parlour--spacing-x-small));
+    font-size: var(--parlour-icon-list-size, var(--parlour--font-size-2-x-small));
+
+    @each $name, $colors in $badge-backgrounds {
+        &.parlour-icon-list--#{$name} {
+            @include badge-background($name, $with-hover: true);
+        }
+    }
+
+    .parlour-icon-list__link,
+    .parlour-icon-list__static {
+        @include badge-surface(
+            $font-size: inherit,
+            $color: var(--parlour-icon-list-color, var(--parlour-badge-text))
+        );
+    }
+
+    .parlour-icon-list__link:hover,
+    .parlour-icon-list__link:focus-visible {
+        color: var(--parlour-icon-list-hover-color, var(--parlour-badge-hover));
+    }
+
+    .parlour-brand-icon {
+        font-size: 1.2em;
+    }
+
+    // Untrimmed, as in Badge, so a chip is exactly a Badge's height
+    .parlour-icon-list__text {
+        font-size: 1em;
+        text-box: normal;
+    }
+}

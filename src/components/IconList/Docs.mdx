@@ -1,0 +1,176 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconListStories from './IconList.stories';
+
+<Meta of={IconListStories} />
+
+# IconList
+
+A row of brand icons, each a link when it has an `href`, with the icon size, colour and hover colour set from design tokens. Icons can carry their label as visible text, and the row can render as [`Badge`](?path=/docs/components-elements-badge--docs) chips. Renders a `<ul>`, with each icon in an `<li>` inside a link or on its own.
+
+## When to use
+
+- Profile links, such as a GitHub, WordPress.org and LinkedIn row. [`SiteHeader`](?path=/docs/components-template-parts-site-header--docs) and [`SiteFooter`](?path=/docs/components-template-parts-site-footer--docs) render their social links with it.
+- Project links in a header's meta row, next to a status and version.
+- A "built with" row of icons that aren't links.
+- Labelled links, such as "WordPress.org" and "GitHub" beside their logos, with `hasText`; as chips beside a status `Badge` with `variant="badge"`.
+- Not for a single icon: use [`BrandIcon`](?path=/docs/components-elements-brand-icon--docs) on its own. Not for interface icons such as a menu or search button: use [`IconButton`](?path=/docs/components-elements-icon-button--docs).
+
+## Import
+
+```tsx
+import { IconList } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// Profile links, named for screen readers by their brand
+<IconList
+    aria-label="Profiles"
+    items={[
+        { icon: 'github', href: 'https://github.com/you', rel: 'me' },
+        { icon: 'linkedin', href: 'https://www.linkedin.com/in/you', rel: 'me' },
+    ]}
+/>
+
+// Larger, darker icons with a custom hover colour
+<IconList items={items} size="large" color="neutral-700" hoverColor="accent-primary" />
+
+// Links named for the page they open rather than the brand
+<IconList
+    items={[{ icon: 'github', href: 'https://github.com/you/project', label: 'Project on GitHub' }]}
+/>
+
+// Icons without links
+<IconList aria-label="Built with" items={[{ icon: 'react' }, { icon: 'wordpress' }]} />
+
+// Each icon with its label beside it
+<IconList hasText items={[{ icon: 'github', href: 'https://github.com/you', label: 'GitHub' }]} />
+
+// Badge chips, labelled, on a dark background
+<IconList variant="badge" background="dark" hasText items={items} />
+```
+
+`items` takes any [`BrandIcon`](?path=/docs/components-elements-brand-icon--docs) name. An item with `href` is a link through [`LinkProvider`](?path=/docs/components-utilities-link-provider--docs); `rel` goes on the link, such as `rel="me"` for profiles. `label` names the icon for screen readers and defaults to the brand's name ("GitHub").
+
+`size` takes a font-size token from `2-x-small` to `5-x-large` (default `medium`). `color` takes any colour token and defaults to the surrounding text colour; `hoverColor` defaults to `accent-secondary`. `gap` takes a spacing token (default `medium`), and `justify` lines the icons up at the `start` (default), `center` or `end`. Other props, `aria-label` included, go on the `<ul>`.
+
+`hasText` shows each item's `label` beside its icon, a step smaller than the icon. `variant="badge"` draws each item as a `Badge` chip: small mono capitals on one of Badge's backgrounds, set by `background` (`pale`, `light` (default), `medium`, `dark` or `white`). In the badge variant `size` defaults to `2-x-small`, Badge's size, and `gap` to `x-small`; `color` and `hoverColor` still override the chip's text and hover colours, which otherwise come from the background. `background` does nothing in the plain variant.
+
+An empty `items` renders nothing.
+
+## Examples
+
+### Default
+
+<Canvas of={IconListStories.Default} />
+<Controls of={IconListStories.Default} />
+
+### Sizes
+
+`size` sets the icons' font size, so they scale with the fluid type scale.
+
+<Canvas of={IconListStories.Sizes} />
+
+### Colours
+
+`color` sets the resting colour and `hoverColor` the colour on hover and keyboard focus.
+
+<Canvas of={IconListStories.Colours} />
+
+### Without links
+
+Items without `href` render as images named by their label, with no hover effect.
+
+<Canvas of={IconListStories.WithoutLinks} />
+
+### In a header's meta row
+
+Project links in a [`HeroHeader`](?path=/docs/components-headers-hero-header--docs)'s `meta`, each named for the page it opens.
+
+<Canvas of={IconListStories.InAHeaderMetaRow} />
+
+### With text
+
+`hasText` puts each item's `label` beside its icon.
+
+<Canvas of={IconListStories.WithText} />
+
+### Badges
+
+`variant="badge"` draws each icon as a `Badge` chip.
+
+<Canvas of={IconListStories.Badges} />
+
+### Badge backgrounds
+
+Each `background`, with text. The light chips hover to `accent-secondary`; `medium` and `dark` hover to `accent-primary-light`, which stays readable on them.
+
+<Canvas of={IconListStories.BadgeBackgrounds} />
+
+### Badges in a header's meta row
+
+Labelled chips pushed to the end of the meta row, beside a status `Badge` they match.
+
+<Canvas of={IconListStories.BadgesInAHeaderMetaRow} />
+
+## CSS classes
+
+| Class                                | When applied                                           |
+| ------------------------------------ | ------------------------------------------------------ |
+| `parlour-icon-list`                  | Always — base class on the `<ul>`                      |
+| `parlour-icon-list--justify-{value}` | `justify` is `center` or `end`                         |
+| `parlour-icon-list--has-text`        | `hasText` is on                                        |
+| `parlour-icon-list--badge`           | `variant` is `badge`                                   |
+| `parlour-icon-list--{background}`    | `variant` is `badge`; the `background`                 |
+| `parlour-icon-list__item`            | Each `<li>`                                            |
+| `parlour-icon-list__link`            | The link around an icon, for an item with `href`       |
+| `parlour-icon-list__static`          | The wrapper around an icon, for an item without `href` |
+| `parlour-icon-list__text`            | The visible label, with `hasText`                      |
+
+`size`, `color`, `hoverColor` and `gap` set custom properties inline on the `<ul>`, and only when they're passed: `--parlour-icon-list-size`, `--parlour-icon-list-color`, `--parlour-icon-list-hover-color` and `--parlour-icon-list-gap`. Leave a prop unset to set its property from a stylesheet instead, as `SiteHeader` does to widen the gap above mobile.
+
+The badge chip comes from the same Sass mixin as `Badge` (`src/styles/mixins/_badge.scss`), so the two stay identical. Its colours are custom properties set per background: `--parlour-badge-background`, `--parlour-badge-border`, `--parlour-badge-text` and `--parlour-badge-hover`.
+
+The link rules use a doubled class, so the icons keep the list's colours inside `Main`, an article or a footer, whose own link rules would otherwise reach them.
+
+## Design tokens
+
+| Token                               | Used for                           |
+| ----------------------------------- | ---------------------------------- |
+| `--parlour--font-size-medium`       | Default icon size                  |
+| `--parlour--spacing-medium`         | Default gap between icons          |
+| `--parlour--color-accent-secondary` | Default hover and focus colour     |
+| `--parlour--color-accent-primary`   | Focus outline                      |
+| `--parlour--spacing-2-x-small`      | Hover lift; focus outline offset   |
+| `--parlour--transition-fast`        | Hover lift and colour change       |
+| `--parlour--font-size-*`            | The `size` prop                    |
+| `--parlour--color-*`                | The `color` and `hoverColor` props |
+| `--parlour--spacing-*`              | The `gap` prop                     |
+
+The badge variant adds Badge's tokens:
+
+| Token                                                   | Used for                           |
+| ------------------------------------------------------- | ---------------------------------- |
+| `--parlour--color-neutral-50` … `-950`, `--color-white` | Chip backgrounds, borders and text |
+| `--parlour--color-accent-primary-light`                 | Hover on `medium` and `dark` chips |
+| `--parlour--font-family-jetbrains-mono`                 | Chip font                          |
+| `--parlour--font-size-2-x-small`                        | Default chip size                  |
+| `--parlour--font-weight-medium`                         | Chip weight                        |
+| `--parlour--line-height-tight`                          | Chip line height                   |
+| `--parlour--radius-sm`                                  | Chip corners                       |
+| `--parlour--spacing-3-x-small`, `--spacing-x-small`     | Chip padding; default badge gap    |
+| `--parlour--spacing-2-x-small`                          | Gap between a chip's icon and text |
+
+The focus outline's `2px` width, the chip's `1px` border and its `0.06em` letter-spacing are raw values rather than design tokens.
+
+## Accessibility
+
+- The icons are a `<ul>`, so screen readers announce how many there are. Give the list an `aria-label` ("Profiles") when its purpose isn't clear from what's around it.
+- A linked icon is named by its `label` on the link, and the icon inside is hidden. Name a link for where it goes when the brand alone doesn't say: "Block Finder on GitHub" rather than "GitHub".
+- An icon without a link is an image (`role="img"`) named by its `label`.
+- With `hasText`, the visible label names the link and the icon is hidden, so what's read out matches what's on screen. Write labels that work as link text.
+- Links lift slightly on hover and change colour on hover and focus, with a focus outline. The lift is turned off with `prefers-reduced-motion`.
+- Icons have no padding, so at small sizes they fall below the 24px minimum target size. They pass WCAG 2.5.8 through its spacing exception while the gap keeps a 24px circle around each icon clear of its neighbours; keep that in mind before shrinking the `gap`.
+- Badge chips use Badge's backgrounds and text colours, which meet contrast, and hover colours chosen to stay readable on each. Passing `color` or `hoverColor` replaces them, so check those against the chip.
+- The plain variant's colours aren't checked for contrast against your background. Graphics need 3:1: `neutral-500` and darker pass on white and `neutral-50`.

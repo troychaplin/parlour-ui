@@ -47,6 +47,7 @@ export { Button, type ButtonProps } from './components/Button/Button';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup';
 export { Dropdown, type DropdownProps } from './components/Dropdown';
 export { Icon, type IconProps, icons, type IconName } from './components/Icon';
+export { IconList, type IconListProps, type IconListItem } from './components/IconList';
 export { IconButton, type IconButtonProps } from './components/IconButton';
 
 // Cards

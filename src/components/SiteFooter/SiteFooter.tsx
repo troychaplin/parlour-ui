@@ -47,7 +47,8 @@ export const SiteFooter = (props: SiteFooterProps) => {
                 <SocialLinkList
                     urls={urls}
                     className="parlour-site-footer__social"
-                    linkClassName="parlour-site-footer__social-link"
+                    color="neutral-500"
+                    justify="center"
                 />
             </div>
         </footer>

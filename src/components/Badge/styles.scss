@@ -1,55 +1,18 @@
+@use '../../styles/mixins/badge' as *;
+
 // A short label: small mono capitals on one of Container's backgrounds, with an optional status dot
 // before the text. Each background sets the text and border colours; each status sets the dot's.
+// The surface and backgrounds are shared with IconList's badge variant (styles/mixins/_badge.scss).
 .parlour-badge {
-    --parlour-badge-background: var(--parlour--color-neutral-200);
-    --parlour-badge-border: var(--parlour--color-neutral-200);
-    --parlour-badge-text: var(--parlour--color-neutral-900);
-
-    display: inline-flex;
-    align-items: center;
-    gap: var(--parlour--spacing-2-x-small);
-    padding: var(--parlour--spacing-3-x-small) var(--parlour--spacing-x-small);
-    border: 1px solid var(--parlour-badge-border);
-    border-radius: var(--parlour--radius-sm);
-    background-color: var(--parlour-badge-background);
-    color: var(--parlour-badge-text);
-    font-family: var(--parlour--font-family-jetbrains-mono);
-    font-size: var(--parlour--font-size-2-x-small);
-    font-weight: var(--parlour--font-weight-medium);
-    line-height: var(--parlour--line-height-tight);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    vertical-align: middle;
+    @include badge-background('light');
+    @include badge-surface;
 }
 
-// Backgrounds, matching Container's `color`. The pale and white ones sit close to the page, so
-// they get a visible border.
-.parlour-badge--pale {
-    --parlour-badge-background: var(--parlour--color-neutral-50);
-    --parlour-badge-border: var(--parlour--color-neutral-300);
-}
-
-.parlour-badge--light {
-    --parlour-badge-background: var(--parlour--color-neutral-200);
-    --parlour-badge-border: var(--parlour--color-neutral-200);
-}
-
-.parlour-badge--medium {
-    --parlour-badge-background: var(--parlour--color-neutral-900);
-    --parlour-badge-border: var(--parlour--color-neutral-900);
-    --parlour-badge-text: var(--parlour--color-white);
-}
-
-.parlour-badge--dark {
-    --parlour-badge-background: var(--parlour--color-neutral-950);
-    --parlour-badge-border: var(--parlour--color-neutral-950);
-    --parlour-badge-text: var(--parlour--color-white);
-}
-
-.parlour-badge--white {
-    --parlour-badge-background: var(--parlour--color-white);
-    --parlour-badge-border: var(--parlour--color-neutral-300);
+// Backgrounds, matching Container's `color`
+@each $name, $colors in $badge-backgrounds {
+    .parlour-badge--#{$name} {
+        @include badge-background($name);
+    }
 }
 
 // The status dot, sized to the text

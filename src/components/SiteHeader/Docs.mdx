@@ -129,11 +129,12 @@ The button finds the nav by `id`, `site-nav` by default. Pass `navId` if that cl
 | `parlour-site-header__title-accent` | `siteTitleAccent` is set and found in `siteTitle` — on the `<span>`                                                                            |
 | `parlour-site-header__nav`          | `navItems` has at least one link — on the `<nav>`, a popover below tablet width                                                                |
 | `parlour-site-header__menu-button`  | `navItems` has at least one link — the [`IconButton`](?path=/docs/components-elements-icon-button--docs) that opens the nav below tablet width |
-| `parlour-site-header__social`       | At least one social prop is set — the `<ul>` of icon links                                                                                     |
-| `parlour-site-header__social-link`  | On each social link                                                                                                                            |
+| `parlour-site-header__social`       | At least one social prop is set — the [`IconList`](?path=/docs/components-elements-icon-list--docs) of icon links                              |
 | `parlour-site-header__actions`      | `children` are passed — on the `<div>` holding them                                                                                            |
 
 A `className` you pass is appended after `parlour-site-header`. The row is a `FlexGroup`, so its classes appear inside the header as well, along with those of whatever you pass as `children`.
+
+The social links are an [`IconList`](?path=/docs/components-elements-icon-list--docs), so each link carries `parlour-icon-list__link` and the classes on that page. The header sets its size and colour.
 
 ## Design tokens
 

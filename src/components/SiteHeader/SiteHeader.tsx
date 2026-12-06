@@ -104,7 +104,8 @@ export const SiteHeader = (props: SiteHeaderProps) => {
                 <SocialLinkList
                     urls={urls}
                     className="parlour-site-header__social"
-                    linkClassName="parlour-site-header__social-link"
+                    size="large"
+                    color="neutral-700"
                 />
                 {children && <div className="parlour-site-header__actions">{children}</div>}
                 {hasNav && (
