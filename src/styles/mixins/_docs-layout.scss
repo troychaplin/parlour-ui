@@ -1,0 +1,7 @@
+@use '../c2b/parlour-variables' as *;
+
+// The width above which DocsLayout shows its on-this-page column: room for the sidebar, the content
+// column and the Toc side by side. Built from the layout tokens, since custom properties can't go
+// in @media. Shared so DocsTocDropdown can step aside at the same point.
+$docs-toc-breakpoint: $parlour-layout-sidebar-medium + $parlour-layout-content-size +
+    $parlour-layout-sidebar-small;

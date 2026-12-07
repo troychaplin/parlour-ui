@@ -1,5 +1,5 @@
 .parlour-docs-toc {
-    // DocsLayout's Toc dropdown reads this to line the link text up with its other items
+    // A Toc in a dropdown reads this to line the link text up with the panel's padding
     --parlour-docs-toc-rule-width: 3px;
 
     font-family: var(--parlour--font-family-inter-tight);
@@ -62,4 +62,38 @@
 
 .parlour-docs-toc .parlour-docs-toc__item--level-3 .parlour-docs-toc__link {
     padding-left: var(--parlour--spacing-large);
+}
+
+// In a dropdown (DocsTocDropdown, DocsLayout.TocDropdown) the button already says "On this page", so
+// the title is hidden (the nav keeps it as its name). The list loses its rule and runs to the
+// panel's sides, so the current link's accent bar sits on the panel's left edge while the text
+// keeps the panel's padding.
+.parlour-dropdown__panel .parlour-docs-toc .parlour-docs-toc__title {
+    display: none;
+}
+
+.parlour-dropdown__panel .parlour-docs-toc .parlour-docs-toc__list {
+    margin-inline: calc(-1 * var(--parlour--spacing-normal));
+    border-left: 0;
+}
+
+.parlour-dropdown__panel .parlour-docs-toc .parlour-docs-toc__link {
+    margin-left: 0;
+    padding: var(--parlour--spacing-x-small) var(--parlour--spacing-normal);
+    padding-left: calc(var(--parlour--spacing-normal) - var(--parlour-docs-toc-rule-width));
+}
+
+.parlour-dropdown__panel
+    .parlour-docs-toc
+    .parlour-docs-toc__item--level-3
+    .parlour-docs-toc__link {
+    padding-left: calc(
+        var(--parlour--spacing-normal) - var(--parlour-docs-toc-rule-width) +
+            var(--parlour--spacing-large)
+    );
+}
+
+// Nothing to list, so no button. Doubled up to outrank Dropdown's own display.
+.parlour-dropdown.parlour-dropdown:has(> .parlour-dropdown__panel > .parlour-docs-toc[hidden]) {
+    display: none;
 }

@@ -374,6 +374,19 @@ export const AutoToc: Story = {
     ),
 };
 
+// Main's `toc` shortcut, with no Toc column: a quiet sticky bar with the page's headings as a dropdown
+// at every width
+export const TocShortcut: Story = {
+    render: () => (
+        <DocsLayout>
+            <DocsLayout.Sidebar isSticky>{sampleSidebar}</DocsLayout.Sidebar>
+            <DocsLayout.Main toc>
+                <DocsLayout.Content>{sampleArticle}</DocsLayout.Content>
+            </DocsLayout.Main>
+        </DocsLayout>
+    ),
+};
+
 export const WithFooter: Story = {
     render: () => (
         <DocsLayout>

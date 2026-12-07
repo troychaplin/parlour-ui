@@ -1,0 +1,108 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DocsTocDropdownStories from './DocsTocDropdown.stories';
+
+<Meta of={DocsTocDropdownStories} />
+
+# Docs Toc Dropdown
+
+The page's "On this page" links behind a button, for anywhere on the page. Renders a [`Dropdown`](?path=/docs/components-elements-dropdown--docs) holding a [`DocsToc`](?path=/docs/components-navigation-docs-toc--docs), at every width. The button can be plain text or a [`Badge`](?path=/docs/components-elements-badge--docs) chip.
+
+## When to use
+
+- In `DocsLayout.Bar`, after the breadcrumb or on its own, where it keeps to the bar's end. `DocsLayout.Main`'s `toc` prop renders that bar for you.
+- In a header's meta row, beside a status `Badge` and project links, on a docs page without the Toc column.
+- Next to a header's prefix, in a toolbar, or anywhere else the page's headings are useful at hand.
+- On a page with the Toc column, set `hideWithColumn` so the dropdown only shows while the column is off screen.
+
+## Import
+
+```tsx
+import { DocsTocDropdown } from '@troychaplin/parlour-ui';
+```
+
+## Basic usage
+
+```tsx
+// The article's h2 and h3 headings, read from the page
+<DocsTocDropdown auto />
+
+// A Badge chip, lined up with the end of its button, for a header's meta row
+<DocsTocDropdown auto variant="badge" align="end" />
+
+// Handed over to DocsLayout's Toc column while that's showing
+<DocsTocDropdown auto hideWithColumn />
+
+// Your own list and button text
+<DocsTocDropdown items={items} label="Contents" />
+```
+
+`items`, `auto` and `selector` go to the `DocsToc` inside; see its docs for how `auto` finds the article's headings. With `auto`, the dropdown reads the content of the `DocsLayout.Main` it sits in, or the page's first DocsLayout article or `<main>` elsewhere. `label` is the button's text and the nav's name (default "On this page").
+
+`variant="badge"` draws the button as a Badge chip, on one of Badge's backgrounds set by `background` (`pale`, `light` (default), `medium`, `dark` or `white`). `background` does nothing in the plain variant, whose button takes the surrounding text's font and colour.
+
+`align` lines the panel up with the button's `start` (default) or `end` edge; use `end` for a button near the right of the page. Other props go on the `Dropdown`'s wrapper.
+
+With nothing to list (fewer than two headings with `auto`, or no `items`), the button hides.
+
+## Examples
+
+### Default
+
+<Canvas of={DocsTocDropdownStories.Default} />
+<Controls of={DocsTocDropdownStories.Default} />
+
+### Badge style
+
+<Canvas of={DocsTocDropdownStories.BadgeStyle} />
+
+### Badge backgrounds
+
+<Canvas of={DocsTocDropdownStories.BadgeBackgrounds} />
+
+### In a header's meta row
+
+The page's headings as a badge after the project links in a [`HeroHeader`](?path=/docs/components-headers-hero-header--docs)'s `meta`, on a page without the Toc column.
+
+<Canvas of={DocsTocDropdownStories.InAHeaderMetaRow} />
+
+### With the Toc column
+
+`hideWithColumn` hides the dropdown above 1348px, where `DocsLayout.Toc` shows the same links. Narrow the window to see the dropdown take over.
+
+<Canvas of={DocsTocDropdownStories.HideWithColumn} />
+
+## CSS classes
+
+| Class                                         | When applied                                                     |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| `parlour-docs-toc-dropdown`                   | Always, on the `Dropdown`'s wrapper                              |
+| `parlour-docs-toc-dropdown--badge`            | `variant` is `badge`                                             |
+| `parlour-docs-toc-dropdown--{background}`     | `variant` is `badge`; the `background`                           |
+| `parlour-docs-toc-dropdown--hide-with-column` | `hideWithColumn` is on; hidden while `DocsLayout.Toc` is showing |
+
+`Dropdown` and `DocsToc` keep their own classes inside. `DocsToc` styles any Toc in a dropdown panel: no title, and a list that runs to the panel's sides. The badge button comes from the same Sass mixin as `Badge` (`src/styles/mixins/_badge.scss`), so the two stay identical.
+
+## Design tokens
+
+| Token                                                   | Used for                                   |
+| ------------------------------------------------------- | ------------------------------------------ |
+| `--parlour--color-neutral-50` … `-950`, `--color-white` | Badge button backgrounds, borders, text    |
+| `--parlour--color-accent-secondary`                     | Badge hover on light backgrounds           |
+| `--parlour--color-accent-primary-light`                 | Badge hover on `medium` and `dark`         |
+| `--parlour--font-family-jetbrains-mono`                 | Badge button font                          |
+| `--parlour--font-size-2-x-small`                        | Badge button size                          |
+| `--parlour--font-weight-medium`                         | Badge button weight                        |
+| `--parlour--line-height-tight`                          | Badge button line height                   |
+| `--parlour--radius-sm`                                  | Badge button corners                       |
+| `--parlour--spacing-3-x-small`, `--spacing-x-small`     | Badge button padding                       |
+| `--parlour--spacing-2-x-small`                          | Gap between the button's text and chevron  |
+| `--parlour--layout-*`                                   | The 1348px breakpoint for `hideWithColumn` |
+
+The panel and its list use `Dropdown`'s and `DocsToc`'s tokens. The badge button's `1px` border and `0.06em` letter-spacing are raw values rather than design tokens, as in `Badge`.
+
+## Accessibility
+
+- The button is named by its visible text ("On this page", or your `label`), announced as expanded or collapsed, and Esc closes the panel and returns focus to it.
+- The `DocsToc` inside is a `<nav>` named by `label`, and marks the section being read with `aria-current="location"`.
+- On a page with the Toc column, set `hideWithColumn` so the page doesn't show two "On this page" navs at once.
+- The badge button uses Badge's backgrounds and text colours, which meet contrast.

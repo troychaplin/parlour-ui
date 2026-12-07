@@ -112,6 +112,7 @@ export {
 } from './components/DocsNav';
 export { DocsSearch, type DocsSearchProps } from './components/DocsSearch';
 export { DocsToc, type DocsTocProps, type DocsTocItem } from './components/DocsToc';
+export { DocsTocDropdown, type DocsTocDropdownProps } from './components/DocsTocDropdown';
 export { Pagination, type PaginationProps } from './components/Pagination/Pagination';
 export { PrevNext, type PrevNextProps, type PrevNextLink } from './components/PrevNext';
 

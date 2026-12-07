@@ -17,6 +17,12 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ `DocsTocDropdown`, the page's "On this page" links behind a button for anywhere on the page, such as a header's meta row. It shows at every width, can be a `Badge` chip with `variant="badge"` and `background`, and with `hideWithColumn` steps aside while `DocsLayout.Toc` is showing.
+
+_Added_ `DocsLayout.Main`'s `toc` prop: a sticky bar with the page's headings as a `DocsTocDropdown`, for pages without a breadcrumb. In `DocsLayout.Bar`, a `DocsTocDropdown` keeps to the bar's end; a bar holding only a Toc dropdown drops its divider and bottom padding, and steps aside while the Toc column shows if its dropdowns hand over to it.
+
+_Changed_ A sticky `DocsLayout.Bar` holding a `DocsTocDropdown` now also sticks above 1348px when the page has no Toc column.
+
 _Added_ `IconList`, a row of brand icons, each a link when it has an `href`, with `size`, `color`, `hoverColor`, `gap` and `justify` set from design tokens. `hasText` shows each item's label beside its icon, and `variant="badge"` draws each item as a `Badge` chip on one of Badge's backgrounds, set by `background`; Badge and the chip share one Sass mixin. `SiteHeader` and `SiteFooter` now render their social links with it and look the same. Their `parlour-site-header__social-link` and `parlour-site-footer__social-link` classes are replaced by `parlour-icon-list__link`.
 
 _Breaking_ `DocsLayout.Content`'s `contentWidth` now sets the default width of the blocks in the article, rather than the width of the whole article, and defaults to `aligncontent` instead of `alignwide`. Prose sits at reading width by default; pass `contentWidth="alignwide"` to keep every block wide as before.

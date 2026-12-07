@@ -1,0 +1,36 @@
+@use '../../styles/mixins/badge' as *;
+@use '../../styles/mixins/docs-layout' as *;
+
+// Badge variant: the button is the Badge chip (styles/mixins/_badge.scss), on one of its
+// backgrounds. The doubled root class outranks Dropdown's own button rules, whichever stylesheet
+// loads last.
+.parlour-docs-toc-dropdown.parlour-docs-toc-dropdown--badge {
+    @each $name, $colors in $badge-backgrounds {
+        &.parlour-docs-toc-dropdown--#{$name} {
+            @include badge-background($name, $with-hover: true);
+        }
+    }
+
+    .parlour-dropdown__button {
+        @include badge-surface;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--parlour-badge-hover);
+        }
+    }
+
+    .parlour-dropdown__chevron {
+        font-size: 1.2em;
+    }
+}
+
+// With hideWithColumn, the button steps aside while DocsLayout's Toc column is on screen: above its
+// breakpoint, and only when the column has something to list. `:has()` can't nest, so this looks
+// for a visible DocsToc inside the column, as DocsLayout does.
+@media (width > #{$docs-toc-breakpoint}) {
+    .parlour-docs-layout__main:has(> .parlour-docs-layout__toc .parlour-docs-toc:not([hidden]))
+        .parlour-docs-toc-dropdown--hide-with-column.parlour-dropdown {
+        display: none;
+    }
+}

@@ -66,7 +66,7 @@ Only `DocsLayout.Main` is needed. The grid adds a column for the sidebar only wh
 | Part                     | Renders                                                      | Holds                                                                            |
 | ------------------------ | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | `DocsLayout.Sidebar`     | `<aside aria-label="Documentation">`                         | Search and chapter nav, stacked with a gap                                       |
-| `DocsLayout.Main`        | `<main id="main">`                                           | The bar, content, footer and Toc                                                 |
+| `DocsLayout.Main`        | `<main id="main">`                                           | The bar, content, footer and Toc. `toc` adds a bar with the page's headings      |
 | `DocsLayout.Bar`         | `<div>`                                                      | A row above the article: a breadcrumb on the left, anything else right           |
 | `DocsLayout.Content`     | `<div>` around a left-aligned column                         | The article                                                                      |
 | `DocsLayout.Footer`      | `<footer>`                                                   | A row under the article: prev/next links, "Edit this page"                       |
@@ -133,7 +133,7 @@ The bar is a row with its children spread to either end, so a second child, like
 
 <Canvas of={DocsLayoutStories.WithToc} />
 
-Below 1348px the column hides and a `DocsLayout.TocDropdown` in the bar takes over: an "On this page" [`Dropdown`](?path=/docs/components-elements-dropdown--docs) after the breadcrumb, lined up with the bar's end. Pass it its own `DocsToc` with the same items; its title is hidden, since the button already says it. Above 1348px the dropdown hides. Without one, the links are simply hidden on narrower screens.
+Below 1348px the column hides and a `DocsLayout.TocDropdown` in the bar takes over: an "On this page" [`Dropdown`](?path=/docs/components-elements-dropdown--docs) after the breadcrumb, lined up with the bar's end. Pass it its own `DocsToc` with the same items; its title is hidden, since the button already says it. Above 1348px the dropdown hides. Without one, the links are simply hidden on narrower screens. To put the links elsewhere on the page, such as a header's meta row, use [`DocsTocDropdown`](?path=/docs/components-navigation-docs-toc-dropdown--docs), which shows at every width.
 
 Give the bar `isSticky` so the dropdown stays in reach as the reader scrolls. While the Toc is a dropdown, the bar sticks below the `topSpace` set on `DocsLayout` itself, and headings a link jumps to land below it. Set `topSpace` on the root rather than on the sidebar when the bar is sticky: a value on `DocsLayout.Sidebar` or `DocsLayout.Toc` only reaches that column. Once the Toc is a column, which sticks on its own, the bar scrolls away with the page.
 
@@ -144,6 +144,31 @@ Give the bar `isSticky` so the dropdown stays in reach as the reader scrolls. Wh
 Give each `DocsToc` `auto` and it reads the article's `h2` and `h3` headings that have an `id`, so you don't keep a second list. With fewer than two headings it hides, and the Toc column, the dropdown and a bar holding nothing else close up around it. The dropdown keeps to the bar's end even with no breadcrumb before it.
 
 <Canvas of={DocsLayoutStories.AutoToc} />
+
+#### The headings at every width
+
+[`DocsTocDropdown`](?path=/docs/components-navigation-docs-toc-dropdown--docs) shows at every width, so it also suits a page without the Toc column. In the bar it keeps to the bar's end, after a breadcrumb if there is one:
+
+```tsx
+<DocsLayout.Bar isSticky>
+    <Breadcrumb items={breadcrumb} />
+    <DocsTocDropdown auto hideWithColumn align="end" />
+</DocsLayout.Bar>
+```
+
+With `hideWithColumn`, it hands over to `DocsLayout.Toc` while the column is showing, and a bar that holds nothing else steps aside with it. On a page without the column, a sticky bar holding a `DocsTocDropdown` sticks at every width, not only below 1348px, since the dropdown is then the only way to the headings.
+
+A bar that holds only a Toc dropdown is a quiet row: no divider under it and no padding below the button, so the button sits at the top right of the article without covering it.
+
+Without a breadcrumb, `DocsLayout.Main`'s `toc` prop is a shortcut for that bar: it renders a sticky `DocsLayout.Bar` holding `<DocsTocDropdown auto hideWithColumn align="end" />` before the other parts. Don't add your own `DocsLayout.Bar` alongside it; for a breadcrumb, or a dropdown set up differently, write the bar yourself.
+
+```tsx
+<DocsLayout.Main toc>
+    <DocsLayout.Content>…</DocsLayout.Content>
+</DocsLayout.Main>
+```
+
+<Canvas of={DocsLayoutStories.TocShortcut} />
 
 ### Footer
 

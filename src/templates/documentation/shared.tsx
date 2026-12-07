@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SkipLink } from '../../components/SkipLink';
 import { SiteHeader } from '../../components/SiteHeader/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter/SiteFooter';
+import { DocsTocDropdown } from '../../components/DocsTocDropdown/DocsTocDropdown';
 import { DocsLayout } from '../../components/DocsLayout/DocsLayout';
 import { DocsNav } from '../../components/DocsNav/DocsNav';
 import { DocsSearch } from '../../components/DocsSearch/DocsSearch';
@@ -166,15 +167,13 @@ export const SiteFrame = ({
                 {nav}
             </DocsLayout.Sidebar>
 
-            <DocsLayout.Main>
-                {breadcrumb || hasToc ? (
+            {/* The page's headings are always a dropdown in the bar, beside the breadcrumb when
+                there is one; it hands over to the Toc column while that's showing */}
+            <DocsLayout.Main toc={!breadcrumb}>
+                {breadcrumb ? (
                     <DocsLayout.Bar isSticky>
-                        {breadcrumb ? <Breadcrumb items={breadcrumb} /> : null}
-                        {hasToc ? (
-                            <DocsLayout.TocDropdown>
-                                <DocsToc auto />
-                            </DocsLayout.TocDropdown>
-                        ) : null}
+                        <Breadcrumb items={breadcrumb} />
+                        <DocsTocDropdown auto hideWithColumn align="end" />
                     </DocsLayout.Bar>
                 ) : null}
 
@@ -213,7 +212,7 @@ export const SiteFrame = ({
 );
 
 // Status, version and project links, for HeroHeader's meta row under a project's title. The links
-// are icons pushed to the row's right end.
+// are badges pushed to the row's right end.
 export const ProjectSummary = () => (
     <>
         <Badge status="success">Released</Badge>
