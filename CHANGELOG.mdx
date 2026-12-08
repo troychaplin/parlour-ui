@@ -17,6 +17,8 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+_Added_ An experimental WordPress block theme generator, `pnpm build:block-theme`. It renders `SiteHeader`, `SiteFooter` and `Main` to HTML, converts them to blocks with Human Made's Block Runner, and writes a theme to `dist/block-theme/parlour/` with header and footer template parts, an index template, the c2b `theme.json`, Parlour's CSS and its fonts. Run `pnpm build` first. Block Runner needs Node 24.22.1 or later.
+
 _Added_ `DocsTocDropdown`, the page's "On this page" links behind a button for anywhere on the page, such as a header's meta row. It shows at every width, can be a `Badge` chip with `variant="badge"` and `background`, and with `hideWithColumn` steps aside while `DocsLayout.Toc` is showing.
 
 _Added_ `DocsLayout.Main`'s `toc` prop: a sticky bar with the page's headings as a `DocsTocDropdown`, for pages without a breadcrumb. In `DocsLayout.Bar`, a `DocsTocDropdown` keeps to the bar's end; a bar holding only a Toc dropdown drops its divider and bottom padding, and steps aside while the Toc column shows if its dropdowns hand over to it.

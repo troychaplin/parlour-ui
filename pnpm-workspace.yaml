@@ -2,6 +2,7 @@ engineStrict: true
 
 allowBuilds:
   '@parcel/watcher': true
+  block-runner: false
   esbuild: true
 
 peerDependencyRules:

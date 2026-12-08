@@ -10,7 +10,7 @@ export default tseslint.config(
     js.configs.recommended,
     ...tseslint.configs.strict,
     {
-        files: ['src/**/*.{ts,tsx}'],
+        files: ['src/**/*.{ts,tsx}', 'wordpress/**/*.{ts,tsx}'],
         plugins: {
             react,
             'react-hooks': reactHooks,

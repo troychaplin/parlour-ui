@@ -1,0 +1,23 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "landingPage": "/",
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "login": true,
+    "steps": [
+        {
+            "step": "activateTheme",
+            "themeFolderName": "parlour"
+        },
+        {
+            "step": "setSiteOptions",
+            "options": {
+                "blogname": "Parlour",
+                "show_on_front": "page",
+                "page_on_front": 2
+            }
+        }
+    ]
+}

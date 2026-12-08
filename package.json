@@ -63,6 +63,7 @@
     "scripts": {
         "dev": "npm run c2b && storybook dev -p 6006",
         "build": "vite build && vite build -c vite.config.components.ts && node scripts/build-components-scss.mjs && node scripts/build-components-dts.mjs && npm run c2b && node scripts/build-wordpress-scss.mjs && node scripts/build-inject-fonts.mjs && node scripts/build-cleanup.mjs",
+        "build:block-theme": "node scripts/build-block-theme.ts",
         "build-storybook": "storybook build",
         "c2b": "c2b generate",
         "test": "vitest run",
@@ -70,17 +71,17 @@
         "test:unit": "vitest run --project=unit",
         "test:storybook": "vitest --project=storybook",
         "test:coverage": "vitest run --coverage",
-        "lint": "eslint src/",
-        "lint:fix": "eslint src/ --fix",
-        "format": "prettier --write 'src/**/*.{ts,tsx,scss}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
-        "format:check": "prettier --check 'src/**/*.{ts,tsx,scss}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
+        "lint": "eslint src/ wordpress/",
+        "lint:fix": "eslint src/ wordpress/ --fix",
+        "format": "prettier --write 'src/**/*.{ts,tsx,scss}' 'wordpress/**/*.{ts,tsx,json}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
+        "format:check": "prettier --check 'src/**/*.{ts,tsx,scss}' 'wordpress/**/*.{ts,tsx,json}' 'scripts/**/*.{mjs,ts}' '.storybook/**/*.{ts,tsx}' '*.{ts,mjs}'",
         "typecheck": "tsc --noEmit",
         "size": "size-limit",
         "prepare": "husky",
         "release": "node release.mjs"
     },
     "lint-staged": {
-        "src/**/*.{ts,tsx}": [
+        "{src,wordpress}/**/*.{ts,tsx}": [
             "eslint --fix",
             "prettier --write"
         ],
@@ -132,6 +133,7 @@
         "@vitejs/plugin-react": "^6.3.1",
         "@vitest/browser-playwright": "^5.1.2",
         "@vitest/coverage-v8": "^5.1.2",
+        "block-runner": "^1.0.1",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-jsx-a11y": "^6.10.2",
