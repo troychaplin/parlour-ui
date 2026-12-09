@@ -140,12 +140,12 @@ return <span>...</span>;
 
 ## Changelog
 
-Format: [Keep a Changelog](https://keepachangelog.com/). Add entries under `## [Unreleased]` in `CHANGELOG.mdx`:
+Format: [Keep a Changelog](https://keepachangelog.com/). Add each entry as a list item under `## [Unreleased]` in `CHANGELOG.mdx`, one bullet per change, with no blank lines between them:
 
 ```
-_Added_ Brief description of what was added.
-_Changed_ Brief description of what changed.
-_Fixed_ Brief description of what was fixed.
+- _Added_ Brief description of what was added.
+- _Changed_ Brief description of what changed.
+- _Fixed_ Brief description of what was fixed.
 ```
 
 Prefixes: `_Added_`, `_Changed_`, `_Fixed_`, `_Removed_`, `_Deprecated_`, `_Breaking_`, `_Security_`. Use `_Breaking_` for any change that makes consumers change their code. Before 1.0 that ships in a

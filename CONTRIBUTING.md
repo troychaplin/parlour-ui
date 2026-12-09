@@ -54,7 +54,7 @@ exceptions.
 
 ## Changelog and pull requests
 
-- Add a line under `## [Unreleased]` in `CHANGELOG.mdx`, starting with `_Added_`, `_Changed_`,
+- Add a bullet under `## [Unreleased]` in `CHANGELOG.mdx`, starting with `_Added_`, `_Changed_`,
   `_Fixed_`, `_Removed_`, `_Deprecated_`, `_Breaking_` or `_Security_`. Use `_Breaking_` whenever
   consumers have to change their code.
 - Fill in the sections of `.github/pull_request_template.md`, and only tick the checklist items you

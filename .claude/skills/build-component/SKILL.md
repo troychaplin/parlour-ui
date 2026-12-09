@@ -50,8 +50,8 @@ file is what silently drops a component from the build.
 
 ### 7. Changelog
 
-Add an entry under `## [Unreleased]` in `CHANGELOG.mdx`, [Keep a Changelog](https://keepachangelog.com/)
-format. Prefix with a keyword: `_Added_`, `_Changed_`, `_Fixed_`, `_Removed_`, `_Deprecated_`,
+Add a bullet under `## [Unreleased]` in `CHANGELOG.mdx`, [Keep a Changelog](https://keepachangelog.com/)
+format (`- _Added_ …`). Prefix with a keyword: `_Added_`, `_Changed_`, `_Fixed_`, `_Removed_`, `_Deprecated_`,
 `_Breaking_`, `_Security_`. Use `_Breaking_` for any change that makes consumers change their code (a minor release before 1.0, a major one after).
 
 ### 8. Verify
