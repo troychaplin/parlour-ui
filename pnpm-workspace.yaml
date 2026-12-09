@@ -64,3 +64,6 @@ minimumReleaseAgeExclude:
   - sass@1.108.0
   - storybook@10.6.6 || 11.0.2
   - '@rollup/rollup-android-x64@4.70.0'
+
+overrides:
+  '@troychaplin/component2block': link:../component2block
