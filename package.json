@@ -63,7 +63,7 @@
     "scripts": {
         "dev": "npm run c2b && storybook dev -p 6006",
         "build": "vite build && vite build -c vite.config.components.ts && node scripts/build-components-scss.mjs && node scripts/build-components-dts.mjs && npm run c2b && node scripts/build-wordpress-scss.mjs && node scripts/build-inject-fonts.mjs && node scripts/build-cleanup.mjs",
-        "build:block-theme": "node scripts/build-block-theme.ts",
+        "build:block-theme": "npm run c2b && node scripts/build-block-theme.ts",
         "build-storybook": "storybook build",
         "c2b": "c2b generate",
         "test": "vitest run",

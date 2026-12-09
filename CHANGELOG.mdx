@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Prefix the change with one of these keywords:
+Add each change as a list item under its release, starting with one of these keywords:
 
 - _Added_: for new features.
 - _Breaking_: for higher visibility of breaking changes
@@ -17,301 +17,191 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
-_Added_ An experimental WordPress block theme generator, `pnpm build:block-theme`. It renders `SiteHeader`, `SiteFooter` and `Main` to HTML, converts them to blocks with Human Made's Block Runner, and writes a theme to `dist/block-theme/parlour/` with header and footer template parts, an index template, the c2b `theme.json`, Parlour's CSS and its fonts. Run `pnpm build` first. Block Runner needs Node 24.22.1 or later.
-
-_Added_ `DocsTocDropdown`, the page's "On this page" links behind a button for anywhere on the page, such as a header's meta row. It shows at every width, can be a `Badge` chip with `variant="badge"` and `background`, and with `hideWithColumn` steps aside while `DocsLayout.Toc` is showing.
-
-_Added_ `DocsLayout.Main`'s `toc` prop: a sticky bar with the page's headings as a `DocsTocDropdown`, for pages without a breadcrumb. In `DocsLayout.Bar`, a `DocsTocDropdown` keeps to the bar's end; a bar holding only a Toc dropdown drops its divider and bottom padding, and steps aside while the Toc column shows if its dropdowns hand over to it.
-
-_Changed_ A sticky `DocsLayout.Bar` holding a `DocsTocDropdown` now also sticks above 1348px when the page has no Toc column.
-
-_Added_ `IconList`, a row of brand icons, each a link when it has an `href`, with `size`, `color`, `hoverColor`, `gap` and `justify` set from design tokens. `hasText` shows each item's label beside its icon, and `variant="badge"` draws each item as a `Badge` chip on one of Badge's backgrounds, set by `background`; Badge and the chip share one Sass mixin. `SiteHeader` and `SiteFooter` now render their social links with it and look the same. Their `parlour-site-header__social-link` and `parlour-site-footer__social-link` classes are replaced by `parlour-icon-list__link`.
-
-_Breaking_ `DocsLayout.Content`'s `contentWidth` now sets the default width of the blocks in the article, rather than the width of the whole article, and defaults to `aligncontent` instead of `alignwide`. Prose sits at reading width by default; pass `contentWidth="alignwide"` to keep every block wide as before.
-
-_Added_ Left-aligned wide and full blocks in `DocsLayout.Content`. Blocks line up on the column's left edge at the content width, `alignwide` blocks extend to the right, and `alignfull` blocks run through the right gutter to the Toc's divider or the screen's edge. An `Article` with `isConstrained` inside it lays out its blocks the same way.
-
-_Added_ `is-content-justification-left` layout rules, matching what WordPress emits for a constrained layout justified left. Included in the full stylesheet and both WordPress stylesheets.
-
-_Fixed_ Captions use `neutral-800` instead of `warning`. The yellow caption colour from the base styles reached every bare `figcaption` and, through `theme-parlour.json`, every core Image, Gallery and Table caption in WordPress, where it was almost unreadable on the page background.
-
-_Changed_ Links hover to `accent-secondary` instead of `error`. As a palette colour it reaches `theme-parlour.json` as a preset variable rather than a hardcoded hex value.
-
-_Fixed_ `block-theme.css` now includes the `alignsmall` and `aligncontent` widths that the components' `maxWidth` props set, the extra space around block components in a flow, and the heading bottom-margin reset. Before, a component with `maxWidth="small"` or `"content"` wasn't constrained in a block theme.
-
-_Changed_ `Article` now has a `parlour-article` class and spaces its direct children as prose: a flow gap between paragraphs and lists, more space around code blocks, tables, figures, quotes and content lists, and headings with more space above than below. Before, an article's children got only browser default margins, so a table or code block straight after a heading sat right against it.
-
-_Changed_ Headings directly inside an `Article` use a smaller, reading-sized scale: `h2` at `font-size-x-large`, `h3` at `font-size-large` (at least 1.2× the body text), and `h4`–`h6` at `font-size-medium`. Headings outside an article keep the global sizes.
-
-_Added_ `isConstrained` on `Article`, for an article placed straight in `Main`: it lays out its children like `Main`'s content, so a post body gets the prose spacing and keeps its wide figures and full-width containers. The Post template now puts its body in one, so posts and docs pages share the same body spacing and heading sizes.
-
-_Fixed_ `Table` gets the same block spacing as `CodeBlock` and `Figure` in a Main or Container flow.
-
-_Added_ `description` and `meta` on `HeroHeader`. The description is the same intro as `SectionHeader`'s, and `meta` puts a row under a dividing line like `PostMeta`, so a docs page opens the same way a post does. In a Main or docs flow, a header with either one stands as far from what follows as a block component does.
-
-_Changed_ `SectionHeader`'s title is `neutral-900` instead of `neutral-950`, the same as `HeroHeader`'s, so post and docs page headers match.
-
-_Changed_ The Single Page Project and Project Docs Page templates use the new header and put their body in an `Article`, and Single Page Project has an image after the header, matching Block Finder Docs.
-
-_Changed_ The Block Finder Docs and Single Page Project templates use `HeroHeader`'s `description` and `meta`, and Block Finder Docs has an image after the header, as a post does.
-
-_Added_ Block Finder Docs template, a long reference page in an `Article`, for checking prose spacing.
+- _Added_ An experimental WordPress block theme generator, `pnpm build:block-theme`. It renders `SiteHeader`, `SiteFooter` and `Main` to HTML, converts them to blocks with Human Made's Block Runner, and writes a theme to `dist/block-theme/parlour/` with header and footer template parts, an index template, the c2b `theme.json`, Parlour's CSS and its fonts. Run `pnpm build` first. Block Runner needs Node 24.22.1 or later.
+- _Changed_ `block-theme.css` now reads every design token from `theme.json` first, through component2block's new `parlour-tokens.wp.css` (`--parlour--color-black: var(--wp--preset--color--black, #191919)`). A theme's `theme.json` or a Global Styles change now reaches Parlour's components as well as WordPress's blocks. With Parlour's own `theme.json` values the result looks the same as before.
+- _Changed_ The generated block theme's `theme.json` is component2block's `theme-parlour.json` with `wordpress/theme/theme.config.ts` (template part areas and theme overrides) merged on top. Parlour's presets are the theme's own, so Global Styles and style variations can change them. The theme turns off WordPress's default palette and font sizes, which otherwise win over Parlour's presets with the same slugs (`black`, `white`, `small` to `x-large`). The theme loads one stylesheet, `theme.css`, instead of the full library stylesheet. That file is modern-normalize, then `block-theme.css`, then the styles of only the components the theme renders. Tokens are declared once, and fonts load only from `theme.json`.
+- _Changed_ `block-theme.css` now includes the global styles: font smoothing, focus rings and selection colours.
+- _Added_ `DocsTocDropdown`, the page's "On this page" links behind a button for anywhere on the page, such as a header's meta row. It shows at every width, can be a `Badge` chip with `variant="badge"` and `background`, and with `hideWithColumn` steps aside while `DocsLayout.Toc` is showing.
+- _Added_ `DocsLayout.Main`'s `toc` prop: a sticky bar with the page's headings as a `DocsTocDropdown`, for pages without a breadcrumb. In `DocsLayout.Bar`, a `DocsTocDropdown` keeps to the bar's end; a bar holding only a Toc dropdown drops its divider and bottom padding, and steps aside while the Toc column shows if its dropdowns hand over to it.
+- _Changed_ A sticky `DocsLayout.Bar` holding a `DocsTocDropdown` now also sticks above 1348px when the page has no Toc column.
+- _Added_ `IconList`, a row of brand icons, each a link when it has an `href`, with `size`, `color`, `hoverColor`, `gap` and `justify` set from design tokens. `hasText` shows each item's label beside its icon, and `variant="badge"` draws each item as a `Badge` chip on one of Badge's backgrounds, set by `background`; Badge and the chip share one Sass mixin. `SiteHeader` and `SiteFooter` now render their social links with it and look the same. Their `parlour-site-header__social-link` and `parlour-site-footer__social-link` classes are replaced by `parlour-icon-list__link`.
+- _Breaking_ `DocsLayout.Content`'s `contentWidth` now sets the default width of the blocks in the article, rather than the width of the whole article, and defaults to `aligncontent` instead of `alignwide`. Prose sits at reading width by default; pass `contentWidth="alignwide"` to keep every block wide as before.
+- _Added_ Left-aligned wide and full blocks in `DocsLayout.Content`. Blocks line up on the column's left edge at the content width, `alignwide` blocks extend to the right, and `alignfull` blocks run through the right gutter to the Toc's divider or the screen's edge. An `Article` with `isConstrained` inside it lays out its blocks the same way.
+- _Added_ `is-content-justification-left` layout rules, matching what WordPress emits for a constrained layout justified left. Included in the full stylesheet and both WordPress stylesheets.
+- _Fixed_ Captions use `neutral-800` instead of `warning`. The yellow caption colour from the base styles reached every bare `figcaption` and, through `theme-parlour.json`, every core Image, Gallery and Table caption in WordPress, where it was almost unreadable on the page background.
+- _Changed_ Links hover to `accent-secondary` instead of `error`. As a palette colour it reaches `theme-parlour.json` as a preset variable rather than a hardcoded hex value.
+- _Fixed_ `block-theme.css` now includes the `alignsmall` and `aligncontent` widths that the components' `maxWidth` props set, the extra space around block components in a flow, and the heading bottom-margin reset. Before, a component with `maxWidth="small"` or `"content"` wasn't constrained in a block theme.
+- _Changed_ `Article` now has a `parlour-article` class and spaces its direct children as prose: a flow gap between paragraphs and lists, more space around code blocks, tables, figures, quotes and content lists, and headings with more space above than below. Before, an article's children got only browser default margins, so a table or code block straight after a heading sat right against it.
+- _Changed_ Headings directly inside an `Article` use a smaller, reading-sized scale: `h2` at `font-size-x-large`, `h3` at `font-size-large` (at least 1.2× the body text), and `h4`–`h6` at `font-size-medium`. Headings outside an article keep the global sizes.
+- _Added_ `isConstrained` on `Article`, for an article placed straight in `Main`: it lays out its children like `Main`'s content, so a post body gets the prose spacing and keeps its wide figures and full-width containers. The Post template now puts its body in one, so posts and docs pages share the same body spacing and heading sizes.
+- _Fixed_ `Table` gets the same block spacing as `CodeBlock` and `Figure` in a Main or Container flow.
+- _Added_ `description` and `meta` on `HeroHeader`. The description is the same intro as `SectionHeader`'s, and `meta` puts a row under a dividing line like `PostMeta`, so a docs page opens the same way a post does. In a Main or docs flow, a header with either one stands as far from what follows as a block component does.
+- _Changed_ `SectionHeader`'s title is `neutral-900` instead of `neutral-950`, the same as `HeroHeader`'s, so post and docs page headers match.
+- _Changed_ The Single Page Project and Project Docs Page templates use the new header and put their body in an `Article`, and Single Page Project has an image after the header, matching Block Finder Docs.
+- _Changed_ The Block Finder Docs and Single Page Project templates use `HeroHeader`'s `description` and `meta`, and Block Finder Docs has an image after the header, as a post does.
+- _Added_ Block Finder Docs template, a long reference page in an `Article`, for checking prose spacing.
 
 ## [0.6.3] - 2026-12-05
 
-_Added_ `Table` component, built from `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableHeader` and `TableCell` parts. It has a caption (which can be visually hidden), the same five colours as `Container`, `striped`, `bordered` and `compact` variants, a sticky header, and a keyboard-scrollable wrapper for wide or tall tables.
-
-_Breaking_ `Aside`'s inner sticky wrapper is now `parlour-aside__sticky` instead of `sticky`, and the unstyled `relative` class is gone (`parlour-aside` sets `position: relative` itself). Update any CSS that targeted `.sticky` or `.relative`.
-
-_Added_ `className` and attribute passthrough on `Article` and `Figure`.
-
-_Added_ `topSpace` on `DocsLayout`, which sets the sticky offset for every part, so a sticky `DocsLayout.Bar` sits below a fixed header.
-
-_Added_ `className` and attribute passthrough on `Body`, `ButtonGroup`, `Column`, `Column.Content`, `InfoBar` and `SiteHeader`.
-
-_Added_ Exported types `ArticleProps`, `AsideProps`, `BodyProps`, `MainProps`, `InfoBarProps`, `ColumnProps`, `ColumnContentProps`, `ButtonGroupProps`, `DocsNavVariant`, `LinkProviderProps`, `LinkComponent` and `LinkNavigate`.
-
-_Changed_ `Column` with `cols="4"` now shows four columns above tablet width (two between mobile and tablet).
-
-_Changed_ `Container`'s `as` no longer accepts `ul` or `ol`, which put a `<div>` directly inside a list.
-
-_Changed_ Article, Aside, Info Bar and Link Provider moved or were renamed in the Storybook sidebar, so their docs URLs changed.
-
-_Fixed_ A disabled `Button` no longer changes colour on hover, and a `color="link"` Button with an `href` keeps its own hover colour. Added the missing `rounded="xl"` style.
-
-_Fixed_ `Card` and `CodeBlock` with `pale` had no styles; they now match `Container`'s pale surface.
-
-_Fixed_ A `SectionHeader` with `level={1}` in a dark or medium `Container` was dark on dark; its title now turns white.
-
-_Fixed_ `InfoBar` without a `date` no longer raises a hydration error when the server and browser disagree on the day.
-
-_Fixed_ `Column.Content` only resets the margins of its direct children, so nested lists and quotes keep theirs.
-
-_Fixed_ `Dropdown` with `align="start"` keeps its right edge on screen; modified clicks (⌘/Ctrl-click) on links in a Dropdown or collapsed menu no longer close it.
-
-_Fixed_ `Pagination` clamps an out-of-range `currentPage`, and drops `aria-disabled` from the plain-text Prev/Next.
-
-_Fixed_ `DocsSearch` exposes its shortcut through `aria-keyshortcuts` and works in Safari before 17.4. `DocsToc` no longer warns about `useLayoutEffect` during React 18 server rendering.
-
-_Fixed_ The Toc dropdown in `DocsLayout` lines its links up with the 3px rule `DocsToc` actually draws.
-
-_Fixed_ Component docs whose props, defaults, classes or tokens disagreed with the code (Button, ButtonGroup, Card, CodeBlock, Main, SiteFooter, Container, DocsLayout, DocsToc and others), and broken links between docs pages.
-
-_Fixed_ The npm package no longer ships unused sample images or type declarations for story data and docs pages, cutting it from 1.66 MB to about 480 kB.
-
-_Fixed_ Storybook docs: the About page lists all 36 components, the Next.js guide lists every client component, the Spacing, Colors and Typography pages match the tokens, and the Accessibility page reflects shipped reduced-motion support.
-
-_Fixed_ README now lists every client component and every component that uses `LinkProvider`, and the token and size-budget figures match the code.
+- _Added_ `Table` component, built from `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableHeader` and `TableCell` parts. It has a caption (which can be visually hidden), the same five colours as `Container`, `striped`, `bordered` and `compact` variants, a sticky header, and a keyboard-scrollable wrapper for wide or tall tables.
+- _Breaking_ `Aside`'s inner sticky wrapper is now `parlour-aside__sticky` instead of `sticky`, and the unstyled `relative` class is gone (`parlour-aside` sets `position: relative` itself). Update any CSS that targeted `.sticky` or `.relative`.
+- _Added_ `className` and attribute passthrough on `Article` and `Figure`.
+- _Added_ `topSpace` on `DocsLayout`, which sets the sticky offset for every part, so a sticky `DocsLayout.Bar` sits below a fixed header.
+- _Added_ `className` and attribute passthrough on `Body`, `ButtonGroup`, `Column`, `Column.Content`, `InfoBar` and `SiteHeader`.
+- _Added_ Exported types `ArticleProps`, `AsideProps`, `BodyProps`, `MainProps`, `InfoBarProps`, `ColumnProps`, `ColumnContentProps`, `ButtonGroupProps`, `DocsNavVariant`, `LinkProviderProps`, `LinkComponent` and `LinkNavigate`.
+- _Changed_ `Column` with `cols="4"` now shows four columns above tablet width (two between mobile and tablet).
+- _Changed_ `Container`'s `as` no longer accepts `ul` or `ol`, which put a `<div>` directly inside a list.
+- _Changed_ Article, Aside, Info Bar and Link Provider moved or were renamed in the Storybook sidebar, so their docs URLs changed.
+- _Fixed_ A disabled `Button` no longer changes colour on hover, and a `color="link"` Button with an `href` keeps its own hover colour. Added the missing `rounded="xl"` style.
+- _Fixed_ `Card` and `CodeBlock` with `pale` had no styles; they now match `Container`'s pale surface.
+- _Fixed_ A `SectionHeader` with `level={1}` in a dark or medium `Container` was dark on dark; its title now turns white.
+- _Fixed_ `InfoBar` without a `date` no longer raises a hydration error when the server and browser disagree on the day.
+- _Fixed_ `Column.Content` only resets the margins of its direct children, so nested lists and quotes keep theirs.
+- _Fixed_ `Dropdown` with `align="start"` keeps its right edge on screen; modified clicks (⌘/Ctrl-click) on links in a Dropdown or collapsed menu no longer close it.
+- _Fixed_ `Pagination` clamps an out-of-range `currentPage`, and drops `aria-disabled` from the plain-text Prev/Next.
+- _Fixed_ `DocsSearch` exposes its shortcut through `aria-keyshortcuts` and works in Safari before 17.4. `DocsToc` no longer warns about `useLayoutEffect` during React 18 server rendering.
+- _Fixed_ The Toc dropdown in `DocsLayout` lines its links up with the 3px rule `DocsToc` actually draws.
+- _Fixed_ Component docs whose props, defaults, classes or tokens disagreed with the code (Button, ButtonGroup, Card, CodeBlock, Main, SiteFooter, Container, DocsLayout, DocsToc and others), and broken links between docs pages.
+- _Fixed_ The npm package no longer ships unused sample images or type declarations for story data and docs pages, cutting it from 1.66 MB to about 480 kB.
+- _Fixed_ Storybook docs: the About page lists all 36 components, the Next.js guide lists every client component, the Spacing, Colors and Typography pages match the tokens, and the Accessibility page reflects shipped reduced-motion support.
+- _Fixed_ README now lists every client component and every component that uses `LinkProvider`, and the token and size-budget figures match the code.
 
 ## [0.6.2] - 2026-12-05
 
-_Added_ Social icon links on `SiteHeader`, with the same props as `SiteFooter` (`github`, `wordpress`, `x` and the rest). They're a size larger and darker than the footer's, and stay in the header on small screens.
-
-_Added_ `npm` to the social links on `SiteHeader` and `SiteFooter`.
-
-_Added_ `maxWidth` on `SiteFooter` (`aligncontent`, `alignwide` or `alignfull`), to match `SiteHeader`.
+- _Added_ Social icon links on `SiteHeader`, with the same props as `SiteFooter` (`github`, `wordpress`, `x` and the rest). They're a size larger and darker than the footer's, and stay in the header on small screens.
+- _Added_ `npm` to the social links on `SiteHeader` and `SiteFooter`.
+- _Added_ `maxWidth` on `SiteFooter` (`aligncontent`, `alignwide` or `alignfull`), to match `SiteHeader`.
 
 ## [0.6.1] - 2026-12-05
 
-_Changed_ `DocsLayout.Content` is now `alignwide` by default. Pass `contentWidth="aligncontent"` for the narrower reading width it used before.
-
-_Changed_ `DocsLayout`'s bar, content and footer now use the gutter as padding on both sides, instead of the smaller page padding on the right.
+- _Changed_ `DocsLayout.Content` is now `alignwide` by default. Pass `contentWidth="aligncontent"` for the narrower reading width it used before.
+- _Changed_ `DocsLayout`'s bar, content and footer now use the gutter as padding on both sides, instead of the smaller page padding on the right.
 
 ## [0.6.0] - 2026-12-05
 
-_Added_ `Badge`, a short label in small mono capitals on one of `Container`'s backgrounds (`color`), with an optional `status` dot in success, info, warning or error.
-
-_Added_ `variant="simple"` on `DocsNav`, for sites that don't track what's been read: the current page gets a filled accent circle and every other page a dashed one.
-
-_Added_ `external` on `DocsNav.Item`, for links to another site. It renders a plain `<a>` with a ↗ and the host for screen readers, is never current, and isn't counted by `progress="auto"`.
-
-_Added_ `auto` and `selector` on `DocsToc`, to build the list from the `h2[id]` and `h3[id]` headings in the article beside it, kept up to date as the content changes. Below two headings it hides, and `DocsLayout` closes up the Toc column, the dropdown and an otherwise empty bar.
-
-_Added_ `headingId` on `SectionHeader`, to put an `id` on the heading itself rather than the `<header>`.
-
-_Added_ `navigate` on `LinkProvider`, and `useLinkNavigate`. With it, site-relative links inside an `Article`'s HTML string change page through your router instead of reloading.
-
-_Added_ `onSearch` and `value` on `DocsSearch`, to handle a search in your app instead of loading the `action` URL, and to keep the field's text in step with the current query.
-
-_Changed_ `Article` is now a client component, so it can hand links to `LinkProvider`'s `navigate`.
-
-_Fixed_ `DocsNav` status icons now line up with the first line of a title that wraps, instead of its middle.
-
-_Fixed_ `DocsLayout.TocDropdown` stays at the end of `DocsLayout.Bar` when it's the bar's only child, so there's no need for a placeholder before it.
+- _Added_ `Badge`, a short label in small mono capitals on one of `Container`'s backgrounds (`color`), with an optional `status` dot in success, info, warning or error.
+- _Added_ `variant="simple"` on `DocsNav`, for sites that don't track what's been read: the current page gets a filled accent circle and every other page a dashed one.
+- _Added_ `external` on `DocsNav.Item`, for links to another site. It renders a plain `<a>` with a ↗ and the host for screen readers, is never current, and isn't counted by `progress="auto"`.
+- _Added_ `auto` and `selector` on `DocsToc`, to build the list from the `h2[id]` and `h3[id]` headings in the article beside it, kept up to date as the content changes. Below two headings it hides, and `DocsLayout` closes up the Toc column, the dropdown and an otherwise empty bar.
+- _Added_ `headingId` on `SectionHeader`, to put an `id` on the heading itself rather than the `<header>`.
+- _Added_ `navigate` on `LinkProvider`, and `useLinkNavigate`. With it, site-relative links inside an `Article`'s HTML string change page through your router instead of reloading.
+- _Added_ `onSearch` and `value` on `DocsSearch`, to handle a search in your app instead of loading the `action` URL, and to keep the field's text in step with the current query.
+- _Changed_ `Article` is now a client component, so it can hand links to `LinkProvider`'s `navigate`.
+- _Fixed_ `DocsNav` status icons now line up with the first line of a title that wraps, instead of its middle.
+- _Fixed_ `DocsLayout.TocDropdown` stays at the end of `DocsLayout.Bar` when it's the bar's only child, so there's no need for a placeholder before it.
 
 ## [0.5.0] - 2026-12-05
 
-_Added_ `Icon`, a set of interface icons (`sidebar`, `menu`, `close`, `chevron-down`, `expand`, `collapse`, `search`, `arrow-left`, `arrow-right`) drawn in the text colour at the text size. DocsLayout, DocsNav and DocsSearch use it in place of their own inline SVGs.
-
-_Added_ `Dropdown`, a text button that opens a small panel of links or other content beneath it, lined up with its start or end edge. It uses the popover API, so it opens and closes without JavaScript.
-
-_Added_ `IconButton`, a square icon-only button with a visually hidden label. With `openIcon`, it swaps icons while the panel it opens is open.
-
-_Added_ `DocsToc`, an "On this page" list of links to the article's headings that marks the section being read.
-
-_Added_ `PrevNext`, links to the pages before and after the current one, for the end of a docs page or between blog posts.
-
-_Added_ `SiteHeader` folds `navItems` into a dropdown menu below tablet width, opened by a menu button at the end of the header. New `menuLabel` and `navId` props.
-
-_Added_ `DocsSearch` `shortcutKey` prop: ⌘ or Ctrl and the key focus the field, opening a collapsed sidebar first.
-
-_Added_ `DocsNav.Chapter` `progress="auto"` counts the read pages among its items ("2/11", read as "2 of 11 read"). `DocsNav` scrolls the current page's link into view in a sidebar or panel that scrolls on its own; `scrollToCurrent={false}` turns it off.
-
-_Changed_ `DocsNav.Chapter` opens and marks itself current when one of its items has `status="current"`, unless `isOpen` or `isCurrent` is passed.
-
-_Changed_ `DocsLayout.MenuButton` is now an `IconButton`: its icons are `parlour-icon` elements rather than `parlour-docs-layout__menu-icon`.
-
-_Fixed_ Per-component entry points (`@troychaplin/parlour-ui/DocsNav` and the rest) put each `'use client'` module in a chunk of its own instead of marking the whole entry as client code. A Server Component can now use a compound's parts, such as `<DocsNav.Chapter>` and `<DocsNav.Item>`, imported from its entry point. Before this, Next.js failed with "Element type is invalid" because it read the part off a client reference.
-
-_Added_ `SiteHeader` `start` prop, for a control before the title such as `DocsLayout.MenuButton`.
-
-_Added_ `Breadcrumb`, the trail of pages leading to the current one. Earlier pages link through `LinkProvider` in the surrounding text's colour and weight, with a thin underline on hover; the last is marked `aria-current="page"`. Takes a custom `separator`.
-
-_Changed_ The SCSS variables partial now includes the `layout` tokens (`$parlour-layout-content-size`, `$parlour-layout-sidebar-medium` and the rest), for use in `@media` queries.
-
-_Added_ `SiteHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `Container`. Defaults to `alignwide`.
-
-_Added_ `DocsNav`, a chapter navigation for documentation sidebars. `DocsNav.Chapter` is a native `<details>` that opens and closes without JavaScript, with an optional `prefix` and reading `progress`. `DocsNav.Item` links a page and marks it `read`, `current` or `unread`. An expand / collapse all button sits above the chapters; `showToggleAll={false}` leaves it out.
-
-_Added_ `DocsSearch`, a search field for documentation sidebars. It submits a GET form to `action` with the query in `s`, and can show a `shortcutHint`.
-
-_Added_ `DocsLayout`, a full-width layout for documentation pages. Every part is an optional slot, exported both on `DocsLayout` and on its own (`DocsLayoutSidebar` and so on): `DocsLayout.Sidebar` (an `<aside>` that can be sticky, and with `collapse="dropdown"` or `"drawer"` folds away below 1024px into a panel opened by `DocsLayout.MenuButton`), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` (a row for a breadcrumb and an action), `DocsLayout.Content`, `DocsLayout.Footer` (a row for prev/next links) and `DocsLayout.Toc` (an on-this-page column inside `Main`, beside the content under the bar on wide screens, with `DocsLayout.TocDropdown` carrying its links in the bar below 1348px). `DocsLayout.Bar` takes `isSticky`, keeping that dropdown in reach on narrower screens. A bar holding only the dropdown hides on wide screens, where it would be empty. The grids add the sidebar and Toc columns only when they're present. `sidebarWidth` and `tocWidth` pick from the new `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens, and spacing, dividers and the sticky offset can be overridden through `--parlour-docs-*` custom properties.
-
-_Changed_ `Container` only adds side padding when `color` is set. A Container without a colour is a plain width wrapper, so an `alignwide` one lines up with other wide blocks.
-
-_Added_ Global spacing for block components in a flow: `Figure`, `CodeBlock`, `ContentList` and `Quote` get `spacing-2-x-large` above and below them inside `Main` or a `Container`, so they no longer sit flush against the text around them. Text keeps the `spacing-normal` flow gap.
-
-_Changed_ A `Figure` placed straight after a `Container` has no top margin, so it sits flush against the section above.
-
-_Added_ `Figure` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`) for block figures, matching `Container`. Floated figures keep using `size`.
-
-_Added_ `PostMeta`, a post byline with the author's avatar, name and details, and the published and updated dates.
-
-_Added_ `SectionHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `ContentList` and `Container`.
-
-_Added_ `SectionHeader` `description` prop: an intro paragraph below the title, sized to match `size`.
-
-_Added_ `Container` `border` prop (`none`, `top`, `bottom`, `both`, `all`) with a border colour matched to each `color`. `none` is the default.
-
-_Breaking_ `light` and `white` Containers are no longer bordered by default. Add `border="all"` to keep the previous look (top and bottom only on full-width Containers).
-
-_Fixed_ Two stacked full-width bordered `Container`s drew a doubled line where they meet.
-
-_Changed_ Rewrote the `Container` docs and stories, which still described the removed `bgType` prop.
-
-_Added_ `SectionHeader` `divider` prop (`0`–`4`) for the rule's width in pixels. `1` is the default and matches the previous rule; `0` removes the rule and the space above it.
-
-_Fixed_ `FlexGroup`'s `gap`, `padding` and `margin` had no effect for any value but `none`: the generated classes had a doubled dash (`parlour-flex-group--gap--large`) since the rename to `parlour` in 0.3.0. `SiteHeader` and `InfoBar` now get their intended gap when their items wrap.
-
-_Added_ `Pagination`, links between the pages of a long list, with `color` fills matching `Container`'s backgrounds and `align` (`start`, `center`, `end`).
-
-_Added_ `SectionHeader` `level={1}` for a page's main heading, and a `size` prop (`small`, `medium`, `large`, `x-large`) for the title. `medium` is the default and matches the previous size.
-
-_Added_ `HeroHeader` `size="x-large"`, a step above `large`.
+- _Added_ `Icon`, a set of interface icons (`sidebar`, `menu`, `close`, `chevron-down`, `expand`, `collapse`, `search`, `arrow-left`, `arrow-right`) drawn in the text colour at the text size. DocsLayout, DocsNav and DocsSearch use it in place of their own inline SVGs.
+- _Added_ `Dropdown`, a text button that opens a small panel of links or other content beneath it, lined up with its start or end edge. It uses the popover API, so it opens and closes without JavaScript.
+- _Added_ `IconButton`, a square icon-only button with a visually hidden label. With `openIcon`, it swaps icons while the panel it opens is open.
+- _Added_ `DocsToc`, an "On this page" list of links to the article's headings that marks the section being read.
+- _Added_ `PrevNext`, links to the pages before and after the current one, for the end of a docs page or between blog posts.
+- _Added_ `SiteHeader` folds `navItems` into a dropdown menu below tablet width, opened by a menu button at the end of the header. New `menuLabel` and `navId` props.
+- _Added_ `DocsSearch` `shortcutKey` prop: ⌘ or Ctrl and the key focus the field, opening a collapsed sidebar first.
+- _Added_ `DocsNav.Chapter` `progress="auto"` counts the read pages among its items ("2/11", read as "2 of 11 read"). `DocsNav` scrolls the current page's link into view in a sidebar or panel that scrolls on its own; `scrollToCurrent={false}` turns it off.
+- _Changed_ `DocsNav.Chapter` opens and marks itself current when one of its items has `status="current"`, unless `isOpen` or `isCurrent` is passed.
+- _Changed_ `DocsLayout.MenuButton` is now an `IconButton`: its icons are `parlour-icon` elements rather than `parlour-docs-layout__menu-icon`.
+- _Fixed_ Per-component entry points (`@troychaplin/parlour-ui/DocsNav` and the rest) put each `'use client'` module in a chunk of its own instead of marking the whole entry as client code. A Server Component can now use a compound's parts, such as `<DocsNav.Chapter>` and `<DocsNav.Item>`, imported from its entry point. Before this, Next.js failed with "Element type is invalid" because it read the part off a client reference.
+- _Added_ `SiteHeader` `start` prop, for a control before the title such as `DocsLayout.MenuButton`.
+- _Added_ `Breadcrumb`, the trail of pages leading to the current one. Earlier pages link through `LinkProvider` in the surrounding text's colour and weight, with a thin underline on hover; the last is marked `aria-current="page"`. Takes a custom `separator`.
+- _Changed_ The SCSS variables partial now includes the `layout` tokens (`$parlour-layout-content-size`, `$parlour-layout-sidebar-medium` and the rest), for use in `@media` queries.
+- _Added_ `SiteHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `Container`. Defaults to `alignwide`.
+- _Added_ `DocsNav`, a chapter navigation for documentation sidebars. `DocsNav.Chapter` is a native `<details>` that opens and closes without JavaScript, with an optional `prefix` and reading `progress`. `DocsNav.Item` links a page and marks it `read`, `current` or `unread`. An expand / collapse all button sits above the chapters; `showToggleAll={false}` leaves it out.
+- _Added_ `DocsSearch`, a search field for documentation sidebars. It submits a GET form to `action` with the query in `s`, and can show a `shortcutHint`.
+- _Added_ `DocsLayout`, a full-width layout for documentation pages. Every part is an optional slot, exported both on `DocsLayout` and on its own (`DocsLayoutSidebar` and so on): `DocsLayout.Sidebar` (an `<aside>` that can be sticky, and with `collapse="dropdown"` or `"drawer"` folds away below 1024px into a panel opened by `DocsLayout.MenuButton`), `DocsLayout.Main` (the page's `<main>`), `DocsLayout.Bar` (a row for a breadcrumb and an action), `DocsLayout.Content`, `DocsLayout.Footer` (a row for prev/next links) and `DocsLayout.Toc` (an on-this-page column inside `Main`, beside the content under the bar on wide screens, with `DocsLayout.TocDropdown` carrying its links in the bar below 1348px). `DocsLayout.Bar` takes `isSticky`, keeping that dropdown in reach on narrower screens. A bar holding only the dropdown hides on wide screens, where it would be empty. The grids add the sidebar and Toc columns only when they're present. `sidebarWidth` and `tocWidth` pick from the new `--parlour--layout-sidebar-small`, `-medium` and `-large` tokens, and spacing, dividers and the sticky offset can be overridden through `--parlour-docs-*` custom properties.
+- _Changed_ `Container` only adds side padding when `color` is set. A Container without a colour is a plain width wrapper, so an `alignwide` one lines up with other wide blocks.
+- _Added_ Global spacing for block components in a flow: `Figure`, `CodeBlock`, `ContentList` and `Quote` get `spacing-2-x-large` above and below them inside `Main` or a `Container`, so they no longer sit flush against the text around them. Text keeps the `spacing-normal` flow gap.
+- _Changed_ A `Figure` placed straight after a `Container` has no top margin, so it sits flush against the section above.
+- _Added_ `Figure` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`) for block figures, matching `Container`. Floated figures keep using `size`.
+- _Added_ `PostMeta`, a post byline with the author's avatar, name and details, and the published and updated dates.
+- _Added_ `SectionHeader` `maxWidth` prop (`alignsmall`, `aligncontent`, `alignwide`, `alignfull`), matching `ContentList` and `Container`.
+- _Added_ `SectionHeader` `description` prop: an intro paragraph below the title, sized to match `size`.
+- _Added_ `Container` `border` prop (`none`, `top`, `bottom`, `both`, `all`) with a border colour matched to each `color`. `none` is the default.
+- _Breaking_ `light` and `white` Containers are no longer bordered by default. Add `border="all"` to keep the previous look (top and bottom only on full-width Containers).
+- _Fixed_ Two stacked full-width bordered `Container`s drew a doubled line where they meet.
+- _Changed_ Rewrote the `Container` docs and stories, which still described the removed `bgType` prop.
+- _Added_ `SectionHeader` `divider` prop (`0`–`4`) for the rule's width in pixels. `1` is the default and matches the previous rule; `0` removes the rule and the space above it.
+- _Fixed_ `FlexGroup`'s `gap`, `padding` and `margin` had no effect for any value but `none`: the generated classes had a doubled dash (`parlour-flex-group--gap--large`) since the rename to `parlour` in 0.3.0. `SiteHeader` and `InfoBar` now get their intended gap when their items wrap.
+- _Added_ `Pagination`, links between the pages of a long list, with `color` fills matching `Container`'s backgrounds and `align` (`start`, `center`, `end`).
+- _Added_ `SectionHeader` `level={1}` for a page's main heading, and a `size` prop (`small`, `medium`, `large`, `x-large`) for the title. `medium` is the default and matches the previous size.
+- _Added_ `HeroHeader` `size="x-large"`, a step above `large`.
 
 ## [0.4.0] - 2026-11-06
 
-_Added_ `Quote` for a large italic pull quote, with an optional mono `prefix` above it and a `cite` attribution below.
-
-_Added_ `ContentList` `backgroundHover` options `light-subtle` and `dark-subtle`, lighter overlays for when `light` or `dark` is too heavy.
-
-_Added_ `overlay-light-subtle` (white at 10%) and `overlay-dark-subtle` (black at 5%) colour tokens, CSS only.
-
-_Added_ A linked `ContentList` row's title changes to `accent-secondary` on hover (`accent-secondary-light` in dark and medium Containers), as a linked `ProjectCard`'s does.
-
-_Added_ `BrandIcon` `text` prop that renders a short label beside the icon, centred vertically with it at 80% of the icon's size (60% from `2-x-large` up), a `color` prop that takes any colour token, and a `size` prop that takes the font-size tokens from `2-x-small` to `5-x-large`.
-
-_Added_ `ContentList` and its parts (`ContentListItem`, `ContentListIndex`, `ContentListMeta`, `ContentListLabel`, `ContentListImage`, `ContentListBody`, `ContentListTitle`, `ContentListExcerpt`) for ruled post listings whose columns you choose and order per layout.
-
-_Added_ `HeroHeader` `prefixStyle` prop: `italic` (default, the previous style) or `mono`, a small uppercase label matching `SectionHeader`'s prefix.
-
-_Added_ `HeroHeader` `size` prop (`small`, `medium`, `large`) for smaller headers in sections and columns. `large` is the default and matches the previous styles.
-
-_Breaking_ `GridGroup`'s `gap` no longer defaults to `medium`. A grid has no gap until you set one, matching `FlexGroup`; add `gap="medium"` to keep the old spacing.
-
-_Added_ `Card` `backgroundHover` prop (`light`, `dark`) that tints a linked card's background with a translucent overlay on hover.
-
-_Added_ `overlay-light` (white at 5%) and `overlay-dark` (black at 7%) colour tokens, CSS only.
-
-_Added_ `GridGroup` `dividers` (`none`, `columns`, `all`) and `dividerColor` props for grids ruled between columns or framed like a table. Leave `gap` unset and items such as `Card` sit flush against the rules.
-
-_Changed_ `Article` and `Aside` move from Template Parts to Layout in Storybook. The package exports don't change.
-
-_Breaking_ `Hero` is removed. Compose a page's opening band from `Container` and `GridGroup` (or
-`FlexGroup`) instead — see the `HeroHeader` docs for the heading-and-code layout.
-
-_Breaking_ `Card` no longer takes `href` or `linkProps`. Put a `CardLink` inside the card instead, usually around its heading text — it stretches over the whole card.
-
-_Added_ `CardLink`, a link that makes its whole `Card` clickable while its accessible name stays its own text.
-
-_Fixed_ Linked `Card` and `ProjectCard` failing axe 4.14's `label-content-name-mismatch` rule (WCAG 2.5.3 Label in Name).
+- _Added_ `Quote` for a large italic pull quote, with an optional mono `prefix` above it and a `cite` attribution below.
+- _Added_ `ContentList` `backgroundHover` options `light-subtle` and `dark-subtle`, lighter overlays for when `light` or `dark` is too heavy.
+- _Added_ `overlay-light-subtle` (white at 10%) and `overlay-dark-subtle` (black at 5%) colour tokens, CSS only.
+- _Added_ A linked `ContentList` row's title changes to `accent-secondary` on hover (`accent-secondary-light` in dark and medium Containers), as a linked `ProjectCard`'s does.
+- _Added_ `BrandIcon` `text` prop that renders a short label beside the icon, centred vertically with it at 80% of the icon's size (60% from `2-x-large` up), a `color` prop that takes any colour token, and a `size` prop that takes the font-size tokens from `2-x-small` to `5-x-large`.
+- _Added_ `ContentList` and its parts (`ContentListItem`, `ContentListIndex`, `ContentListMeta`, `ContentListLabel`, `ContentListImage`, `ContentListBody`, `ContentListTitle`, `ContentListExcerpt`) for ruled post listings whose columns you choose and order per layout.
+- _Added_ `HeroHeader` `prefixStyle` prop: `italic` (default, the previous style) or `mono`, a small uppercase label matching `SectionHeader`'s prefix.
+- _Added_ `HeroHeader` `size` prop (`small`, `medium`, `large`) for smaller headers in sections and columns. `large` is the default and matches the previous styles.
+- _Breaking_ `GridGroup`'s `gap` no longer defaults to `medium`. A grid has no gap until you set one, matching `FlexGroup`; add `gap="medium"` to keep the old spacing.
+- _Added_ `Card` `backgroundHover` prop (`light`, `dark`) that tints a linked card's background with a translucent overlay on hover.
+- _Added_ `overlay-light` (white at 5%) and `overlay-dark` (black at 7%) colour tokens, CSS only.
+- _Added_ `GridGroup` `dividers` (`none`, `columns`, `all`) and `dividerColor` props for grids ruled between columns or framed like a table. Leave `gap` unset and items such as `Card` sit flush against the rules.
+- _Changed_ `Article` and `Aside` move from Template Parts to Layout in Storybook. The package exports don't change.
+- _Breaking_ `Hero` is removed. Compose a page's opening band from `Container` and `GridGroup` (or
+  `FlexGroup`) instead — see the `HeroHeader` docs for the heading-and-code layout.
+- _Breaking_ `Card` no longer takes `href` or `linkProps`. Put a `CardLink` inside the card instead, usually around its heading text — it stretches over the whole card.
+- _Added_ `CardLink`, a link that makes its whole `Card` clickable while its accessible name stays its own text.
+- _Fixed_ Linked `Card` and `ProjectCard` failing axe 4.14's `label-content-name-mismatch` rule (WCAG 2.5.3 Label in Name).
 
 ## [0.3.0] - 2026-10-07
 
-_Added_ `--parlour--color-accent-primary-light` and `--parlour--color-accent-secondary-light`, light
-versions of the accents that stay readable on `neutral-900` and darker. Both are in the WordPress
-palette too.
-
-_Added_ `ProjectCard` colours for `medium` and `dark` backgrounds: light neutrals for the text,
-icon and divider, and the light accents for the hover colours. Each part's colour is a
-`--parlour-project-card-*` custom property you can override.
-
-_Fixed_ The focus outline on a linked `Card` with a `medium` or `dark` background uses
-`accent-primary-light`, since `accent-primary` was too dark to see there.
+- _Added_ `--parlour--color-accent-primary-light` and `--parlour--color-accent-secondary-light`, light
+  versions of the accents that stay readable on `neutral-900` and darker. Both are in the WordPress
+  palette too.
+- _Added_ `ProjectCard` colours for `medium` and `dark` backgrounds: light neutrals for the text,
+  icon and divider, and the light accents for the hover colours. Each part's colour is a
+  `--parlour-project-card-*` custom property you can override.
+- _Fixed_ The focus outline on a linked `Card` with a `medium` or `dark` background uses
+  `accent-primary-light`, since `accent-primary` was too dark to see there.
 
 ## [0.2.3] - 2026-10-07
 
-_Changed_ `Hero` renders its row straight away as a `<div>` at the wide content width, without the
-full-width `<section>` `Container` it used to wrap it in. Place it inside a `Container` to give it a
-full-width band, side padding or a background colour.
+- _Changed_ `Hero` renders its row straight away as a `<div>` at the wide content width, without the
+  full-width `<section>` `Container` it used to wrap it in. Place it inside a `Container` to give it a
+  full-width band, side padding or a background colour.
 
 ## [0.2.2] - 2026-10-06
 
-_Changed_ `SiteHeader` takes its navigation links from a `navItems` prop, and its buttons from
-`children`, which now fill the actions area at the end of the row. They replace the built-in About,
-Blog and Resume links and Sponsor Me button. Without them, the header shows only the title.
-
-_Fixed_ A `Button` with an `href` now gets its colour's border. The link version had a transparent
-border that outranked the colour modifiers, so outline buttons rendered as links had no outline.
+- _Changed_ `SiteHeader` takes its navigation links from a `navItems` prop, and its buttons from
+  `children`, which now fill the actions area at the end of the row. They replace the built-in About,
+  Blog and Resume links and Sponsor Me button. Without them, the header shows only the title.
+- _Fixed_ A `Button` with an `href` now gets its colour's border. The link version had a transparent
+  border that outranked the colour modifiers, so outline buttons rendered as links had no outline.
 
 ## [0.2.1] - 2026-10-06
 
-_Added_ A `wordpress` prop on `SiteFooter` for a WordPress.org profile link, shown after GitHub.
+- _Added_ A `wordpress` prop on `SiteFooter` for a WordPress.org profile link, shown after GitHub.
 
 ## [0.2.0] - 2026-10-06
 
-_Added_ `SiteFooter`, the page footer: a copyright line with a name, an optional line of text in
-the middle, and round social links for GitHub, X, Bluesky, LinkedIn, Facebook, Instagram,
-YouTube and TikTok, each shown only when its profile URL is set.
-
-_Added_ `BrandIcon` icons for X, Bluesky, LinkedIn, Facebook, Instagram, YouTube and TikTok, and a
-`--parlour--color-github` token.
-
-_Added_ `SkipLink`, a link that stays hidden until it gets keyboard focus and then jumps past the
-header to the page's main content. It targets `#main` by default.
-
-_Changed_ `Main` renders with `id="main"` and `tabIndex={-1}` by default, so a skip link can move
-focus into it. Pass `id` or `tabIndex` to override either.
-
-_Added_ `BrandIcon`, single-colour logos for React, WordPress, Next.js, Storybook, npm and other
-tools, from Simple Icons. Each takes the size and colour of the text around it.
-
-_Added_ `ProjectCard`, a card for a software project built on `Card`: a type eyebrow and brand icon, a title, a version, a description and a footer line, with the whole card linking to
-`href`. Sample projects for stories live in `src/data/ProjectData.ts`.
-
-_Added_ `href` and `linkProps` on `Card`. With `href`, the card wraps its children in a link from
-`LinkProvider` that fills the card and takes over its padding, so the whole card is clickable and
-`paddingInline` and `paddingBlock` still set the spacing. `linkProps` passes attributes such as
-`aria-labelledby` to the link.
-
-_Changed_ `Card` is now a client component (`'use client'`), since it reads `LinkProvider`.
-
-_Changed_ `Card` moves to a new Cards section in Storybook, alongside the design cards built on it.
-
-_Breaking_ `Card` replaces its `padding` prop with `paddingInline` and `paddingBlock`, so the sides
-and the top and bottom can be set separately. Both default to `large`, which matches the old
-default. The `parlour-card--padding-{step}` classes are now `parlour-card--padding-inline-{step}`
-and `parlour-card--padding-block-{step}`.
+- _Added_ `SiteFooter`, the page footer: a copyright line with a name, an optional line of text in
+  the middle, and round social links for GitHub, X, Bluesky, LinkedIn, Facebook, Instagram,
+  YouTube and TikTok, each shown only when its profile URL is set.
+- _Added_ `BrandIcon` icons for X, Bluesky, LinkedIn, Facebook, Instagram, YouTube and TikTok, and a
+  `--parlour--color-github` token.
+- _Added_ `SkipLink`, a link that stays hidden until it gets keyboard focus and then jumps past the
+  header to the page's main content. It targets `#main` by default.
+- _Changed_ `Main` renders with `id="main"` and `tabIndex={-1}` by default, so a skip link can move
+  focus into it. Pass `id` or `tabIndex` to override either.
+- _Added_ `BrandIcon`, single-colour logos for React, WordPress, Next.js, Storybook, npm and other
+  tools, from Simple Icons. Each takes the size and colour of the text around it.
+- _Added_ `ProjectCard`, a card for a software project built on `Card`: a type eyebrow and brand icon, a title, a version, a description and a footer line, with the whole card linking to
+  `href`. Sample projects for stories live in `src/data/ProjectData.ts`.
+- _Added_ `href` and `linkProps` on `Card`. With `href`, the card wraps its children in a link from
+  `LinkProvider` that fills the card and takes over its padding, so the whole card is clickable and
+  `paddingInline` and `paddingBlock` still set the spacing. `linkProps` passes attributes such as
+  `aria-labelledby` to the link.
+- _Changed_ `Card` is now a client component (`'use client'`), since it reads `LinkProvider`.
+- _Changed_ `Card` moves to a new Cards section in Storybook, alongside the design cards built on it.
+- _Breaking_ `Card` replaces its `padding` prop with `paddingInline` and `paddingBlock`, so the sides
+  and the top and bottom can be set separately. Both default to `large`, which matches the old
+  default. The `parlour-card--padding-{step}` classes are now `parlour-card--padding-inline-{step}`
+  and `parlour-card--padding-block-{step}`.
 
 ## [0.1.0] - 2026-10-04
 
@@ -321,22 +211,19 @@ System" and published as `@troychaplin/octave-design-system`. It now ships as
 package needs the new package name in its imports, `--parlour--` in place of the `--octave--`
 custom properties, and `parlour-` in place of the `octave-` class names.
 
-_Added_ A token pipeline. Colors, three font families with bundled font files, 16 fluid type
-sizes, a 12-step spacing scale, shadows, radii and layout widths are defined once in
-`c2b.config.json`, and `@troychaplin/component2block` generates them as `--parlour--*` custom
-properties, SCSS variables and breakpoint mixins, base element styles, layout classes and the
-`parlourTokens` JavaScript export.
-
-_Added_ WordPress outputs in `dist/wordpress/`: `theme-parlour.json` with the tokens as
-`theme.json` presets, `integrate.php` to load it as WordPress's default `theme.json` layer, and
-`block-theme.css` and `hybrid-theme.css` for block and hybrid themes. Each component's CSS is also
-published on its own, so a block can bundle only what it renders.
-
-_Added_ Accessibility checks. Every Storybook story runs through axe at the `error` threshold, in
-CI and on pre-push, so a violation fails the build.
-
-_Added_ Components: Elements (`Button`, `ButtonGroup`), Content (`Card`, `CodeBlock`, `Figure`,
-`Hero`, `HeroHeader`, `SectionHeader`), Layout (`Column`, `Container`, `FlexGroup`, `GridGroup`),
-Template Parts (`Article`, `Aside`, `Body`, `InfoBar`, `Main`, `SiteHeader`) and Utilities
-(`LinkProvider`). They ship as ES modules and CommonJS with TypeScript types, and work in Next.js
-Server Components.
+- _Added_ A token pipeline. Colors, three font families with bundled font files, 16 fluid type
+  sizes, a 12-step spacing scale, shadows, radii and layout widths are defined once in
+  `c2b.config.json`, and `@troychaplin/component2block` generates them as `--parlour--*` custom
+  properties, SCSS variables and breakpoint mixins, base element styles, layout classes and the
+  `parlourTokens` JavaScript export.
+- _Added_ WordPress outputs in `dist/wordpress/`: `theme-parlour.json` with the tokens as
+  `theme.json` presets, `integrate.php` to load it as WordPress's default `theme.json` layer, and
+  `block-theme.css` and `hybrid-theme.css` for block and hybrid themes. Each component's CSS is also
+  published on its own, so a block can bundle only what it renders.
+- _Added_ Accessibility checks. Every Storybook story runs through axe at the `error` threshold, in
+  CI and on pre-push, so a violation fails the build.
+- _Added_ Components: Elements (`Button`, `ButtonGroup`), Content (`Card`, `CodeBlock`, `Figure`,
+  `Hero`, `HeroHeader`, `SectionHeader`), Layout (`Column`, `Container`, `FlexGroup`, `GridGroup`),
+  Template Parts (`Article`, `Aside`, `Body`, `InfoBar`, `Main`, `SiteHeader`) and Utilities
+  (`LinkProvider`). They ship as ES modules and CommonJS with TypeScript types, and work in Next.js
+  Server Components.

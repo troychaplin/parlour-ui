@@ -25,6 +25,9 @@ pnpm add @troychaplin/parlour-ui
   and captions.
 - `integrate.php` — loads `theme-parlour.json` as WordPress's default `theme.json` layer.
 - `block-theme.css` — for block themes: the tokens, the `.sr-only` utility and heading spacing.
+  Each token reads its `theme.json` value first (`--parlour--color-black:
+var(--wp--preset--color--black, #191919)`), so a palette, font or spacing change in the theme or
+  in Global Styles reaches the components too.
 - `hybrid-theme.css` — for hybrid themes with PHP templates: adds Parlour's element defaults,
   layout classes and global styles.
 
@@ -54,9 +57,43 @@ add_action( 'after_setup_theme', function () {
 For a hybrid theme, use `hybrid-theme.css` in both places.
 
 Your theme's own `theme.json` still applies on top of Parlour's defaults, so it only needs to hold
-what you want to change. Parlour is built locked, though: `integrate.php` stops the theme from
+what you want to change, and with `block-theme.css` the components follow those changes. Parlour is built locked, though: `integrate.php` stops the theme from
 changing the layout widths and breakpoints, and turns off custom colors, gradients and duotone in
 the Site Editor.
+
+## Generating a block theme
+
+Parlour can also build a whole block theme from its components. This is experimental, and needs
+Node 24.22.1 or later for Block Runner. The general workflow, and how to set it up in another
+project, is documented in component2block's
+[Block Themes guide](https://github.com/troychaplin/component2block/tree/main/docs/block-themes).
+
+```sh
+pnpm build
+pnpm build:block-theme
+```
+
+The theme is written to `dist/block-theme/parlour/`. Two tools share the work:
+
+- **component2block** (`pnpm c2b`) owns the design tokens. It writes `theme-parlour.json`, the base
+  of the theme's `theme.json`. It also writes `parlour-tokens.wp.css`, the tokens mapped onto that JSON's
+  presets and custom values, which `block-theme.css` is built from.
+- **Block Runner** owns the blocks. `scripts/build-block-theme.ts` renders each part and template
+  in `wordpress/theme/` to HTML and Block Runner's `convert` turns it into native blocks. The rules
+  in `wordpress/theme/rules.ts` keep Parlour's class names on them and map placeholders to
+  dynamic blocks such as `core/post-content`. Block Runner matches presets against the theme's
+  `theme.json`, then validates the finished theme against the WordPress `theme.json`
+  schema.
+
+The theme's `theme.json` is `theme-parlour.json` with `wordpress/theme/theme.config.ts` merged on
+top: the template part areas, plus any theme overrides in `themeJson`. Parlour's presets are the
+theme's own presets, not WordPress defaults, so site owners can change them in Global Styles and a
+style variation can redefine them by slug.
+
+The theme loads one stylesheet, `theme.css`. It's modern-normalize, then `block-theme.css`, then
+the styles of only the components whose classes appear in the theme's markup, taken from
+`dist/components/`. WordPress loads the fonts from the `fontFace` entries in `theme.json`.
+Every token reads its `theme.json` value, so the components follow any override.
 
 ## Blocks
 
